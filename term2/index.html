@@ -27,9 +27,17 @@
   <nav class="termtabs" aria-label="Term"><a href="../index.html">Term 1</a><a href="index.html" aria-current="page">Term 2</a></nav>
 </div></header>
 <main class="wrap">
+  <section class="card diagbox" id="diagbox">
+    <h2>🧭 Step 1: Take the Term 2 diagnostic</h2>
+    <p>Students: start here. A 30-minute test finds your best starting level. Term 2 chapters open after you finish it.</p>
+    <p><a class="wb mk" href="diagnostic.html">▶️ Start-of-term diagnostic</a> <a class="wb" href="diagnostic.html?phase=post">🏁 End-of-term diagnostic</a></p>
+    <p class="small">Teachers and visitors don't need the diagnostic. Press "I'm a teacher or visitor" on the diagnostic page or on any chapter.</p>
+  </section>
+  <script>(function(){try{var d=JSON.parse(localStorage.getItem("es_t2_diag")||"null");if(d&&d.pre){var L={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};document.getElementById("diagbox").innerHTML='<h2>🧭 Your diagnostic</h2><p>Start of term: <b>'+d.pre.score+' / '+d.pre.total+'</b>. Starting level: <b>'+L[d.pre.level]+'</b>.'+(d.post?' End of term: <b>'+d.post.score+' / '+d.post.total+'</b>.':'')+'</p><p><a class="wb" href="diagnostic.html">See my result</a> <a class="wb mk" href="diagnostic.html?phase=post">🏁 End-of-term diagnostic</a></p>';}}catch(e){}})();</script>
   <section class="card">
     <h2>How it works</h2>
     <div class="how">
+      <div><b>0. Take the diagnostic</b><br>30 minutes, on your own. It sets your starting level.</div>
       <div><b>1. Find your class</b><br>Some classes share the same book, so they share a card.</div>
       <div><b>2. Choose your level</b><br>🟢 Support · 🟡 Core · 🔵 Stretch. You can change any time.</div>
       <div><b>3. Do the 6 steps</b><br>Words → Grammar → Reading → Listen &amp; say → Writing → Mini-check.</div>

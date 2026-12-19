@@ -26,6 +26,7 @@ h+='<section class="card"><h2>📊 My scores</h2>';
 units.forEach(function(u){var sc=u.d.scores||{},ks=Object.keys(sc);
  h+='<h3>'+esc(u.U.title)+'</h3>'+(ks.length?'<table class="tk"><thead><tr><th scope="col">Activity</th><th scope="col">Level</th><th scope="col">Score</th></tr></thead><tbody>'+
   ks.map(function(k){var p=k.split("_");return '<tr><td>'+(STEP[p[0]]||esc(p[0]))+'</td><td>'+(LV[p[1]]||"")+'</td><td><b>'+esc(sc[k])+'</b></td></tr>';}).join("")+'</tbody></table>':empty("No scores yet. Open the chapter and try the quizzes."));});
+var dg=load("es_t2_diag");if(dg&&dg.pre){h+='<h3>🧭 Diagnostic</h3><table class="tk"><thead><tr><th scope="col">Test</th><th scope="col">Score</th><th scope="col">Starting level</th></tr></thead><tbody><tr><td>Start of term</td><td><b>'+dg.pre.score+' / '+dg.pre.total+'</b></td><td>'+(LV[dg.pre.level]||"")+'</td></tr>'+(dg.post?'<tr><td>End of term</td><td><b>'+dg.post.score+' / '+dg.post.total+'</b></td><td>–</td></tr>':'')+'</tbody></table>';}
 h+='<h3>⏱️ Mock exams</h3>';
 var anyMock=MOCKS.some(function(m){return mk.best[m.id+":reading"]||mk.best[m.id+":writing"];});
 h+=anyMock?'<table class="tk"><thead><tr><th scope="col">Mock</th><th scope="col">Reading paper</th><th scope="col">Writing paper</th></tr></thead><tbody>'+MOCKS.map(function(m){var r=mk.best[m.id+":reading"],w=mk.best[m.id+":writing"];

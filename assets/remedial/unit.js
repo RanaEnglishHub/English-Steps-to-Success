@@ -6,7 +6,7 @@ var KEY="es_t2_"+U.key;
 var GRP=U.key.split("_")[0],CHN=U.title.split(":")[0];
 
 var state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}
-state.lv=state.lv||"support"; state.s=state.s||"words"; state.scores=state.scores||{};
+var DG=window.ES_DIAG||null;state.lv=state.lv||(DG&&DG.level)||"support"; state.s=state.s||"words"; state.scores=state.scores||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var LVNAME={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};
@@ -129,6 +129,11 @@ function render(){
   var sc=Object.keys(state.scores); if(sc.length) el.insertAdjacentHTML("beforeend",'<p class="small">Your saved scores: '+sc.map(function(k){return esc(k)+" "+esc(state.scores[k]);}).join(" · ")+'</p>');
  }
 }
+function diagHint(){if(!DG||!DG.weak||!DG.weak.length)return;var map={words:"vocab",grammar:"grammar",reading:"reading",write:"writing"},nm={vocab:"vocabulary",grammar:"grammar",reading:"reading",writing:"writing"},sk=map[state.s];
+ if(!sk||DG.weak.indexOf(sk)<0||state.lv==="support")return;var el=document.getElementById("s-"+state.s);
+ el.insertAdjacentHTML("afterbegin",'<p class="dhint">💡 Your diagnostic suggests <b>🟢 Support</b> for '+nm[sk]+'. <button type="button" class="ghost" id="tosup">Switch to Support</button> You can change level any time.</p>');
+ document.getElementById("tosup").onclick=function(){state.lv="support";save();render();};}
+var _render=render;render=function(){_render();diagHint();};
 document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){state.lv=b.dataset.lv;save();render();};});
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){state.s=b.dataset.s;save();render();};});
 render();
