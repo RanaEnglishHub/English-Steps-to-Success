@@ -6,7 +6,7 @@
  *   A progress summary is sent to the teacher's Google Sheet (see google-sheet/SETUP.md).
  *
  * ── TO ADD A NEW PAGE ── put this line before </body>:
- *     <script src="es-tracker.js" defer></script>
+ *     <script src="es-tracker.js?v=YYYYMMDD" defer></script>   (change the v= number after each update so browsers load the new version)
  * ── TO ADD A NEW LIBRARY / PRACTICE ── add one line to LIBRARIES or EXTRA below.
  */
 (function () {
