@@ -246,3 +246,11 @@ mark.cp{background:#FFE58A;border-radius:3px;padding:0 1px}mark.er{background:#F
 .bk-scale{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 10px}.bk-scale th{background:var(--plum);color:#fff;width:26px;text-align:center;padding:4px}.bk-scale td{border:1px solid var(--line);padding:4px 6px}
 @media print{.bk-how{break-after:page;border:0}.bk-rub th,.bk-scale th,.bk-rub{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{.bk-how{font-size:11pt}.bk-how p{margin:5px 0}.bk-how h3{margin:0 0 6px}.bk-how h4{margin:8px 0 4px}.bk-how .bk-rub td,.bk-how .bk-rub th{padding:3px 6px}.bk-how .bk-text{padding:4px 10px}}
+
+/* sheet numbers for photocopying */
+.bk-lesson{position:relative}
+.bk-sheet{float:right;margin:0 0 6px 10px;background:var(--plum,#6B3FA0);color:#fff;font-weight:800;border-radius:10px;padding:4px 12px;font-size:15px}
+.bk-sheetend{clear:both;margin-top:12px;padding-top:6px;border-top:1px dashed var(--line,#ddd);text-align:center;font-size:12px;color:#777}
+.bk-sn{font-weight:700;color:var(--plum-d,#4a2a73);white-space:nowrap}
+.bk-tocnote{background:#f6f1fc;border-radius:10px;padding:8px 12px}
+@media print{.bk-sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11pt;padding:2px 10px}.bk-sheetend{font-size:9pt}}

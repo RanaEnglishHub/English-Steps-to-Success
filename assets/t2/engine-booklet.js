@@ -103,8 +103,8 @@
       '<span class="small">© ' + new Date().getFullYear() + ' Ms Rana Rayes · Version ' + esc(B.version || '1.0') + ' · ranaenglishhub.github.io/English-Steps-to-Success</span></div>');
     app.appendChild(cover);
     var toc = h('section', { class: 'bk-toc' }, '<h3>Contents</h3>');
-    var tl = '<table>';
-    B.chapters.forEach(function (c) { tl += '<tr><th colspan="3">' + esc(c.title) + '</th></tr>'; c.weeks.forEach(function (w) { w.lessons.forEach(function (l) { tl += '<tr><td>Week ' + w.week + '</td><td>Lessons ' + esc(l.n) + '</td><td>' + esc(l.title) + ' <span class="small">(' + esc(l.focus) + ')</span></td></tr>'; }); }); });
+    var tl = '<p class="small bk-tocnote">📄 Every lesson starts with a <b>Sheet number</b> (top right), and every printed page shows <b>Page X of Y</b> at the bottom. Use them when you photocopy or give homework.</p><table>', sn = 0;
+    B.chapters.forEach(function (c) { tl += '<tr><th colspan="4">' + esc(c.title) + '</th></tr>'; c.weeks.forEach(function (w) { w.lessons.forEach(function (l) { sn++; tl += '<tr><td class="bk-sn">Sheet ' + sn + '</td><td>Week ' + w.week + '</td><td>Lessons ' + esc(l.n) + '</td><td>' + esc(l.title) + ' <span class="small">(' + esc(l.focus) + ')</span></td></tr>'; }); }); });
     toc.innerHTML += tl + '</table>';
     app.appendChild(toc);
     var how = h('section', { class: 'bk-how' });
@@ -116,17 +116,20 @@
       rubric({ who: WHO[1], name: 'Mariam (classmate)', date: '12 Jan', marks: [5, 4, 3, 4, 4],
         comments: ['All parts answered with 4 clear pieces of advice.', 'Good order and linkers; add a closing sentence.', '"they has" → "they have".', 'Good topic words: fizzy drinks, energy.', 'Comma needed after "Also".'] });
     app.appendChild(how);
+    var sheet = 0;
     B.chapters.forEach(function (c, ci) {
       app.appendChild(h('h2', { class: 'bk-chap' }, esc(c.title)));
       c.weeks.forEach(function (w) {
         w.lessons.forEach(function (l, li) {
+          sheet++;
           var sec = h('section', { class: 'bk-lesson' });
-          sec.innerHTML = '<div class="bk-lh"><div><span class="bk-wk">Week ' + w.week + ' · Lessons ' + esc(l.n) + '</span><h3>' + esc(l.title) + '</h3><span class="chip">' + esc(l.focus) + '</span>' +
+          sec.innerHTML = '<div class="bk-sheet">Sheet ' + sheet + '</div><div class="bk-lh"><div><span class="bk-wk">Week ' + w.week + ' · Lessons ' + esc(l.n) + '</span><h3>' + esc(l.title) + '</h3><span class="chip">' + esc(l.focus) + '</span>' +
             (l.grammar ? '<span class="chip">Grammar: ' + esc(l.grammar) + '</span>' : '') + (l.fl ? '<span class="chip">' + esc(l.fl) + '</span>' : '') + '</div>' +
             '<div class="bk-self">I can… ' + esc(l.goal) + '<br>😀 ☐ 🙂 ☐ 😐 ☐</div></div>';
           if (l.vocab) sec.appendChild(h('div', { class: 'bk-words' }, '<b>🔑 Key words:</b> ' + l.vocab.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('')));
           if (l.tip) sec.appendChild(h('div', { class: 'bk-tip' }, '💡 ' + l.tip));
           l.acts.forEach(function (a, ai) { sec.appendChild(act(a, B.key + c.title + l.n + ai)); });
+          sec.appendChild(h('div', { class: 'bk-sheetend' }, 'End of Sheet ' + sheet + ' · ' + esc(l.title)));
           app.appendChild(sec);
         });
       });
