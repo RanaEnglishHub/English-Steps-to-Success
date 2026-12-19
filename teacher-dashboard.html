@@ -56,7 +56,7 @@ button,.btn{border:0;background:var(--teal);color:#fff;padding:10px 16px;border-
 
 <section class="panel"><h2>Term 2 mock exams</h2><p class="muted">Students who tried each mock, and the average of their best scores.</p><div class="scroller"><table id="tMocks"></table></div></section>
 
-<section class="panel"><h2>My remedial classes <span class="lock">🔒 student codes</span></h2><p class="muted">Only students who joined with one of your class PINs, shown by the student code you gave them. Keep your list of who has which code in your own file.</p><div class="scroller"><table id="tClass"></table></div>
+<section class="panel"><h2>My remedial classes <span class="lock">🔒 student codes</span></h2><p class="muted">Only students who joined with one of your class PINs, shown by their student code if you gave them one, or as “Student 1 (no code)”, “Student 2 (no code)” and so on if they joined with the class PIN only.</p><div class="scroller"><table id="tClass"></table></div>
 <div class="row no-print" style="margin:16px 0 10px"><label>Search my students<input id="q" placeholder="Code or class"></label></div><div class="scroller"><table id="tStudents"></table></div>
 <p class="muted">Diagnostic and final: automatically marked objective questions out of 16.</p>
 <h3 style="margin:22px 0 4px">Term 2 scores by student code</h3><p class="muted">Best scores saved on each student's device and sent automatically. Ch = best mini-check in that chapter (level chosen). Mocks: R = reading paper, W = writing paper. Written work is never sent.</p>
@@ -110,6 +110,8 @@ async function load(){
     if(!SHEET_URL)store.set(localStorage,'es_teacher_url',u);store.set(sessionStorage,'es_teacher_key',k);
     students=d.students.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]])));
     students.forEach(s=>{s.t2=parse(s.t2);s.mocks=parse(s.mocks);s.dg=parse(s.t2diag);['pre','post'].forEach(k=>{if(s.dg[k]&&s.dg[k].preview)delete s.dg[k]});s.visitor=s.role==='visitor'||s.group==='visitor';s.sk=skey(s.school)});
+    // PIN students who joined without a student code: number them per class, oldest first (no names, ever)
+    const nc={};students.filter(s=>s.cls&&!s.code).sort((a,b)=>String(a.first).localeCompare(String(b.first))).forEach(s=>{nc[s.cls]=(nc[s.cls]||0)+1;s.code='Student '+nc[s.cls]+' (no code)'});
     // most common spelling of each school
     const sp={};students.forEach(s=>{const m=sp[s.sk]||(sp[s.sk]={});m[s.school]=(m[s.school]||0)+1});
     schoolNames=Object.fromEntries(Object.entries(sp).map(([k,m])=>[k,Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]]));
