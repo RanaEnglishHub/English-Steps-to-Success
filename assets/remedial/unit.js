@@ -12,7 +12,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 var LVNAME={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};
 function badge(){return '<span class="badge b-'+state.lv+'">'+LVNAME[state.lv]+'</span>';}
 document.title="Term 2 Remedial · "+U.groupName+" · "+U.title;
-document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Term 2 Remedial</a> · '+esc(U.groupName)+'</div>'+
+document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Stage 2 · Curriculum Support</a> · '+esc(U.groupName)+'</div>'+
  '<h1>'+U.icon+' '+esc(U.title)+'</h1><div class="small">'+esc(U.topics)+'</div>'+
  '<nav class="termtabs" aria-label="Stage"><a href="../../index.html">Stage 1 · Foundations <small class="tt">Term 1</small></a><a href="../index.html" aria-current="page">Stage 2 · Curriculum Support <small class="tt">Term 2</small></a></nav>'+'<p class="hbtns"><a class="hbtn" href="workbook.html">🖨️ Printable Support Workbook</a>'+' <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="library.html">📚 Library</a> <a class="hbtn lib" href="mywork.html">📁 My work</a>'+(U.other?' <a class="hbtn alt" href="'+U.other.href+'">'+esc(U.other.label)+' →</a>':'')+'</p></div></header>'+
  '<main class="wrap"><section class="card" aria-labelledby="pick"><h2 id="pick">1. Choose your level</h2><p>Everyone works on the same topic. Start where you feel comfortable. You can change level at any time.</p>'+

@@ -13,7 +13,7 @@ function speak(t){if(!("speechSynthesis" in window))return;var u=new SpeechSynth
 var seed=Date.now()%100000;
 
 document.title="Term 2 Library · "+GROUP;
-document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Term 2 Remedial</a> · '+esc(GROUP)+'</div>'+
+document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Stage 2 · Curriculum Support</a> · '+esc(GROUP)+'</div>'+
  '<h1>📚 Term 2 Library</h1><div class="small">Words, grammar, common mistakes and writing help for '+esc(GROUP)+'. Come back to it any time.</div>'+
  '<nav class="termtabs" aria-label="Stage"><a href="../../index.html">Stage 1 · Foundations <small class="tt">Term 1</small></a><a href="../index.html" aria-current="page">Stage 2 · Curriculum Support <small class="tt">Term 2</small></a></nav>'+
  '<p class="hbtns"><a class="hbtn alt" href="ch3.html">Chapter 3</a> <a class="hbtn alt" href="ch4.html">Chapter 4</a> <a class="hbtn" href="workbook.html">🖨️ Workbook</a> <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="mywork.html">📁 My work</a></p></div></header>'+

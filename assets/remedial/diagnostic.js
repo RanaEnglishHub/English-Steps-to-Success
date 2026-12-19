@@ -18,7 +18,7 @@ var data=load(KEY)||{},app,preview=false;
 var qs=new URLSearchParams(location.search),wantPost=qs.get("phase")==="post"||window.DIAG_PHASE==="post";
 
 var NAME=wantPost?"Final Check (End of Term)":"Starting Check";document.title="Term 2 "+NAME+" · English Steps to Success";
-document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../index.html">English Steps to Success</a> · <a href="index.html">Term 2 Remedial</a></div><h1>'+(wantPost?'🏁 Term 2 Final Check':'🧭 Term 2 Starting Check')+'</h1><div class="small">'+(wantPost?'A 30-minute test at the end of the term to see how much you have improved.':'A 30-minute test to find the best starting level for you.')+'</div>'+
+document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../index.html">English Steps to Success</a> · <a href="index.html">Stage 2 · Curriculum Support</a></div><h1>'+(wantPost?'🏁 Term 2 Final Check':'🧭 Term 2 Starting Check')+'</h1><div class="small">'+(wantPost?'A 30-minute test at the end of the term to see how much you have improved.':'A 30-minute test to find the best starting level for you.')+'</div>'+
  '<nav class="termtabs" aria-label="Stage"><a href="../index.html">Stage 1 · Foundations <small class="tt">Term 1</small></a><a href="index.html" aria-current="page">Stage 2 · Curriculum Support <small class="tt">Term 2</small></a></nav></div></header><main class="wrap" id="app"></main>'+
  '<footer>Term 2 '+NAME+' · English Steps to Success. Prepared by Ms Rana Rayes, Cycle 3 English Language Teacher.</footer>';
 app=document.getElementById("app");
