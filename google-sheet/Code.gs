@@ -76,17 +76,19 @@ function keyOk_(k) {
   return !!key && String(k || '') === key;
 }
 
-// Term 2 diagnostic: keep only score fields (never any text the student wrote).
+// Term 2 diagnostic: keep only score fields (never the student's writing or the feedback text).
 function diag_(d) {
   var out = {};
   ['pre', 'post'].forEach(function (k) {
     var x = d && d[k];
     if (!x || typeof x !== 'object') return;
     var pair = function (v) { return Array.isArray(v) && isFinite(v[0]) && isFinite(v[1]) ? [Number(v[0]), Number(v[1])] : null; };
-    var sk = {};
+    var sk = {}, wm = {};
     ['vocab', 'grammar', 'reading', 'writing'].forEach(function (n) { var v = pair(x.skills && x.skills[n]); if (v) sk[n] = v; });
+    ['length', 'topic', 'punct', 'link'].forEach(function (n) { var m = x.writingMarks && x.writingMarks[n]; if (m !== '' && m != null && isFinite(m)) wm[n] = Math.max(0, Math.min(2, Number(m))); });
     out[k] = { cls: clean_(x.cls, 4), band: clean_(x.band, 6), score: num_(x.score), total: num_(x.total), pct: num_(x.pct),
-      core: pair(x.core), skills: sk, level: clean_(x.level, 12), mins: num_(x.mins), when: clean_(x.when, 30), timeUp: !!x.timeUp };
+      core: pair(x.core), skills: sk, level: clean_(x.level, 12), mins: num_(x.mins), when: clean_(x.when, 30), timeUp: !!x.timeUp,
+      writingAuto: !!x.writingAuto, writingMarks: wm };
   });
   return out;
 }

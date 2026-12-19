@@ -145,20 +145,22 @@
         if (acts) s.term2Units++;
       }
     } catch (e) {}
-    // Term 2 diagnostic (es_t2_diag): before (pre) and after (post). Scores only, never the writing text.
+    // Term 2 diagnostic (es_t2_diag): before (pre) and after (post). Scores only: never the writing text or the feedback.
     s.t2diag = {};
     var dg = read('es_t2_diag');
     ['pre', 'post'].forEach(function (k) {
       var d = dg && dg[k];
       if (!d || typeof d !== 'object' || !isFinite(d.score)) return;
       var pair = function (x) { return Array.isArray(x) && isFinite(x[0]) && isFinite(x[1]) ? [+x[0], +x[1]] : null; };
+      var wm = function (x) { var o = {}; ['length', 'topic', 'punct', 'link'].forEach(function (n) { if (x && isFinite(x[n])) o[n] = Math.max(0, Math.min(2, +x[n])); }); return o; };
       var sk = {};
       ['vocab', 'grammar', 'reading', 'writing'].forEach(function (n) { var v = pair(d.skills && d.skills[n]); if (v) sk[n] = v; });
       s.t2diag[k] = {
         cls: String(d.cls || '').slice(0, 4), band: String(d.band || '').slice(0, 6), group: String(d.group || '').slice(0, 40),
         score: +d.score, total: +d.total || 0, pct: isFinite(d.pct) ? +d.pct : null, core: pair(d.core), skills: sk,
         level: String(d.level || '').slice(0, 12), weak: Array.isArray(d.weak) ? d.weak.slice(0, 4).map(function (w) { return String(w).slice(0, 20); }) : String(d.weak || '').slice(0, 40),
-        mins: isFinite(d.mins) ? +d.mins : null, when: String(d.when || '').slice(0, 30), timeUp: !!d.timeUp
+        mins: isFinite(d.mins) ? +d.mins : null, when: String(d.when || '').slice(0, 30), timeUp: !!d.timeUp,
+        writingAuto: !!d.writingAuto, writingMarks: wm(d.writingMarks)
       };
     });
     var roleKey = ''; try { roleKey = localStorage.getItem('es_t2_role') || ''; } catch (e) {}
