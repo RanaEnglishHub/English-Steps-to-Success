@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Term 2 Remedial · English Steps to Success</title>
+<meta name="claude:search" content="Home page for easy, differentiated Term 2 English remedial practice for Cycle 3 classes. Students choose their class group and chapter, then practise at Support, Core or Stretch level or print a Support workbook. Navy and teal school style with one card per class group.">
+<meta name="description" content="Easy, differentiated Term 2 remedial practice for every Cycle 3 class, following the MoE Term 2 CCG.">
+<link rel="stylesheet" href="../assets/remedial/unit.css?v=20261219b">
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.g h3{margin:4px 0 2px;color:var(--navy)}
+.g .who{font-size:.9rem;color:#5b7383;margin-bottom:8px}
+.g a.ch{display:block;background:var(--pale);border-radius:10px;padding:10px 12px;margin:6px 0;color:var(--navy);text-decoration:none;font-weight:700}
+.g a.ch:hover,.g a.ch:focus-visible{background:#d9eef0}
+.g a.wb{display:inline-block;margin-top:6px;background:#f0a500;color:#102f46;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700}
+.how{display:flex;gap:10px;flex-wrap:wrap}.how div{flex:1 1 180px;background:var(--pale);border-radius:10px;padding:10px 12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="small"><a href="../index.html">English Steps to Success</a> · Term 2 Remedial</div>
+  <h1>Term 2 Remedial Practice · Cycle 3</h1>
+  <div class="small">Easy steps on the same topics as your Term 2 lessons. Find your class, choose a chapter and start.</div>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><b>1. Find your class</b><br>Some classes share the same book, so they share a card.</div>
+      <div><b>2. Choose your level</b><br>🟢 Support · 🟡 Core · 🔵 Stretch. You can change any time.</div>
+      <div><b>3. Do the 6 steps</b><br>Words → Grammar → Reading → Listen &amp; say → Writing → Mini-check.</div>
+      <div><b>4. Print the workbook</b><br>Extra easy activities for every lesson, in CCG order.</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Choose your class</h2>
+    <div class="groups" id="groups"></div>
+  </section>
+</main>
+<footer>Original practice written from the Term 2 CCG (2026–2027). Prepared by Ms Rana Rayes, Cycle 3 English Language Teacher.</footer>
+<script>
+{
+const G=[
+ {slug:"grade9-general",name:"Grade 9 General",who:"Grade 9 General",ch:["Chapter 3: Nearest and Dearest 💞","Chapter 4: Get Well Soon! 🩺"]},
+ {slug:"grade9-advanced-10-general",name:"Grade 9 Advanced / Grade 10 General",who:"Same course for both classes",ch:["Chapter 3: Diet? A Piece of Cake! 🥗","Chapter 4: A Connected World 🌍"]},
+ {slug:"grade10-advanced-11-general",name:"Grade 10 Advanced / Grade 11 General",who:"Same course for both classes",ch:["Chapter 3: Let's Hang Out! 🤝","Chapter 4: Get Up, Go Out, Get Moving! 🏃"]},
+ {slug:"grade11-advanced-12-general",name:"Grade 11 Advanced / Grade 12 General",who:"Same course for both classes",ch:["Chapter 3: The Way We Live 🏡","Chapter 4: World Village 🌐"]},
+ {slug:"grade12-advanced",name:"Grade 12 Advanced",who:"Grade 12 Advanced",soon:true,ch:["Chapter 3: Compete or Cooperate? 🏆","Chapter 4: The Ties That Bind 👨‍👩‍👧"]}
+];
+document.getElementById("groups").innerHTML=G.map(g=>g.soon?'<article class="g"><h3>'+g.name+'</h3><div class="who">Coming soon</div></article>':'<article class="g"><h3>'+g.name+'</h3><div class="who">'+g.who+'</div>'+
+ g.ch.map((c,i)=>'<a class="ch" href="'+g.slug+'/ch'+(i+3)+'.html">'+c+'</a>').join("")+
+ '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a></article>').join("");
+}
+</script>
+</body>
+</html>
