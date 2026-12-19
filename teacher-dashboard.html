@@ -1,54 +1,71 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>English Steps · Teacher Dashboard</title><style>
-:root{font-family:system-ui,Arial,sans-serif;color:#15324a;background:#eef4f6;--teal:#087f82;--line:#d7e6eb;--muted:#5d7180}*{box-sizing:border-box}body{margin:0}
-header{background:linear-gradient(110deg,#102d4e,#047e86);color:#fff;padding:28px max(20px,calc((100vw - 1150px)/2))}header h1{margin:4px 0 6px;font-size:clamp(26px,4vw,40px)}.eyebrow{font-size:13px;letter-spacing:.08em;opacity:.85}
-main{max-width:1150px;margin:22px auto 60px;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #132e4410}h2{margin:0 0 12px;font-size:20px}
-label{font-weight:600;font-size:13px;display:block}input,select{display:block;margin-top:5px;padding:9px 10px;border:1px solid #afc5ce;border-radius:8px;font:inherit;min-width:170px;background:#fff}
+:root{font-family:system-ui,Arial,sans-serif;color:#15324a;background:#eef4f6;--teal:#087f82;--line:#d7e6eb;--muted:#5d7180}*{box-sizing:border-box;min-width:0}body{margin:0}
+header{background:linear-gradient(110deg,#102d4e,#047e86);color:#fff;padding:28px max(20px,calc((100vw - 1150px)/2))}header h1{margin:4px 0 6px;font-size:clamp(26px,4vw,40px)}.eyebrow{font-size:13px;opacity:.85}
+main{max-width:1150px;margin:22px auto 60px;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #132e4410}h2{margin:0 0 6px;font-size:20px}h2+.muted{margin:0 0 12px}
+label{font-weight:600;font-size:13px;display:block}input,select{display:block;margin-top:5px;padding:9px 10px;border:1px solid #afc5ce;border-radius:8px;font:inherit;font-size:16px;min-width:160px;max-width:100%;background:#fff;color:inherit}
 button,.btn{border:0;background:var(--teal);color:#fff;padding:10px 16px;border-radius:9px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button.ghost,.btn.ghost{background:#e5eff2;color:#15324a}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.muted{color:var(--muted);font-size:13px}.err{color:#a3361b;margin-top:8px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:#f6fbfb}.tile b{display:block;font-size:30px;line-height:1.2;margin-top:4px;color:#15324a}.tile span{font-size:13px;color:var(--muted)}
-.chart{position:relative;height:230px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #c7d6dc;padding:22px 0 0}.bar{flex:1;position:relative;height:100%;display:flex;align-items:flex-end;cursor:default}.bar i{display:block;width:100%;background:var(--teal);border-radius:4px 4px 0 0;min-height:0}.bar:hover i{background:#05666a}.bar em{position:absolute;bottom:calc(var(--h) + 4px);left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:#15324a}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:#f6fbfb}.tile b{display:block;font-size:30px;line-height:1.2;margin-top:4px}.tile span{font-size:13px;color:var(--muted)}.tile.mine{background:#fff7e8;border-color:#f0d9a8}
+.chart{height:220px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #c7d6dc;padding-top:22px}.bar{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;background:var(--teal);border-radius:4px 4px 0 0}.bar:hover i{background:#05666a}.bar em{position:absolute;bottom:calc(var(--h) + 4px);left:0;right:0;text-align:center;font-style:normal;font-size:12px}
 .xlabels{display:flex;gap:6px;margin-top:6px}.xlabels span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
 #tip{position:fixed;pointer-events:none;background:#15324a;color:#fff;font-size:13px;padding:6px 9px;border-radius:7px;display:none;z-index:9}
-.scroller{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e5eef1;white-space:nowrap}th{background:#eef6f7;cursor:pointer;position:sticky;top:0}td.n,th.n{text-align:right}
-.hidden{display:none}@media print{.no-print{display:none!important}header{background:#fff;color:#15324a}.panel{box-shadow:none}}
+.scroller{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e5eef1;white-space:nowrap}th{background:#eef6f7}th[data-k]{cursor:pointer}td.n,th.n{text-align:right}
+.lock{display:inline-block;font-size:12px;background:#fff1d6;color:#7a5200;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle;font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 70px;gap:6px 12px;align-items:center;margin:8px 0;font-size:14px}.pair .bars{display:grid;gap:3px}.pair .b{height:12px;border-radius:0 4px 4px 0;background:#9cc9cb}.pair .b.a{background:var(--teal)}.pair .chg{text-align:right;font-weight:600}.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-bottom:4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hero .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero .big div{border-radius:14px;padding:16px 18px;background:#eef7f7;border:1px solid var(--line)}.hero .big div:first-child{background:#102d4e;color:#fff;border-color:#102d4e}.hero .big div:first-child span{color:#cfe3ea}.hero span{font-size:14px;color:var(--muted);font-weight:600}.hero b{display:block;font-size:clamp(36px,6vw,56px);line-height:1.1;margin-top:4px}.hero .muted{margin:10px 0 0}@media(max-width:560px){.hero .big{grid-template-columns:1fr}}
+.hidden{display:none!important}@media print{.no-print{display:none!important}header{background:#fff;color:#15324a}.panel{box-shadow:none}}
 </style></head><body>
-<header><div class="eyebrow">ENGLISH STEPS TO SUCCESS · TEACHER VIEW</div><h1>Student Usage Dashboard</h1><div>How many students use the platform, and how far they have progressed.</div></header>
+<header><div class="eyebrow">English Steps to Success · teacher view</div><h1>Student Usage Dashboard</h1><div>How many students use the platform, where they study, and how far they have progressed.</div></header>
 <main>
 <section class="panel no-print" id="login"><h2>Open the dashboard</h2>
-<p class="muted">Enter the teacher key you set in the Google Sheet script. It is kept only for this browser tab.</p>
-<div class="row"><label id="urlWrap">Google Sheet web app URL<input id="url" placeholder="https://script.google.com/macros/s/…/exec" style="min-width:340px"></label><label>Teacher key<input id="key" type="password" autocomplete="current-password"></label><button id="go">Open</button></div>
+<p class="muted">Enter the teacher password you set in the Google Sheet script. It is kept only for this browser tab.</p>
+<div class="row"><label id="urlWrap">Google Sheet web app URL<input id="url" placeholder="https://script.google.com/macros/s/…/exec" style="min-width:min(340px,100%)"></label><label>Teacher password<input id="key" type="password" autocomplete="current-password"></label><button id="go">Open</button></div>
 <div class="err" id="err" role="alert"></div></section>
 
 <div id="dash" class="hidden">
+<section class="panel hero" aria-label="Headline numbers"><div class="big"><div><span>Total joined</span><b id="hTotal">0</b></div><div><span>Students</span><b id="hStu">0</b></div><div><span>Teachers / visitors</span><b id="hVis">0</b></div></div><p class="muted" id="hNote">Everyone who has joined, for the filters below.</p></section>
 <section class="panel no-print"><div class="row">
 <label>Term<select id="term"></select></label>
-<label>Grade and stream<select id="fGroup"></select></label>
-<label>Teacher<select id="fTeacher"></select></label>
-<label>Class<select id="fClass"></select></label>
-<button class="ghost" id="reload">Refresh data</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" onclick="window.print()">Print</button>
+<label>Emirate<select id="fEm"></select></label>
+<label>School<select id="fSc"></select></label>
+<label>Grade and stream<select id="fGr"></select></label>
+<button class="ghost" id="reload">Refresh data</button><button class="ghost" id="csv">Download my students (CSV)</button>
 <a class="btn ghost" id="gcLink" target="_blank" rel="noopener">Anonymous visits ↗</a>
 </div><p class="muted" id="updated"></p></section>
 
-<section class="panel"><h2>Overview</h2><div class="tiles">
-<div class="tile"><span>Students signed in</span><b id="kStudents">0</b><span id="kClasses"></span></div>
+<section class="panel"><h2>Overview</h2><p class="muted">Everyone who joined. Students from other schools are anonymous.</p><div class="tiles">
+<div class="tile"><span>Students joined</span><b id="kStudents">0</b><span id="kWhere"></span></div>
 <div class="tile"><span>Active in last 7 days</span><b id="k7">0</b></div>
 <div class="tile"><span>Active in last 30 days</span><b id="k30">0</b></div>
 <div class="tile"><span>Diagnostic completed</span><b id="kDiag">0</b></div>
-<div class="tile"><span>Final assessment completed</span><b id="kFinal">0</b></div>
-<div class="tile"><span>Average library units</span><b id="kUnits">0</b><span>out of 36</span></div>
+<div class="tile"><span>Started a Term 2 unit</span><b id="kT2">0</b></div>
+<div class="tile"><span>Teachers and visitors</span><b id="kVis">0</b><span>not counted as students</span></div>
+<div class="tile mine"><span>My remedial students</span><b id="kMine">0</b><span>joined with a class PIN</span></div>
 </div></section>
 
 <section class="panel"><h2>Active students per week</h2><p class="muted">Students who opened any page that week (last 12 weeks).</p><div class="chart" id="chart"></div><div class="xlabels" id="xl"></div></section>
 
+<section class="panel"><h2>By emirate and school</h2><p class="muted">School names are grouped even if students type them differently (capitals, spaces).</p><div class="scroller"><table id="tSchool"></table></div></section>
 <section class="panel"><h2>By grade and stream</h2><p class="muted">Classes that share the same curriculum are counted together.</p><div class="scroller"><table id="tGroup"></table></div></section>
-<section class="panel"><h2>Term 2 units</h2><p class="muted">Students who did at least one activity in each Term 2 unit, and their best mini-check score.</p><div class="scroller"><table id="tTerm2"></table></div></section>
-<section class="panel"><h2>By class</h2><div class="scroller"><table id="tClass"></table></div></section>
-<section class="panel"><h2>Students</h2><div class="row no-print" style="margin-bottom:10px"><label>Search<input id="q" placeholder="Name or class"></label></div><div class="scroller"><table id="tStudents"></table></div>
-<p class="muted">Scores are automatically marked objective questions out of 16. Writing is not included. Library units: units with at least one completed activity.</p></section>
+<section class="panel"><h2>Term 2 units</h2><p class="muted">Students who did at least one activity in each unit, the level they chose, and their best mini-check score.</p><div class="scroller"><table id="tTerm2"></table></div></section>
+
+<section class="panel"><h2>Term 2 diagnostic: before and after</h2><p class="muted">Start of term: 30 marks. End of term: 36 marks. The core score uses the same 30 marks in both tests, so before and after compare like with like. Averages use only students who did both tests.</p>
+<div class="tiles"><div class="tile"><span>Did the “before” test</span><b id="dPre">0</b></div><div class="tile"><span>Did the “after” test</span><b id="dPost">0</b></div><div class="tile"><span>Core score before</span><b id="dPreAvg">—</b><span id="dBoth"></span></div><div class="tile"><span>Core score after</span><b id="dPostAvg">—</b><span id="dChange"></span></div></div>
+<h3 style="margin:20px 0 6px">By skill</h3><div id="dSkills"></div>
+<h3 style="margin:20px 0 6px">By class level</h3><div class="scroller"><table id="tDiag"></table></div></section>
+
+<section class="panel"><h2>Term 2 mock exams</h2><p class="muted">Students who tried each mock, and the average of their best scores.</p><div class="scroller"><table id="tMocks"></table></div></section>
+
+<section class="panel"><h2>My remedial classes <span class="lock">🔒 student codes</span></h2><p class="muted">Only students who joined with one of your class PINs, shown by the student code you gave them. Keep your list of who has which code in your own file.</p><div class="scroller"><table id="tClass"></table></div>
+<div class="row no-print" style="margin:16px 0 10px"><label>Search my students<input id="q" placeholder="Code or class"></label></div><div class="scroller"><table id="tStudents"></table></div>
+<p class="muted">Diagnostic and final: automatically marked objective questions out of 16.</p>
+<h3 style="margin:22px 0 4px">Term 2 scores by student code</h3><p class="muted">Best scores saved on each student's device and sent automatically. Ch = best mini-check in that chapter (level chosen). Mocks: R = reading paper, W = writing paper. Written work is never sent.</p>
+<div class="scroller"><table id="tT2Scores"></table></div></section>
 </div>
 <div id="tip"></div>
 </main>
 <script>
+{
 // ===== Settings: paste the same values used in es-tracker.js =====
 const SHEET_URL = '';          // Google Apps Script web app URL (ends with /exec)
 const GOATCOUNTER = '';        // e.g. 'englishsteps'
@@ -58,97 +75,144 @@ const TERMS = [
   ['Term 2 · 2026–27', '2027-01-04', '2027-03-26'],
   ['Term 3 · 2026–27', '2027-04-12', '2027-07-02']
 ];
-const GROUPS = {'grade9-general':'Grade 9 General','grade9-advanced-10-general':'Grade 9 Adv / 10 Gen','grade10-advanced-11-general':'Grade 10 Adv / 11 Gen','grade11-advanced-12-general':'Grade 11 Adv / 12 Gen','grade12-advanced':'Grade 12 Advanced','other':'Other'};
+const MOCK_GROUPS = {'g9gen':'Grade 9 General','g9a10g':'Grade 9 Adv / 10 Gen','g10a11g':'Grade 10 Adv / 11 Gen','g11a12g':'Grade 11 Adv / 12 Gen','g12a':'Grade 12 Advanced'};
+const GROUPS = {'grade9-general':'Grade 9 General','grade9-advanced-10-general':'Grade 9 Adv / 10 Gen','grade10-advanced-11-general':'Grade 10 Adv / 11 Gen','grade11-advanced-12-general':'Grade 11 Adv / 12 Gen','grade12-advanced':'Grade 12 Advanced','visitor':'Teacher / visitor'};
 // Optional friendly names for Term 2 units (key after es_t2_). Unknown units show their key.
-const UNIT_NAMES = {'g9g_ch3':'Grade 9 General · Ch 3 Nearest and Dearest'};
+const UNIT_NAMES = {'g9g_ch3':'Grade 9 General · Ch 3','g9g_ch4':'Grade 9 General · Ch 4','g9a10g_ch3':'Grade 9 Adv / 10 Gen · Ch 3','g9a10g_ch4':'Grade 9 Adv / 10 Gen · Ch 4','g10a11g_ch3':'Grade 10 Adv / 11 Gen · Ch 3','g10a11g_ch4':'Grade 10 Adv / 11 Gen · Ch 4','g11a12g_ch3':'Grade 11 Adv / 12 Gen · Ch 3','g11a12g_ch4':'Grade 11 Adv / 12 Gen · Ch 4','g12a_ch3':'Grade 12 Advanced · Ch 3','g12a_ch4':'Grade 12 Advanced · Ch 4'};
 // =================================================================
-const H=['id','name','cls','teacher','school','first','last','days','page','diagDone','diag','diagLevel','finalDone','final','weeks','units','byLevel','extra','group','t2units','t2'];
+const H=['id','emirate','school','group','cls','code','first','last','days','page','diagDone','diag','diagLevel','finalDone','final','weeks','units','byLevel','t2units','t2','extra','mockPapers','mocks','role','t2diag'];
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?String(v).slice(0,10):d.toLocaleDateString('en-CA')};
-let students=[],activity=[],sortKey='last',sortDir=-1;
-const url=()=>SHEET_URL||$('url').value.trim()||localStorage.getItem('es_teacher_url')||'';
-if(SHEET_URL)$('urlWrap').classList.add('hidden');else $('url').value=localStorage.getItem('es_teacher_url')||'';
-$('key').value=sessionStorage.getItem('es_teacher_key')||'';
-if(GOATCOUNTER)$('gcLink').href='https://'+GOATCOUNTER+'.goatcounter.com';else $('gcLink').classList.add('hidden');
-const today=new Date().toLocaleDateString('en-CA');
-$('term').innerHTML='<option value="">All time</option>'+TERMS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('');
-{const saved=localStorage.getItem('es_teacher_term');const cur=TERMS.findIndex(t=>today>=t[1]&&(!t[2]||today<=t[2]));$('term').value=saved!==null?saved:(cur>=0?String(cur):'')}
-const range=()=>{const t=TERMS[$('term').value];return t?[t[1],t[2]||'9999-12-31']:['','9999-12-31']};
-const gname=g=>GROUPS[g]||g||'Not given';const uname=u=>UNIT_NAMES[u]||u;
+const store={get:(s,k)=>{try{return s.getItem(k)}catch(e){return null}},set:(s,k,v)=>{try{s.setItem(k,v)}catch(e){}}};
 const parse=v=>{try{return JSON.parse(v||'{}')||{}}catch(e){return {}}};
+const skey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+const gname=g=>GROUPS[g]||g||'Not given';const uname=u=>UNIT_NAMES[u]||u;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;const f1=v=>v==null?'—':String(Math.round(v*10)/10);
+const isNum=v=>v!==''&&v!=null&&isFinite(v);const pct=c=>{const m=String(c||'').match(/^(\d+)\/(\d+)$/);return m?100*m[1]/m[2]:null};
+const today=new Date().toLocaleDateString('en-CA');const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
+let students=[],activity=[],schoolNames={},sortKey='last',sortDir=-1;
+const url=()=>SHEET_URL||$('url').value.trim()||store.get(localStorage,'es_teacher_url')||'';
+if(SHEET_URL)$('urlWrap').classList.add('hidden');else $('url').value=store.get(localStorage,'es_teacher_url')||'';
+$('key').value=store.get(sessionStorage,'es_teacher_key')||'';
+if(GOATCOUNTER)$('gcLink').href='https://'+GOATCOUNTER+'.goatcounter.com';else $('gcLink').classList.add('hidden');
+$('term').innerHTML='<option value="">All time</option>'+TERMS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('');
+{const saved=store.get(localStorage,'es_teacher_term');const cur=TERMS.findIndex(t=>today>=t[1]&&(!t[2]||today<=t[2]));$('term').value=saved!==null?saved:(cur>=0?String(cur):'')}
+const range=()=>{const t=TERMS[$('term').value];return t?[t[1],t[2]||'9999-12-31']:['','9999-12-31']};
 
 async function load(){
   $('err').textContent='';const u=url(),k=$('key').value;
   if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){$('err').textContent='Please paste the Google Sheet web app URL (it starts with https://script.google.com/).';return}
-  if(!k){$('err').textContent='Please enter the teacher key.';return}
+  if(!k){$('err').textContent='Please enter the teacher password.';return}
   $('go').disabled=true;$('go').textContent='Loading…';
   try{
-    const r=await fetch(u+'?key='+encodeURIComponent(k));const d=await r.json();
-    if(!d.ok){$('err').textContent=d.error==='wrong key'?'That teacher key is not correct.':'The Sheet replied: '+d.error;return}
-    if(!SHEET_URL)localStorage.setItem('es_teacher_url',u);sessionStorage.setItem('es_teacher_key',k);
+    const r=await fetch(u,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'data',key:k})});const d=await r.json();
+    if(!d.ok){$('err').textContent=d.error==='wrong key'?'That password is not correct.':'The Sheet replied: '+(d.error||'error');return}
+    if(!SHEET_URL)store.set(localStorage,'es_teacher_url',u);store.set(sessionStorage,'es_teacher_key',k);
     students=d.students.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]])));
-    activity=d.activity.map(r=>({date:day(r[0]),id:r[1],cls:r[2],teacher:r[3],page:r[4],group:r[5]}));
-    students.forEach(s=>{s.t2=parse(s.t2);s.group=s.group||''});
+    students.forEach(s=>{s.t2=parse(s.t2);s.mocks=parse(s.mocks);s.dg=parse(s.t2diag);['pre','post'].forEach(k=>{if(s.dg[k]&&s.dg[k].preview)delete s.dg[k]});s.visitor=s.role==='visitor'||s.group==='visitor';s.sk=skey(s.school)});
+    // most common spelling of each school
+    const sp={};students.forEach(s=>{const m=sp[s.sk]||(sp[s.sk]={});m[s.school]=(m[s.school]||0)+1});
+    schoolNames=Object.fromEntries(Object.entries(sp).map(([k,m])=>[k,Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]]));
+    activity=d.activity.map(r=>({date:day(r[0]),id:r[1]}));
     $('login').classList.add('hidden');$('dash').classList.remove('hidden');
-    $('updated').textContent='Data loaded '+new Date().toLocaleString()+' · '+students.length+' students in the Sheet';
+    $('updated').textContent='Data loaded '+new Date().toLocaleString()+' · '+students.length+' people in the Sheet';
     fillFilters();render();
   }catch(e){$('err').textContent='Could not reach the Google Sheet. Check the URL and that the script is deployed for "Anyone".'}
   finally{$('go').disabled=false;$('go').textContent='Open'}
 }
-function opts(sel,vals,all){const cur=sel.value;sel.innerHTML='<option value="">'+all+'</option>'+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option>${esc(v)}</option>`).join('');sel.value=cur}
-function fillFilters(){const gv=$('fGroup').value;$('fGroup').innerHTML='<option value="">All grades</option>'+Object.entries(GROUPS).filter(([k])=>students.some(s=>s.group===k)).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');$('fGroup').value=gv;opts($('fTeacher'),students.map(s=>s.teacher),'All teachers');opts($('fClass'),students.filter(s=>!$('fTeacher').value||s.teacher===$('fTeacher').value).map(s=>s.cls),'All classes')}
+function setOpts(sel,pairs,all){const cur=sel.value;sel.innerHTML='<option value="">'+all+'</option>'+pairs.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');sel.value=pairs.some(p=>p[0]===cur)?cur:''}
+function fillFilters(){
+  setOpts($('fEm'),[...new Set(students.map(s=>s.emirate).filter(Boolean))].sort().map(e=>[e,e]),'All emirates');
+  setOpts($('fSc'),[...new Set(students.filter(s=>!$('fEm').value||s.emirate===$('fEm').value).map(s=>s.sk).filter(Boolean))].map(k=>[k,schoolNames[k]]).sort((a,b)=>a[1].localeCompare(b[1])),'All schools');
+  setOpts($('fGr'),Object.entries(GROUPS).filter(([k])=>k!=='visitor'&&students.some(s=>s.group===k)),'All grades');
+}
 function activeIds(){const [a,b]=range();return new Set(activity.filter(x=>x.date>=a&&x.date<=b).map(x=>x.id))}
-function filtered(){const g=$('fGroup').value,t=$('fTeacher').value,c=$('fClass').value,q=$('q').value.trim().toLowerCase();const inTerm=$('term').value===''?null:activeIds();
-  return students.filter(s=>(!inTerm||inTerm.has(s.id))&&(!g||s.group===g)&&(!t||s.teacher===t)&&(!c||s.cls===c))
-    .map(s=>({...s,q:(s.name+' '+s.cls).toLowerCase()})).filter(s=>!q||s.q.includes(q))}
-const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
-const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length):null;const f1=v=>v==null?'—':(Math.round(v*10)/10).toString();
-const isNum=v=>v!==''&&v!=null&&isFinite(v);
+function filtered(vis){if(!students.length)return [];const e=$('fEm').value,sc=$('fSc').value,g=$('fGr').value;const inTerm=$('term').value===''?null:activeIds();
+  return students.filter(s=>(vis?s.visitor:!s.visitor)&&(!inTerm||inTerm.has(s.id))&&(!e||s.emirate===e)&&(!sc||s.sk===sc)&&(!g||s.group===g))}
+function t2checks(list){const c=[];list.forEach(s=>Object.values(s.t2).forEach(u=>{const p=pct(u.check);if(p!=null)c.push(p)}));return c}
+const empty=(id,n)=>{if(!$(id).tBodies[0]?.rows.length)$(id).insertAdjacentHTML('beforeend',`<tr><td colspan="${n}" class="muted">No students yet for this filter.</td></tr>`)};
 
 function render(){
   const list=filtered(),ids=new Set(list.map(s=>s.id));const [since,until]=range();
   const act=activity.filter(a=>ids.has(a.id)&&a.date>=since&&a.date<=until);
-  const activeIn=n=>new Set(act.filter(a=>a.date>=ago(n)).map(a=>a.id)).size;
-  $('kStudents').textContent=list.length;$('kClasses').textContent=new Set(list.map(s=>s.cls)).size+' classes';
-  $('k7').textContent=activeIn(7);$('k30').textContent=activeIn(30);
-  $('kDiag').textContent=list.filter(s=>s.diagDone==='Yes').length;$('kFinal').textContent=list.filter(s=>s.finalDone==='Yes').length;
-  $('kUnits').textContent=f1(avg(list.map(s=>Number(s.units)||0)));
+  const recent=new Set(act.filter(a=>a.date>=ago(7)).map(a=>a.id));
+  $('kStudents').textContent=list.length;
+  $('kWhere').textContent=new Set(list.map(s=>s.sk)).size+' schools · '+new Set(list.map(s=>s.emirate)).size+' emirates';
+  $('k7').textContent=recent.size;$('k30').textContent=new Set(act.filter(a=>a.date>=ago(30)).map(a=>a.id)).size;
+  $('kDiag').textContent=list.filter(s=>s.diagDone==='Yes').length;
+  $('kT2').textContent=list.filter(s=>Number(s.t2units)>0).length;
+  const mine=list.filter(s=>s.cls);$('kMine').textContent=mine.length;
+  {const vis=filtered(true).length;$('kVis').textContent=vis;$('hVis').textContent=vis;$('hStu').textContent=list.length;$('hTotal').textContent=list.length+vis;
+   const f=[$('term').selectedOptions[0],$('fEm').selectedOptions[0],$('fSc').selectedOptions[0],$('fGr').selectedOptions[0]].filter(o=>o&&o.value!=='').map(o=>o.textContent);
+   $('hNote').textContent=f.length?'Showing: '+f.join(' · '):'Everyone who has joined, all time.'}
+  // term 2 diagnostic
+  const cp=x=>x&&x.core&&x.core[1]>0?100*x.core[0]/x.core[1]:null;
+  const pre=list.filter(s=>s.dg.pre),post=list.filter(s=>s.dg.post),both=list.filter(s=>cp(s.dg.pre)!=null&&cp(s.dg.post)!=null);
+  const pa=avg(both.map(s=>cp(s.dg.pre))),qa=avg(both.map(s=>cp(s.dg.post)));
+  $('dPre').textContent=pre.length;$('dPost').textContent=post.length;
+  $('dPreAvg').textContent=pa==null?'—':Math.round(pa)+'%';$('dPostAvg').textContent=qa==null?'—':Math.round(qa)+'%';
+  $('dBoth').textContent=both.length+' did both';$('dChange').textContent=pa==null?'':((Math.round(qa)-Math.round(pa)>=0?'+':'')+(Math.round(qa)-Math.round(pa))+' points');
+  const SK=[['vocab','Vocabulary'],['grammar','Grammar'],['reading','Reading'],['writing','Writing']];
+  const sp=(x,k)=>{const v=x&&x.skills&&x.skills[k];return v&&v[1]>0?100*v[0]/v[1]:null};
+  $('dSkills').innerHTML=both.length?'<div class="legend"><span><i style="background:#9cc9cb"></i>Before</span><span><i style="background:#087f82"></i>After</span></div>'+SK.map(([k,l])=>{const bb=both.filter(s=>sp(s.dg.pre,k)!=null&&sp(s.dg.post,k)!=null);const a=avg(bb.map(s=>sp(s.dg.pre,k))),c=avg(bb.map(s=>sp(s.dg.post,k)));if(a==null)return '';
+    return `<div class="pair" title="${l}: before ${Math.round(a)}%, after ${Math.round(c)}% (${bb.length} students)"><span>${l}</span><div class="bars"><div class="b" style="width:${a}%"></div><div class="b a" style="width:${c}%"></div></div><span class="chg">${Math.round(c)-Math.round(a)>=0?'+':''}${Math.round(c)-Math.round(a)}</span></div>`}).join('')+'<p class="muted">Average % per skill. The number on the right is the change in points. Writing is auto-marked (length, topic, punctuation, linking words), so you can adjust it after reading the work.</p>':'<p class="muted">No students have done both tests yet.</p>';
+  const CL=['9G','9A','10G','10A','11G','11A','12G','12A'];const byc={};list.forEach(s=>{const c=(s.dg.pre||s.dg.post||{}).cls;if(c)(byc[c]=byc[c]||[]).push(s)});
+  $('tDiag').innerHTML='<thead><tr><th>Class level</th><th class="n">Before</th><th class="n">After</th><th class="n">Did both</th><th class="n">Core before</th><th class="n">Core after</th><th class="n">Change</th></tr></thead><tbody>'+
+    (Object.keys(byc).sort((a,b)=>CL.indexOf(a)-CL.indexOf(b)).map(c=>{const g=byc[c],bt=g.filter(s=>cp(s.dg.pre)!=null&&cp(s.dg.post)!=null);const a=avg(bt.map(s=>cp(s.dg.pre))),z=avg(bt.map(s=>cp(s.dg.post)));
+    return `<tr><td>${esc(c)}</td><td class="n">${g.filter(s=>s.dg.pre).length}</td><td class="n">${g.filter(s=>s.dg.post).length}</td><td class="n">${bt.length}</td><td class="n">${a==null?'—':Math.round(a)+'%'}</td><td class="n">${z==null?'—':Math.round(z)+'%'}</td><td class="n">${a==null?'—':(Math.round(z)-Math.round(a)>=0?'+':'')+(Math.round(z)-Math.round(a))}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No Term 2 diagnostic results yet.</td></tr>')+'</tbody>';
   // weekly chart (weeks start Monday)
-  const monday=d=>{d=new Date(d+'T00:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.toLocaleDateString('en-CA')};
-  const weeks=[];let m=monday(new Date().toLocaleDateString('en-CA'));for(let i=11;i>=0;i--){const d=new Date(m+'T00:00:00');d.setDate(d.getDate()-7*i);weeks.push(d.toLocaleDateString('en-CA'))}
+  const monday=d=>{d=new Date(d+'T00:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toLocaleDateString('en-CA')};
+  const weeks=[];const m0=monday(today);for(let i=11;i>=0;i--){const d=new Date(m0+'T00:00:00');d.setDate(d.getDate()-7*i);weeks.push(d.toLocaleDateString('en-CA'))}
   const per=weeks.map(w=>new Set(act.filter(a=>monday(a.date)===w).map(a=>a.id)).size);const max=Math.max(1,...per);
   $('chart').innerHTML=per.map((n,i)=>{const h=Math.round(100*n/max);return `<div class="bar" data-tip="Week of ${weeks[i]}: ${n} student${n===1?'':'s'}" style="--h:${h}%"><em>${n||''}</em><i style="height:${h}%"></i></div>`}).join('');
   $('xl').innerHTML=weeks.map(w=>`<span>${new Date(w+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`).join('');
-  const recent=new Set(act.filter(a=>a.date>=ago(7)).map(a=>a.id));
-  // by group
+  // by emirate and school
+  const bs={};list.forEach(s=>{const k=(s.emirate||'—')+'\u0001'+s.sk;(bs[k]=bs[k]||[]).push(s)});
+  $('tSchool').innerHTML='<thead><tr><th>Emirate</th><th>School</th><th class="n">Students</th><th class="n">Active 7 days</th><th class="n">Diagnostic done</th><th class="n">Avg library units /36</th><th class="n">Term 2 units started (avg)</th><th class="n">Diagnostic core: before → after</th></tr></thead><tbody>'+
+    Object.entries(bs).sort((a,b)=>b[1].length-a[1].length).map(([k,g])=>`<tr><td>${esc(k.split('\u0001')[0])}</td><td>${esc(schoolNames[g[0].sk]||'—')}</td><td class="n">${g.length}</td><td class="n">${g.filter(s=>recent.has(s.id)).length}</td><td class="n">${g.filter(s=>s.diagDone==='Yes').length}</td><td class="n">${f1(avg(g.map(s=>Number(s.units)||0)))}</td><td class="n">${f1(avg(g.map(s=>Number(s.t2units)||0)))}</td><td class="n">${dcell(g)}</td></tr>`).join('')+'</tbody>';
+  empty('tSchool',8);
+  // by grade and stream
   const gg={};list.forEach(s=>(gg[s.group]=gg[s.group]||[]).push(s));
-  $('tGroup').innerHTML='<thead><tr><th>Grade and stream</th><th class="n">Students</th><th class="n">Classes</th><th class="n">Active 7 days</th><th class="n">Diagnostic done</th><th class="n">Term 2 units started (avg)</th><th class="n">Term 2 mini-check avg</th></tr></thead><tbody>'+
-    Object.keys(GROUPS).concat(['']).filter(k=>gg[k]).map(k=>{const g=gg[k];const checks=[];g.forEach(s=>Object.values(s.t2).forEach(u=>{const m=String(u.check||'').match(/^(\d+)\/(\d+)$/);if(m)checks.push(100*m[1]/m[2])}));
-    return `<tr><td>${esc(gname(k))}</td><td class="n">${g.length}</td><td class="n">${new Set(g.map(s=>s.cls)).size}</td><td class="n">${g.filter(s=>recent.has(s.id)).length}</td><td class="n">${g.filter(s=>s.diagDone==='Yes').length}</td><td class="n">${f1(avg(g.map(s=>Number(s.t2units)||0)))}</td><td class="n">${checks.length?Math.round(avg(checks))+'%':'—'}</td></tr>`}).join('')+'</tbody>';
-  if(!list.length)$('tGroup').innerHTML+='<tr><td colspan="7" class="muted">No students yet for this filter.</td></tr>';
-  const units={};list.forEach(s=>Object.entries(s.t2).forEach(([k,u])=>{if(!u.acts)return;const x=units[k]||(units[k]={n:0,lv:{support:0,core:0,stretch:0},checks:[]});x.n++;if(x.lv[u.lv]!=null)x.lv[u.lv]++;const m=String(u.check||'').match(/^(\d+)\/(\d+)$/);if(m)x.checks.push(100*m[1]/m[2])}));
+  $('tGroup').innerHTML='<thead><tr><th>Grade and stream</th><th class="n">Students</th><th class="n">Schools</th><th class="n">Active 7 days</th><th class="n">Diagnostic done</th><th class="n">Term 2 units started (avg)</th><th class="n">Term 2 mini-check avg</th></tr></thead><tbody>'+
+    Object.keys(GROUPS).concat(['']).filter(k=>gg[k]).map(k=>{const g=gg[k],c=t2checks(g);
+    return `<tr><td>${esc(gname(k))}</td><td class="n">${g.length}</td><td class="n">${new Set(g.map(s=>s.sk)).size}</td><td class="n">${g.filter(s=>recent.has(s.id)).length}</td><td class="n">${g.filter(s=>s.diagDone==='Yes').length}</td><td class="n">${f1(avg(g.map(s=>Number(s.t2units)||0)))}</td><td class="n">${c.length?Math.round(avg(c))+'%':'—'}</td></tr>`}).join('')+'</tbody>';
+  empty('tGroup',7);
+  // term 2 units
+  const units={};list.forEach(s=>Object.entries(s.t2).forEach(([k,u])=>{if(!u.acts)return;const x=units[k]||(units[k]={n:0,lv:{support:0,core:0,stretch:0},checks:[]});x.n++;if(x.lv[u.lv]!=null)x.lv[u.lv]++;const p=pct(u.check);if(p!=null)x.checks.push(p)}));
   $('tTerm2').innerHTML='<thead><tr><th>Unit</th><th class="n">Students started</th><th class="n">🟢 Support</th><th class="n">🟡 Core</th><th class="n">🔵 Stretch</th><th class="n">Did mini-check</th><th class="n">Mini-check avg</th></tr></thead><tbody>'+
-    (Object.keys(units).sort().map(k=>{const x=units[k];return `<tr><td>${esc(uname(k))}</td><td class="n">${x.n}</td><td class="n">${x.lv.support}</td><td class="n">${x.lv.core}</td><td class="n">${x.lv.stretch}</td><td class="n">${x.checks.length}</td><td class="n">${x.checks.length?Math.round(avg(x.checks))+'%':'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No Term 2 activity yet.</td></tr>')+'</tbody>';
-  // by class
-  const groups={};list.forEach(s=>{const k=s.cls+'\u0001'+s.teacher;(groups[k]=groups[k]||[]).push(s)});
-  $('tClass').innerHTML='<thead><tr><th>Class</th><th>Teacher</th><th class="n">Students</th><th class="n">Active 7 days</th><th class="n">Diagnostic done</th><th class="n">Final done</th><th class="n">Avg improvement /16</th><th class="n">Avg weeks /6</th><th class="n">Avg library units /36</th></tr></thead><tbody>'+
-    Object.entries(groups).sort().map(([k,g])=>{const [c,t]=k.split('\u0001');const imp=avg(g.filter(s=>isNum(s.diag)&&isNum(s.final)).map(s=>s.final-s.diag));
-    return `<tr><td>${esc(c)}</td><td>${esc(t)}</td><td class="n">${g.length}</td><td class="n">${g.filter(s=>recent.has(s.id)).length}</td><td class="n">${g.filter(s=>s.diagDone==='Yes').length}</td><td class="n">${g.filter(s=>s.finalDone==='Yes').length}</td><td class="n">${imp==null?'—':(imp>0?'+':'')+f1(imp)}</td><td class="n">${f1(avg(g.map(s=>Number(s.weeks)||0)))}</td><td class="n">${f1(avg(g.map(s=>Number(s.units)||0)))}</td></tr>`}).join('')+'</tbody>';
-  if(!list.length)$('tClass').innerHTML+='<tr><td colspan="9" class="muted">No students yet for this filter.</td></tr>';
-  // students
-  const cols=[['name','Name'],['groupName','Grade and stream'],['cls','Class'],['teacher','Teacher'],['first','First seen'],['last','Last seen'],['days','Days active',1],['diag','Diagnostic /16',1],['diagLevel','Start level'],['final','Final /16',1],['weeks','Weeks /6',1],['units','Library units /36',1],['t2units','Term 2 units',1]];
-  list.forEach(s=>s.groupName=gname(s.group));const rows=[...list].sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (isNum(x)&&isNum(y)?x-y:String(x).localeCompare(String(y)))*sortDir});
+    Object.keys(units).sort().map(k=>{const x=units[k];return `<tr><td>${esc(uname(k))}</td><td class="n">${x.n}</td><td class="n">${x.lv.support}</td><td class="n">${x.lv.core}</td><td class="n">${x.lv.stretch}</td><td class="n">${x.checks.length}</td><td class="n">${x.checks.length?Math.round(avg(x.checks))+'%':'—'}</td></tr>`}).join('')+'</tbody>';
+  if(!Object.keys(units).length)$('tTerm2').insertAdjacentHTML('beforeend','<tr><td colspan="7" class="muted">No Term 2 activity yet.</td></tr>');
+  // mock exams
+  const mg={};list.forEach(s=>Object.entries(s.mocks).forEach(([g,ms])=>Object.entries(ms).forEach(([id,m])=>{const x=(mg[g]=mg[g]||{})[id]||(mg[g][id]={n:0,r:[],w:[]});x.n++;const r=pct(m.r),w=pct(m.w);if(r!=null)x.r.push(r);if(w!=null)x.w.push(w)})));
+  const mrows=[];Object.keys(mg).sort((a,b)=>{const o=Object.keys(MOCK_GROUPS);return (o.indexOf(a)+99*(o.indexOf(a)<0))-(o.indexOf(b)+99*(o.indexOf(b)<0))}).forEach(g=>Object.keys(mg[g]).sort().forEach(id=>{const x=mg[g][id];mrows.push(`<tr><td>${esc(MOCK_GROUPS[g]||g)}</td><td>${esc(id.replace(/^mock/i,'Mock '))}</td><td class="n">${x.n}</td><td class="n">${x.r.length?Math.round(avg(x.r))+'%':'—'}</td><td class="n">${x.w.length?Math.round(avg(x.w))+'%':'—'}</td></tr>`)}));
+  $('tMocks').innerHTML='<thead><tr><th>Grade and stream</th><th>Mock</th><th class="n">Students tried</th><th class="n">Reading avg</th><th class="n">Writing avg</th></tr></thead><tbody>'+(mrows.join('')||'<tr><td colspan="5" class="muted">No mock exams yet.</td></tr>')+'</tbody>';
+  // my remedial classes
+  const bc={};mine.forEach(s=>(bc[s.cls]=bc[s.cls]||[]).push(s));
+  $('tClass').innerHTML='<thead><tr><th>Class</th><th class="n">Students</th><th class="n">Active 7 days</th><th class="n">Diagnostic done</th><th class="n">Final done</th><th class="n">Avg improvement /16</th><th class="n">Avg weeks /6</th><th class="n">Avg library units /36</th><th class="n">Term 2 units (avg)</th></tr></thead><tbody>'+
+    Object.keys(bc).sort().map(c=>{const g=bc[c];const imp=avg(g.filter(s=>isNum(s.diag)&&isNum(s.final)).map(s=>s.final-s.diag));
+    return `<tr><td>${esc(c)}</td><td class="n">${g.length}</td><td class="n">${g.filter(s=>recent.has(s.id)).length}</td><td class="n">${g.filter(s=>s.diagDone==='Yes').length}</td><td class="n">${g.filter(s=>s.finalDone==='Yes').length}</td><td class="n">${imp==null?'—':(imp>0?'+':'')+f1(imp)}</td><td class="n">${f1(avg(g.map(s=>Number(s.weeks)||0)))}</td><td class="n">${f1(avg(g.map(s=>Number(s.units)||0)))}</td><td class="n">${f1(avg(g.map(s=>Number(s.t2units)||0)))}</td></tr>`}).join('')+'</tbody>';
+  if(!mine.length)$('tClass').insertAdjacentHTML('beforeend','<tr><td colspan="9" class="muted">None of your PIN students for this filter yet.</td></tr>');
+  const q=$('q').value.trim().toLowerCase();
+  const cols=[['code','Student code'],['cls','Class'],['first','First seen'],['last','Last seen'],['days','Days active',1],['diag','Diagnostic /16',1],['diagLevel','Start level'],['final','Final /16',1],['weeks','Weeks /6',1],['units','Library units /36',1],['t2units','Term 2 units',1]];
+  const rows=mine.filter(s=>!q||(s.code+' '+s.cls).toLowerCase().includes(q)).sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (isNum(x)&&isNum(y)?x-y:String(x).localeCompare(String(y)))*sortDir});
   $('tStudents').innerHTML='<thead><tr>'+cols.map(([k,l,n])=>`<th data-k="${k}" class="${n?'n':''}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
-    rows.map(s=>'<tr>'+cols.map(([k,,n])=>`<td class="${n?'n':''}">${esc(k==='first'||k==='last'?day(s[k]):(s[k]===''?'—':s[k]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+    rows.map(s=>'<tr>'+cols.map(([k,,n])=>`<td class="${n?'n':''}">${esc(k==='first'||k==='last'?day(s[k]):(s[k]===''||s[k]==null?'—':s[k]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('tT2Scores').innerHTML='<thead><tr><th>Student code</th><th>Class</th><th>Ch 3</th><th>Ch 4</th><th>Mock 1</th><th>Mock 2</th><th>Mock 3</th><th>Mock 4</th><th>Diagnostic before → after</th></tr></thead><tbody>'+
+    (rows.map(s=>`<tr><td>${esc(s.code)}</td><td>${esc(s.cls)}</td><td>${t2cell(s,'ch3')}</td><td>${t2cell(s,'ch4')}</td>${['mock1','mock2','mock3','mock4'].map(m=>`<td>${mockcell(s,m)}</td>`).join('')}<td>${dstu(s)}</td></tr>`).join('')||'<tr><td colspan="9" class="muted">No Term 2 scores from your students yet.</td></tr>')+'</tbody>';
 }
-function csv(){const list=filtered();const cols=['name','groupName','cls','teacher','first','last','days','diag','diagLevel','final','weeks','units','byLevel','t2units'];
+function dcell(g){const cp=x=>x&&x.core&&x.core[1]>0?100*x.core[0]/x.core[1]:null;const bt=g.filter(s=>cp(s.dg.pre)!=null&&cp(s.dg.post)!=null);if(!bt.length){const n=g.filter(s=>s.dg.pre).length;return n?n+' did before':'—'}const a=avg(bt.map(s=>cp(s.dg.pre))),z=avg(bt.map(s=>cp(s.dg.post)));return Math.round(a)+'% → '+Math.round(z)+'%'}
+function dstu(s){const f=x=>x&&x.core?esc(x.core[0]+'/'+x.core[1]):'';const a=f(s.dg.pre),b=f(s.dg.post);if(!a&&!b)return '—';const lv=s.dg.pre&&s.dg.pre.level?' ('+esc(s.dg.pre.level)+')':'';const au=(s.dg.post||s.dg.pre||{}).writingAuto?' · writing auto-marked, you can adjust':'';return (a||'—')+' → '+(b||'—')+lv+au}
+function t2cell(s,ch){const e=Object.entries(s.t2).find(([k])=>k.endsWith('_'+ch));if(!e||!e[1].acts)return '—';const u=e[1];const lv={support:'🟢',core:'🟡',stretch:'🔵'}[u.lv]||'';return (u.check?esc(u.check):'started')+(lv?' '+lv:'')}
+function mockcell(s,id){const ms=Object.values(s.mocks)[0]||{};const m=ms[id];if(!m)return '—';return [m.r?'R '+esc(m.r):'',m.w?'W '+esc(m.w):''].filter(Boolean).join(' · ')}
+function csv(){const list=filtered().filter(s=>s.cls);const cols=['code','cls','emirate','school','first','last','days','diag','diagLevel','final','weeks','units','t2units','ch3','ch4','mock1','mock2','mock3','mock4','diag'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const text=['Name,Grade and stream,Class,Teacher,First seen,Last seen,Days active,Diagnostic /16,Start level,Final /16,Weeks /6,Library units /36,Library by level,Term 2 units'].concat(list.map(s=>(s.groupName=gname(s.group),s)).map(s=>cols.map(k=>q(k==='first'||k==='last'?day(s[k]):s[k])).join(','))).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download='english-steps-students-'+new Date().toLocaleDateString('en-CA')+'.csv';a.click()}
+  const text=['Student code,Class,Emirate,School,First seen,Last seen,Days active,Diagnostic /16,Start level,Final /16,Weeks /6,Library units /36,Term 2 units,Ch 3 mini-check,Ch 4 mini-check,Mock 1,Mock 2,Mock 3,Mock 4,Diagnostic before → after'].concat(list.map(s=>cols.map(k=>q(k==='first'||k==='last'?day(s[k]):/^ch\d$/.test(k)?t2cell(s,k).replace(/ \S+$/u,''):/^mock\d$/.test(k)?mockcell(s,k):k==='diag'?dstu(s):s[k])).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));a.download='english-steps-my-students-'+today+'.csv';a.click()}
 $('go').onclick=load;$('key').addEventListener('keydown',e=>{if(e.key==='Enter')load()});$('reload').onclick=load;$('csv').onclick=csv;
-$('term').onchange=()=>{localStorage.setItem('es_teacher_term',$('term').value);render()};$('fGroup').onchange=render;
-$('fTeacher').onchange=()=>{$('fClass').value='';fillFilters();render()};$('fClass').onchange=render;$('q').oninput=render;
+$('term').onchange=()=>{store.set(localStorage,'es_teacher_term',$('term').value);render()};
+$('fEm').onchange=()=>{fillFilters();render()};$('fSc').onchange=render;$('fGr').onchange=render;$('q').oninput=render;
 $('tStudents').addEventListener('click',e=>{const k=e.target.closest('th')?.dataset.k;if(!k)return;sortDir=sortKey===k?-sortDir:1;sortKey=k;render()});
 const tip=$('tip');$('chart').addEventListener('mousemove',e=>{const b=e.target.closest('.bar');if(!b){tip.style.display='none';return}tip.textContent=b.dataset.tip;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-30)+'px'});$('chart').addEventListener('mouseleave',()=>tip.style.display='none');
 if(url()&&$('key').value)load();
+}
 </script></body></html>
