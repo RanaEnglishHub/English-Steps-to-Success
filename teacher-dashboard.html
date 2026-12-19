@@ -45,9 +45,13 @@ button,.btn{border:0;background:var(--teal);color:#fff;padding:10px 16px;border-
 <section class="panel"><h2>By grade and stream</h2><p class="muted">Classes that share the same curriculum are counted together.</p><div class="scroller"><table id="tGroup"></table></div></section>
 <section class="panel"><h2>Term 2 units</h2><p class="muted">Students who did at least one activity in each unit, the level they chose, and their best mini-check score.</p><div class="scroller"><table id="tTerm2"></table></div></section>
 
+<section class="panel"><h2>Term 2 mock exams</h2><p class="muted">Students who tried each mock, and the average of their best scores.</p><div class="scroller"><table id="tMocks"></table></div></section>
+
 <section class="panel"><h2>My remedial classes <span class="lock">🔒 student codes</span></h2><p class="muted">Only students who joined with one of your class PINs, shown by the student code you gave them. Keep your list of who has which code in your own file.</p><div class="scroller"><table id="tClass"></table></div>
 <div class="row no-print" style="margin:16px 0 10px"><label>Search my students<input id="q" placeholder="Code or class"></label></div><div class="scroller"><table id="tStudents"></table></div>
-<p class="muted">Scores are automatically marked objective questions out of 16. Writing is not included.</p></section>
+<p class="muted">Diagnostic and final: automatically marked objective questions out of 16.</p>
+<h3 style="margin:22px 0 4px">Term 2 scores by student code</h3><p class="muted">Best scores saved on each student's device and sent automatically. Ch = best mini-check in that chapter (level chosen). Mocks: R = reading paper, W = writing paper. Written work is never sent.</p>
+<div class="scroller"><table id="tT2Scores"></table></div></section>
 </div>
 <div id="tip"></div>
 </main>
@@ -62,11 +66,12 @@ const TERMS = [
   ['Term 2 · 2026–27', '2027-01-04', '2027-03-26'],
   ['Term 3 · 2026–27', '2027-04-12', '2027-07-02']
 ];
+const MOCK_GROUPS = {'g9gen':'Grade 9 General','g9a10g':'Grade 9 Adv / 10 Gen','g10a11g':'Grade 10 Adv / 11 Gen','g11a12g':'Grade 11 Adv / 12 Gen','g12a':'Grade 12 Advanced'};
 const GROUPS = {'grade9-general':'Grade 9 General','grade9-advanced-10-general':'Grade 9 Adv / 10 Gen','grade10-advanced-11-general':'Grade 10 Adv / 11 Gen','grade11-advanced-12-general':'Grade 11 Adv / 12 Gen','grade12-advanced':'Grade 12 Advanced','visitor':'Teacher / visitor'};
 // Optional friendly names for Term 2 units (key after es_t2_). Unknown units show their key.
-const UNIT_NAMES = {'g9g_ch3':'Grade 9 General · Ch 3 Nearest and Dearest'};
+const UNIT_NAMES = {'g9g_ch3':'Grade 9 General · Ch 3','g9g_ch4':'Grade 9 General · Ch 4','g9a10g_ch3':'Grade 9 Adv / 10 Gen · Ch 3','g9a10g_ch4':'Grade 9 Adv / 10 Gen · Ch 4','g10a11g_ch3':'Grade 10 Adv / 11 Gen · Ch 3','g10a11g_ch4':'Grade 10 Adv / 11 Gen · Ch 4','g11a12g_ch3':'Grade 11 Adv / 12 Gen · Ch 3','g11a12g_ch4':'Grade 11 Adv / 12 Gen · Ch 4','g12a_ch3':'Grade 12 Advanced · Ch 3','g12a_ch4':'Grade 12 Advanced · Ch 4'};
 // =================================================================
-const H=['id','emirate','school','group','cls','code','first','last','days','page','diagDone','diag','diagLevel','finalDone','final','weeks','units','byLevel','t2units','t2','extra'];
+const H=['id','emirate','school','group','cls','code','first','last','days','page','diagDone','diag','diagLevel','finalDone','final','weeks','units','byLevel','t2units','t2','extra','mockPapers','mocks'];
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?String(v).slice(0,10):d.toLocaleDateString('en-CA')};
 const store={get:(s,k)=>{try{return s.getItem(k)}catch(e){return null}},set:(s,k,v)=>{try{s.setItem(k,v)}catch(e){}}};
@@ -95,7 +100,7 @@ async function load(){
     if(!d.ok){$('err').textContent=d.error==='wrong key'?'That password is not correct.':'The Sheet replied: '+(d.error||'error');return}
     if(!SHEET_URL)store.set(localStorage,'es_teacher_url',u);store.set(sessionStorage,'es_teacher_key',k);
     students=d.students.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]])));
-    students.forEach(s=>{s.t2=parse(s.t2);s.sk=skey(s.school)});
+    students.forEach(s=>{s.t2=parse(s.t2);s.mocks=parse(s.mocks);s.sk=skey(s.school)});
     // most common spelling of each school
     const sp={};students.forEach(s=>{const m=sp[s.sk]||(sp[s.sk]={});m[s.school]=(m[s.school]||0)+1});
     schoolNames=Object.fromEntries(Object.entries(sp).map(([k,m])=>[k,Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]]));
@@ -150,6 +155,10 @@ function render(){
   $('tTerm2').innerHTML='<thead><tr><th>Unit</th><th class="n">Students started</th><th class="n">🟢 Support</th><th class="n">🟡 Core</th><th class="n">🔵 Stretch</th><th class="n">Did mini-check</th><th class="n">Mini-check avg</th></tr></thead><tbody>'+
     Object.keys(units).sort().map(k=>{const x=units[k];return `<tr><td>${esc(uname(k))}</td><td class="n">${x.n}</td><td class="n">${x.lv.support}</td><td class="n">${x.lv.core}</td><td class="n">${x.lv.stretch}</td><td class="n">${x.checks.length}</td><td class="n">${x.checks.length?Math.round(avg(x.checks))+'%':'—'}</td></tr>`}).join('')+'</tbody>';
   if(!Object.keys(units).length)$('tTerm2').insertAdjacentHTML('beforeend','<tr><td colspan="7" class="muted">No Term 2 activity yet.</td></tr>');
+  // mock exams
+  const mg={};list.forEach(s=>Object.entries(s.mocks).forEach(([g,ms])=>Object.entries(ms).forEach(([id,m])=>{const x=(mg[g]=mg[g]||{})[id]||(mg[g][id]={n:0,r:[],w:[]});x.n++;const r=pct(m.r),w=pct(m.w);if(r!=null)x.r.push(r);if(w!=null)x.w.push(w)})));
+  const mrows=[];Object.keys(mg).sort((a,b)=>{const o=Object.keys(MOCK_GROUPS);return (o.indexOf(a)+99*(o.indexOf(a)<0))-(o.indexOf(b)+99*(o.indexOf(b)<0))}).forEach(g=>Object.keys(mg[g]).sort().forEach(id=>{const x=mg[g][id];mrows.push(`<tr><td>${esc(MOCK_GROUPS[g]||g)}</td><td>${esc(id.replace(/^mock/i,'Mock '))}</td><td class="n">${x.n}</td><td class="n">${x.r.length?Math.round(avg(x.r))+'%':'—'}</td><td class="n">${x.w.length?Math.round(avg(x.w))+'%':'—'}</td></tr>`)}));
+  $('tMocks').innerHTML='<thead><tr><th>Grade and stream</th><th>Mock</th><th class="n">Students tried</th><th class="n">Reading avg</th><th class="n">Writing avg</th></tr></thead><tbody>'+(mrows.join('')||'<tr><td colspan="5" class="muted">No mock exams yet.</td></tr>')+'</tbody>';
   // my remedial classes
   const bc={};mine.forEach(s=>(bc[s.cls]=bc[s.cls]||[]).push(s));
   $('tClass').innerHTML='<thead><tr><th>Class</th><th class="n">Students</th><th class="n">Active 7 days</th><th class="n">Diagnostic done</th><th class="n">Final done</th><th class="n">Avg improvement /16</th><th class="n">Avg weeks /6</th><th class="n">Avg library units /36</th><th class="n">Term 2 units (avg)</th></tr></thead><tbody>'+
@@ -161,10 +170,14 @@ function render(){
   const rows=mine.filter(s=>!q||(s.code+' '+s.cls).toLowerCase().includes(q)).sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (isNum(x)&&isNum(y)?x-y:String(x).localeCompare(String(y)))*sortDir});
   $('tStudents').innerHTML='<thead><tr>'+cols.map(([k,l,n])=>`<th data-k="${k}" class="${n?'n':''}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
     rows.map(s=>'<tr>'+cols.map(([k,,n])=>`<td class="${n?'n':''}">${esc(k==='first'||k==='last'?day(s[k]):(s[k]===''||s[k]==null?'—':s[k]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('tT2Scores').innerHTML='<thead><tr><th>Student code</th><th>Class</th><th>Ch 3</th><th>Ch 4</th><th>Mock 1</th><th>Mock 2</th><th>Mock 3</th><th>Mock 4</th></tr></thead><tbody>'+
+    (rows.map(s=>`<tr><td>${esc(s.code)}</td><td>${esc(s.cls)}</td><td>${t2cell(s,'ch3')}</td><td>${t2cell(s,'ch4')}</td>${['mock1','mock2','mock3','mock4'].map(m=>`<td>${mockcell(s,m)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="8" class="muted">No Term 2 scores from your students yet.</td></tr>')+'</tbody>';
 }
-function csv(){const list=filtered().filter(s=>s.cls);const cols=['code','cls','emirate','school','first','last','days','diag','diagLevel','final','weeks','units','t2units'];
+function t2cell(s,ch){const e=Object.entries(s.t2).find(([k])=>k.endsWith('_'+ch));if(!e||!e[1].acts)return '—';const u=e[1];const lv={support:'🟢',core:'🟡',stretch:'🔵'}[u.lv]||'';return (u.check?esc(u.check):'started')+(lv?' '+lv:'')}
+function mockcell(s,id){const ms=Object.values(s.mocks)[0]||{};const m=ms[id];if(!m)return '—';return [m.r?'R '+esc(m.r):'',m.w?'W '+esc(m.w):''].filter(Boolean).join(' · ')}
+function csv(){const list=filtered().filter(s=>s.cls);const cols=['code','cls','emirate','school','first','last','days','diag','diagLevel','final','weeks','units','t2units','ch3','ch4','mock1','mock2','mock3','mock4'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const text=['Student code,Class,Emirate,School,First seen,Last seen,Days active,Diagnostic /16,Start level,Final /16,Weeks /6,Library units /36,Term 2 units'].concat(list.map(s=>cols.map(k=>q(k==='first'||k==='last'?day(s[k]):s[k])).join(','))).join('\n');
+  const text=['Student code,Class,Emirate,School,First seen,Last seen,Days active,Diagnostic /16,Start level,Final /16,Weeks /6,Library units /36,Term 2 units,Ch 3 mini-check,Ch 4 mini-check,Mock 1,Mock 2,Mock 3,Mock 4'].concat(list.map(s=>cols.map(k=>q(k==='first'||k==='last'?day(s[k]):/^ch\d$/.test(k)?t2cell(s,k).replace(/ \S+$/u,''):/^mock\d$/.test(k)?mockcell(s,k):s[k])).join(','))).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));a.download='english-steps-my-students-'+today+'.csv';a.click()}
 $('go').onclick=load;$('key').addEventListener('keydown',e=>{if(e.key==='Enter')load()});$('reload').onclick=load;$('csv').onclick=csv;
 $('term').onchange=()=>{store.set(localStorage,'es_teacher_term',$('term').value);render()};

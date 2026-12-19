@@ -21,7 +21,8 @@ var STUDENT_HEADERS = [
   'Device ID', 'Emirate', 'School', 'Grade & stream', 'Class (from PIN)', 'Student code',
   'First seen', 'Last seen', 'Days active', 'Last page',
   'Diagnostic done', 'Diagnostic score', 'Diagnostic level', 'Final done', 'Final score',
-  'Programme weeks', 'Library units', 'Library by level', 'Term 2 units', 'Term 2 detail (JSON)', 'Extra (JSON)'
+  'Programme weeks', 'Library units', 'Library by level', 'Term 2 units', 'Term 2 detail (JSON)', 'Extra (JSON)',
+  'Mock papers done', 'Mock exams (JSON)'
 ];
 var ACTIVITY_HEADERS = ['Date', 'Device ID', 'Emirate', 'School', 'Grade & stream', 'Class (from PIN)', 'Page'];
 
@@ -109,7 +110,7 @@ function doPost(e) {
     var p = body.profile || {}, s = body.summary || {};
     var tz = Session.getScriptTimeZone();
     var today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
-    var page = clean_(body.page, 60);
+    var page = clean_(body.page, 80);
     var pin = clean_(p.pin, 20).toUpperCase();
     var cls = pin ? classes_()[pin] : '';
     var code = cls ? clean_(p.code, 12).toUpperCase() : '';   // student codes only for your PIN classes
@@ -143,7 +144,9 @@ function doPost(e) {
       clean_(JSON.stringify(s.libraryByLevel || {}), 1000),
       num_(s.term2Units),
       clean_(JSON.stringify(s.term2 || {}), 4000),
-      clean_(JSON.stringify(s.extra || {}), 2000)
+      clean_(JSON.stringify(s.extra || {}), 2000),
+      num_(s.mockPapers),
+      clean_(JSON.stringify(s.mocks || {}), 3000)
     ];
     if (idx >= 0) sh.getRange(idx + 2, 1, 1, row.length).setValues([row]);
     else sh.appendRow(row);

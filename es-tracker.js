@@ -41,6 +41,7 @@
   ];
   // Term 2 units save under keys that start with this (e.g. es_t2_g9g_ch3). New units are picked up automatically.
   var TERM2_PREFIX = 'es_t2_';
+  var TERM2_MOCK_PREFIX = 'es_t2m_';   // Term 2 mock exams, e.g. es_t2m_g9gen_v1
   // Future practice pages that save in a different shape: [label, storage key].
   // The tracker reports how many items each one has saved.
   var EXTRA = [];
@@ -48,7 +49,11 @@
 
   var PROFILE_KEY = 'english_steps_student_v3';   // v3: emirate + school; PIN classes use a student code, never a name
   var SYNC_KEY = 'english_steps_sync_state_v1';
-  var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  var page = (function () {
+    var parts = location.pathname.split('/'), f = (parts.pop() || 'index.html').replace(/\.html$/, '') || 'index';
+    var t = parts.indexOf('term2');   // Term 2 pages: "term2/grade9-general/ch3"
+    return t >= 0 ? parts.slice(t).concat(f).join('/') : f;
+  })();
 
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || 'null') || {}; } catch (e) { return {}; }
@@ -105,20 +110,37 @@
       if (n) s.libraryByLevel[lib[0]] = n;
       s.libraryUnits += n;
     });
-    s.term2 = {}; s.term2Units = 0;
+    // Term 2 chapters (es_t2_<unit>) and mock exams (es_t2m_<group>_v1). Scores only, never writing.
+    s.term2 = {}; s.term2Units = 0; s.mocks = {}; s.mockPapers = 0;
+    function frac(v) { var m = String(v).match(/^(\d+)\/(\d+)$/); return m && +m[2] > 0 ? [+m[1], +m[2]] : null; }
+    function better(a, b) { return !a || (b && b[0] / b[1] > a[0] / a[1]) ? b : a; }
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (!k || k.indexOf(TERM2_PREFIX) !== 0) continue;
-        var u = read(k), sc = u.scores || {}, best = null;
+        if (!k) continue;
+        if (k.indexOf(TERM2_MOCK_PREFIX) === 0) {
+          var best = read(k).best || {}, mk = {};
+          Object.keys(best).forEach(function (id) {
+            var b = best[id], parts = id.split(':');
+            if (!b || !isFinite(b.s) || !isFinite(b.t) || !(b.t > 0)) return;
+            var m = mk[parts[0]] || (mk[parts[0]] = {});
+            m[parts[1] === 'writing' ? 'w' : 'r'] = b.s + '/' + b.t;
+            s.mockPapers++;
+          });
+          if (count(mk)) s.mocks[k.slice(TERM2_MOCK_PREFIX.length).replace(/_v\d+$/, '')] = mk;
+          continue;
+        }
+        if (k.indexOf(TERM2_PREFIX) !== 0 || k.indexOf(TERM2_PREFIX + 'lib_') === 0) continue;
+        var u = read(k), sc = u.scores || {}, steps = {};
         Object.keys(sc).forEach(function (id) {
-          if (!/^check/.test(id)) return;
-          var m = String(sc[id]).match(/^(\d+)\/(\d+)$/);
-          if (m && (!best || m[1] / m[2] > best[0] / best[1])) best = [+m[1], +m[2]];
+          var step = id.split('_')[0], f = frac(sc[id]);
+          if (f) steps[step] = better(steps[step], f);
         });
         var acts = count(sc) + (u.writing && Object.keys(u.writing).some(function (l) { return String(u.writing[l]).trim(); }) ? 1 : 0);
         if (!acts && !u.lv) continue;
-        s.term2[k.slice(TERM2_PREFIX.length)] = { lv: u.lv || '', acts: acts, check: best ? best[0] + '/' + best[1] : '' };
+        var st = {};
+        Object.keys(steps).forEach(function (x) { st[x] = steps[x][0] + '/' + steps[x][1]; });
+        s.term2[k.slice(TERM2_PREFIX.length)] = { lv: u.lv || '', acts: acts, check: st.check || '', steps: st };
         if (acts) s.term2Units++;
       }
     } catch (e) {}
