@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Term 2 Remedial · English Steps to Success</title>
+<meta name="claude:search" content="Home page for easy, differentiated Term 2 English remedial practice for Cycle 3 classes. Students choose their class group and chapter, then practise at Support, Core or Stretch level or print a Support workbook. Navy and teal school style with one card per class group.">
+<meta name="description" content="Easy, differentiated Term 2 remedial practice for every Cycle 3 class, following the MoE Term 2 CCG.">
+<link rel="stylesheet" href="../assets/remedial/unit.css?v=20261219g">
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.g h3{margin:4px 0 2px;color:var(--navy)}
+.g .who{font-size:.9rem;color:#5b7383;margin-bottom:8px}
+.g a.ch{display:block;background:var(--pale);border-radius:10px;padding:10px 12px;margin:6px 0;color:var(--navy);text-decoration:none;font-weight:700}
+.g a.ch:hover,.g a.ch:focus-visible{background:#E6DCF5}
+.g a.wb{display:inline-block;margin-top:6px;background:#DCEFE3;color:#1E5E3B;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700}
+.g a.mk{background:#E7DDF6;color:#4A2A73}
+.g a.lb{background:#DCEAF7;color:#1F4E79}
+.g a.mw{background:#FBE7D6;color:#8A4B12}
+.g a.wb:hover{filter:brightness(.95)}
+.how{display:flex;gap:10px;flex-wrap:wrap}.how div{flex:1 1 180px;background:var(--pale);border-radius:10px;padding:10px 12px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.checkcard a.wb{display:inline-block;background:#6B3FA0;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800}.checkcard.final a.wb{background:#f0a500;color:#102f46}.checkcard{border-top:6px solid #6B3FA0}.checkcard.final{border-top-color:#f0a500}.wait{background:#fff3cd;border-radius:10px;padding:10px 12px;font-size:1.05rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="small"><a href="../index.html">English Steps to Success</a> · Stage 2 · Curriculum Support</div>
+  <h1>Stage 2: Curriculum Support · Cycle 3</h1><div class="byline">Developed and Prepared by: <b>Miss Rana Rayes</b> · English Language Teacher</div><div class="small" style="margin-top:-4px">Term 2 · Built on Stage 1: Foundations · <a href="../curriculum-links.html">🔗 How the stages link to the curriculum</a></div>
+  <div class="small">Easy steps on the same topics as your Term 2 lessons. Find your class, choose a chapter and start.</div>
+  <nav class="termtabs" aria-label="Stage"><a href="../index.html">Stage 1 · Foundations <small class="tt">Term 1</small></a><a href="index.html" aria-current="page">Stage 2 · Curriculum Support <small class="tt">Term 2</small></a></nav>
+</div></header>
+<main class="wrap">
+  <script src="../assets/t2/diag-data.js?v=20261219f"></script>
+  <div class="checks">
+  <section class="card checkcard" id="startcheck">
+    <h2>🧭 Step 1: Starting Check</h2>
+    <p><b>Students: start here.</b> A 30-minute test that finds your best starting level. Term 2 chapters open after you finish it.</p>
+    <p><a class="wb mk" href="diagnostic.html">▶️ Take the Starting Check</a></p>
+    <p class="small" id="startres"></p>
+  </section>
+  <section class="card checkcard final" id="finalcheck">
+    <h2>🏁 Final Check (End of Term)</h2>
+    <p class="wait">⏳ <b>Take this at the end of Term 2, not now.</b> <span id="opens"></span></p>
+    <p>The Final Check shows how much you have improved. Same format as the Starting Check, plus a few extra questions. Your teacher will tell you when.</p>
+    <p><a class="wb" href="final-check.html">🏁 Take the Final Check</a></p>
+    <p class="small" id="finalres"></p>
+  </section>
+  </div>
+  <p class="small" style="margin-top:-4px">Teachers and visitors don't need either check. Press "I'm a teacher or visitor" on the check page or on any chapter.</p>
+  <script>(function(){try{var d=JSON.parse(localStorage.getItem("es_t2_diag")||"null")||{},L={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};
+   if(d.pre)document.getElementById("startres").innerHTML='✅ Done: <b>'+d.pre.score+' / '+d.pre.total+'</b>. Starting level: <b>'+L[d.pre.level]+'</b>. <a href="diagnostic.html">See my result</a>';
+   var o=window.T2_FINAL_OPENS;if(o)document.getElementById("opens").textContent="It opens on "+new Date(o+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".";
+   if(d.post)document.getElementById("finalres").innerHTML='✅ Done: <b>'+d.post.score+' / '+d.post.total+'</b>. <a href="final-check.html">See my result</a>';}catch(e){}})();</script>
+  <section class="card">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><b>0. Take the Starting Check</b><br>30 minutes, on your own. It sets your starting level.</div>
+      <div><b>1. Find your class</b><br>Some classes share the same book, so they share a card.</div>
+      <div><b>2. Choose your level</b><br>🟢 Support · 🟡 Core · 🔵 Stretch. You can change any time.</div>
+      <div><b>3. Do the 6 steps</b><br>Words → Grammar → Reading → Listen &amp; say → Writing → Mini-check.</div>
+      <div><b>4. Print the workbook</b><br>Extra easy activities for every lesson, in CCG order.</div>
+      <div><b>5. Try the mock exams</b><br>4 timed mocks per class. They get harder step by step.</div>
+      <div><b>6. Visit the library</b><br>Key words, grammar in a minute, common mistakes and a writing toolkit.</div>
+      <div><b>7. Look back at your work</b><br>"📁 My work" keeps your scores, writing, sentences and recordings on your device.</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Choose your class</h2>
+    <div class="groups" id="groups"></div>
+  </section>
+</main>
+<footer>Original practice written from the Term 2 CCG (2026–2027). Prepared by Ms Rana Rayes, Cycle 3 English Language Teacher.</footer>
+<script>
+{
+const G=[
+ {slug:"grade9-general",name:"Grade 9 General",who:"Grade 9 General",ch:["Chapter 3: Nearest and Dearest 💞","Chapter 4: Get Well Soon! 🩺"]},
+ {slug:"grade9-advanced-10-general",name:"Grade 9 Advanced / Grade 10 General",who:"Same course for both classes",ch:["Chapter 3: Diet? A Piece of Cake! 🥗","Chapter 4: A Connected World 🌍"]},
+ {slug:"grade10-advanced-11-general",name:"Grade 10 Advanced / Grade 11 General",who:"Same course for both classes",ch:["Chapter 3: Let's Hang Out! 🤝","Chapter 4: Get Up, Go Out, Get Moving! 🏃"]},
+ {slug:"grade11-advanced-12-general",name:"Grade 11 Advanced / Grade 12 General",who:"Same course for both classes",ch:["Chapter 3: The Way We Live 🏡","Chapter 4: World Village 🌐"]},
+ {slug:"grade12-advanced",name:"Grade 12 Advanced",who:"Grade 12 Advanced",ch:["Chapter 3: Compete or Cooperate? 🏆","Chapter 4: The Ties That Bind 👨‍👩‍👧"]}
+];
+document.getElementById("groups").innerHTML=G.map(g=>g.soon?'<article class="g"><h3>'+g.name+'</h3><div class="who">Coming soon</div></article>':'<article class="g"><h3>'+g.name+'</h3><div class="who">'+g.who+'</div>'+
+ g.ch.map((c,i)=>'<a class="ch" href="'+g.slug+'/ch'+(i+3)+'.html">'+c+'</a>').join("")+
+ '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a> <a class="wb lb" href="'+g.slug+'/library.html">📚 Library</a> <a class="wb mw" href="'+g.slug+'/mywork.html">📁 My work</a></article>').join("");
+}
+</script>
+<script src="../es-tracker.js" defer></script>
+</body>
+</html>
