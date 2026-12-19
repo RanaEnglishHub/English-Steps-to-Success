@@ -13,9 +13,11 @@
 .g .who{font-size:.9rem;color:#5b7383;margin-bottom:8px}
 .g a.ch{display:block;background:var(--pale);border-radius:10px;padding:10px 12px;margin:6px 0;color:var(--navy);text-decoration:none;font-weight:700}
 .g a.ch:hover,.g a.ch:focus-visible{background:#E6DCF5}
-.g a.wb{display:inline-block;margin-top:6px;background:#f0a500;color:#102f46;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700}
-.g a.mk{background:#6B3FA0;color:#fff}
-.g a.lb{background:#1B2A4A;color:#fff}
+.g a.wb{display:inline-block;margin-top:6px;background:#DCEFE3;color:#1E5E3B;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700}
+.g a.mk{background:#E7DDF6;color:#4A2A73}
+.g a.lb{background:#DCEAF7;color:#1F4E79}
+.g a.mw{background:#FBE7D6;color:#8A4B12}
+.g a.wb:hover{filter:brightness(.95)}
 .how{display:flex;gap:10px;flex-wrap:wrap}.how div{flex:1 1 180px;background:var(--pale);border-radius:10px;padding:10px 12px}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.checkcard a.wb{display:inline-block;background:#6B3FA0;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800}.checkcard.final a.wb{background:#f0a500;color:#102f46}.checkcard{border-top:6px solid #6B3FA0}.checkcard.final{border-top-color:#f0a500}.wait{background:#fff3cd;border-radius:10px;padding:10px 12px;font-size:1.05rem}
 </style>
@@ -79,7 +81,7 @@ const G=[
 ];
 document.getElementById("groups").innerHTML=G.map(g=>g.soon?'<article class="g"><h3>'+g.name+'</h3><div class="who">Coming soon</div></article>':'<article class="g"><h3>'+g.name+'</h3><div class="who">'+g.who+'</div>'+
  g.ch.map((c,i)=>'<a class="ch" href="'+g.slug+'/ch'+(i+3)+'.html">'+c+'</a>').join("")+
- '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a> <a class="wb lb" href="'+g.slug+'/library.html">📚 Library</a> <a class="wb lb" href="'+g.slug+'/mywork.html">📁 My work</a></article>').join("");
+ '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a> <a class="wb lb" href="'+g.slug+'/library.html">📚 Library</a> <a class="wb mw" href="'+g.slug+'/mywork.html">📁 My work</a></article>').join("");
 }
 </script>
 <script src="../es-tracker.js" defer></script>
