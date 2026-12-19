@@ -46,7 +46,7 @@ const G=[
  {slug:"grade9-advanced-10-general",name:"Grade 9 Advanced / Grade 10 General",who:"Same course for both classes",ch:["Chapter 3: Diet? A Piece of Cake! 🥗","Chapter 4: A Connected World 🌍"]},
  {slug:"grade10-advanced-11-general",name:"Grade 10 Advanced / Grade 11 General",who:"Same course for both classes",ch:["Chapter 3: Let's Hang Out! 🤝","Chapter 4: Get Up, Go Out, Get Moving! 🏃"]},
  {slug:"grade11-advanced-12-general",name:"Grade 11 Advanced / Grade 12 General",who:"Same course for both classes",ch:["Chapter 3: The Way We Live 🏡","Chapter 4: World Village 🌐"]},
- {slug:"grade12-advanced",name:"Grade 12 Advanced",who:"Grade 12 Advanced",soon:true,ch:["Chapter 3: Compete or Cooperate? 🏆","Chapter 4: The Ties That Bind 👨‍👩‍👧"]}
+ {slug:"grade12-advanced",name:"Grade 12 Advanced",who:"Grade 12 Advanced",ch:["Chapter 3: Compete or Cooperate? 🏆","Chapter 4: The Ties That Bind 👨‍👩‍👧"]}
 ];
 document.getElementById("groups").innerHTML=G.map(g=>g.soon?'<article class="g"><h3>'+g.name+'</h3><div class="who">Coming soon</div></article>':'<article class="g"><h3>'+g.name+'</h3><div class="who">'+g.who+'</div>'+
  g.ch.map((c,i)=>'<a class="ch" href="'+g.slug+'/ch'+(i+3)+'.html">'+c+'</a>').join("")+
