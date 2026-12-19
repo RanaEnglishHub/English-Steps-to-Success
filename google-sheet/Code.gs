@@ -109,16 +109,16 @@ function publicCount_() {
   var cache = CacheService.getScriptCache(), hit = cache.get('publicCount');
   if (hit) return JSON.parse(hit);
   var st = sheet_(STUDENT_SHEET, STUDENT_HEADERS), act = sheet_(ACTIVITY_SHEET, ACTIVITY_HEADERS);
-  var learners = 0, schools = {}, roleCol = STUDENT_HEADERS.indexOf('Role'), schoolCol = STUDENT_HEADERS.indexOf('School');
+  var people = 0, learners = 0, schools = {}, roleCol = STUDENT_HEADERS.indexOf('Role'), schoolCol = STUDENT_HEADERS.indexOf('School');
   if (st.getLastRow() > 1) {
     st.getRange(2, 1, st.getLastRow() - 1, STUDENT_HEADERS.length).getValues().forEach(function (r) {
-      if (String(r[roleCol]) === 'visitor') return;   // count students only
-      learners++;
+      people++;
+      if (String(r[roleCol]) !== 'visitor') learners++;
       var sc = String(r[schoolCol]).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
       if (sc) schools[sc] = 1;
     });
   }
-  var out = { ok: true, learners: learners, schools: Object.keys(schools).length, visits: Math.max(0, act.getLastRow() - 1) };
+  var out = { ok: true, people: people, learners: learners, schools: Object.keys(schools).length, visits: Math.max(0, act.getLastRow() - 1) };
   cache.put('publicCount', JSON.stringify(out), 600);   // refreshes every 10 minutes
   return out;
 }

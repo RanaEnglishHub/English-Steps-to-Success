@@ -337,14 +337,15 @@
     st.textContent = '#es-count{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#es-count[hidden]{display:none}#es-count div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:12px;padding:8px 14px;color:#dff3f1;font:13px/1.3 system-ui,Arial,sans-serif}#es-count b{display:block;font-size:22px;color:#fff}';
     document.head.appendChild(st);
     var paint = function (d) {
-      if (!d || !(d.learners > 0)) return;
+      var all = d && (d.people || d.learners);   // everyone who joined: students, teachers and visitors
+      if (!(all > 0)) return;
       var n = function (x) { return Number(x || 0).toLocaleString('en-US'); };
-      el.innerHTML = '<div><b>' + n(d.learners) + '</b>learners have joined</div>' +
+      el.innerHTML = '<div><b>' + n(all) + '</b>' + (all === 1 ? 'person has' : 'people have') + ' joined</div>' +
         (d.visits > 0 ? '<div><b>' + n(d.visits) + '</b>learning visits</div>' : '') +
         (d.schools > 1 ? '<div><b>' + n(d.schools) + '</b>schools</div>' : '');
       el.hidden = false;
     };
-    if (CONFIG.demo) return paint({ learners: 1250, visits: 4870, schools: 18 });
+    if (CONFIG.demo) return paint({ people: 1250, learners: 1180, visits: 4870, schools: 18 });
     fetch(CONFIG.sheetUrl + '?action=count', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(paint).catch(function () {});
   }
 
