@@ -16,6 +16,7 @@ function show(){
  document.body.appendChild(g);
  Array.prototype.forEach.call(document.body.children,function(c){if(c!==g&&c.id!=="es-join"){c.setAttribute("inert","");c.setAttribute("aria-hidden","true");}});
  document.getElementById("dgo").focus();
+ var iv=setInterval(function(){var dd=get("es_t2_diag");if(visitor()||(dd&&dd.pre)){clearInterval(iv);g.remove();Array.prototype.forEach.call(document.body.children,function(c){c.removeAttribute("inert");c.removeAttribute("aria-hidden");});}},800);   // e.g. chose "teacher / visitor" in the join box
  document.getElementById("dvis").onclick=function(){try{localStorage.setItem("es_t2_role","visitor");}catch(e){}location.reload();};
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();
