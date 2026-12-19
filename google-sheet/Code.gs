@@ -22,7 +22,8 @@ var STUDENT_HEADERS = [
   'First seen', 'Last seen', 'Days active', 'Last page',
   'Diagnostic done', 'Diagnostic score', 'Diagnostic level', 'Final done', 'Final score',
   'Programme weeks', 'Library units', 'Library by level', 'Term 2 units', 'Term 2 detail (JSON)', 'Extra (JSON)',
-  'Mock papers done', 'Mock exams (JSON)'
+  'Mock papers done', 'Mock exams (JSON)',
+  'Role', 'T2 diagnostic (JSON)'
 ];
 var ACTIVITY_HEADERS = ['Date', 'Device ID', 'Emirate', 'School', 'Grade & stream', 'Class (from PIN)', 'Page'];
 
@@ -73,6 +74,21 @@ function classes_() {
 function keyOk_(k) {
   var key = PropertiesService.getScriptProperties().getProperty('TEACHER_KEY');
   return !!key && String(k || '') === key;
+}
+
+// Term 2 diagnostic: keep only score fields (never any text the student wrote).
+function diag_(d) {
+  var out = {};
+  ['pre', 'post'].forEach(function (k) {
+    var x = d && d[k];
+    if (!x || typeof x !== 'object') return;
+    var pair = function (v) { return Array.isArray(v) && isFinite(v[0]) && isFinite(v[1]) ? [Number(v[0]), Number(v[1])] : null; };
+    var sk = {};
+    ['vocab', 'grammar', 'reading', 'writing'].forEach(function (n) { var v = pair(x.skills && x.skills[n]); if (v) sk[n] = v; });
+    out[k] = { cls: clean_(x.cls, 4), band: clean_(x.band, 6), score: num_(x.score), total: num_(x.total), pct: num_(x.pct),
+      core: pair(x.core), skills: sk, level: clean_(x.level, 12), mins: num_(x.mins), when: clean_(x.when, 30), timeUp: !!x.timeUp };
+  });
+  return out;
 }
 
 /* ---------- GET: check a class PIN (the join box uses this) ---------- */
@@ -146,7 +162,9 @@ function doPost(e) {
       clean_(JSON.stringify(s.term2 || {}), 4000),
       clean_(JSON.stringify(s.extra || {}), 2000),
       num_(s.mockPapers),
-      clean_(JSON.stringify(s.mocks || {}), 3000)
+      clean_(JSON.stringify(s.mocks || {}), 3000),
+      s.role === 'visitor' ? 'visitor' : 'student',
+      clean_(JSON.stringify(diag_(s.t2diag)), 3000)
     ];
     if (idx >= 0) sh.getRange(idx + 2, 1, 1, row.length).setValues([row]);
     else sh.appendRow(row);

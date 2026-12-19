@@ -37,7 +37,7 @@
     ['grade10-advanced-11-general', 'Grade 10 Advanced / Grade 11 General'],
     ['grade11-advanced-12-general', 'Grade 11 Advanced / Grade 12 General'],
     ['grade12-advanced', 'Grade 12 Advanced'],
-    ['visitor', 'Teacher / visitor']
+    ['visitor', 'I’m a teacher or visitor']
   ];
   // Term 2 units save under keys that start with this (e.g. es_t2_g9g_ch3). New units are picked up automatically.
   var TERM2_PREFIX = 'es_t2_';
@@ -145,6 +145,25 @@
         if (acts) s.term2Units++;
       }
     } catch (e) {}
+    // Term 2 diagnostic (es_t2_diag): before (pre) and after (post). Scores only, never the writing text.
+    s.t2diag = {};
+    var dg = read('es_t2_diag');
+    ['pre', 'post'].forEach(function (k) {
+      var d = dg && dg[k];
+      if (!d || typeof d !== 'object' || !isFinite(d.score)) return;
+      var pair = function (x) { return Array.isArray(x) && isFinite(x[0]) && isFinite(x[1]) ? [+x[0], +x[1]] : null; };
+      var sk = {};
+      ['vocab', 'grammar', 'reading', 'writing'].forEach(function (n) { var v = pair(d.skills && d.skills[n]); if (v) sk[n] = v; });
+      s.t2diag[k] = {
+        cls: String(d.cls || '').slice(0, 4), band: String(d.band || '').slice(0, 6), group: String(d.group || '').slice(0, 40),
+        score: +d.score, total: +d.total || 0, pct: isFinite(d.pct) ? +d.pct : null, core: pair(d.core), skills: sk,
+        level: String(d.level || '').slice(0, 12), weak: Array.isArray(d.weak) ? d.weak.slice(0, 4).map(function (w) { return String(w).slice(0, 20); }) : String(d.weak || '').slice(0, 40),
+        mins: isFinite(d.mins) ? +d.mins : null, when: String(d.when || '').slice(0, 30), timeUp: !!d.timeUp
+      };
+    });
+    var roleKey = ''; try { roleKey = localStorage.getItem('es_t2_role') || ''; } catch (e) {}
+    var prof = read(PROFILE_KEY);
+    s.role = prof.group === 'visitor' || /visitor/.test(roleKey) ? 'visitor' : 'student';
     EXTRA.forEach(function (x) { var d = read(x[1]); if (count(d)) s.extra[x[0]] = count(d); });
     return s;
   }
