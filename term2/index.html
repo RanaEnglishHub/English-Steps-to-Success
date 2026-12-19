@@ -15,6 +15,7 @@
 .g a.ch:hover,.g a.ch:focus-visible{background:#E6DCF5}
 .g a.wb{display:inline-block;margin-top:6px;background:#f0a500;color:#102f46;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700}
 .g a.mk{background:#6B3FA0;color:#fff}
+.g a.lb{background:#1B2A4A;color:#fff}
 .how{display:flex;gap:10px;flex-wrap:wrap}.how div{flex:1 1 180px;background:var(--pale);border-radius:10px;padding:10px 12px}
 </style>
 </head>
@@ -34,6 +35,7 @@
       <div><b>3. Do the 6 steps</b><br>Words → Grammar → Reading → Listen &amp; say → Writing → Mini-check.</div>
       <div><b>4. Print the workbook</b><br>Extra easy activities for every lesson, in CCG order.</div>
       <div><b>5. Try the mock exams</b><br>4 timed mocks per class. They get harder step by step.</div>
+      <div><b>6. Visit the library</b><br>Key words, grammar in a minute, common mistakes and a writing toolkit.</div>
     </div>
   </section>
   <section class="card">
@@ -53,7 +55,7 @@ const G=[
 ];
 document.getElementById("groups").innerHTML=G.map(g=>g.soon?'<article class="g"><h3>'+g.name+'</h3><div class="who">Coming soon</div></article>':'<article class="g"><h3>'+g.name+'</h3><div class="who">'+g.who+'</div>'+
  g.ch.map((c,i)=>'<a class="ch" href="'+g.slug+'/ch'+(i+3)+'.html">'+c+'</a>').join("")+
- '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a></article>').join("");
+ '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a> <a class="wb lb" href="'+g.slug+'/library.html">📚 Library</a></article>').join("");
 }
 </script>
 </body>
