@@ -118,7 +118,7 @@
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (!k) continue;
-        if (k.indexOf(TERM2_MOCK_PREFIX) === 0) {
+        if (/^es_t2m_[a-z0-9]+_v\d+$/.test(k)) {   // mock exams: only the best scores are read, never drafts
           var best = read(k).best || {}, mk = {};
           Object.keys(best).forEach(function (id) {
             var b = best[id], parts = id.split(':');
@@ -130,7 +130,8 @@
           if (count(mk)) s.mocks[k.slice(TERM2_MOCK_PREFIX.length).replace(/_v\d+$/, '')] = mk;
           continue;
         }
-        if (k.indexOf(TERM2_PREFIX) !== 0 || k.indexOf(TERM2_PREFIX + 'lib_') === 0) continue;
+        // Only chapter keys like es_t2_g9g_ch3. Never es_t2_name (printout name) or es_t2_lib_* (library).
+        if (!/^es_t2_[a-z0-9]+_ch\d+$/.test(k)) continue;
         var u = read(k), sc = u.scores || {}, steps = {};
         Object.keys(sc).forEach(function (id) {
           var step = id.split('_')[0], f = frac(sc[id]);
