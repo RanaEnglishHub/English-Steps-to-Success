@@ -249,7 +249,7 @@
       (p.school && !p.pin ? '<div class="hint">Joined a remedial class later? Add your PIN here. Your progress so far stays with you.</div>' : '') +
       '<div class="box" id="esPinBox" style="display:none">' +
       '<label for="esPin">Class PIN</label><input id="esPin" maxlength="20" autocomplete="off" inputmode="text" value="' + esc(p.pin) + '"><div id="esPinMsg"></div>' +
-      '<div id="esNameWrap" style="display:none"><label for="esName">Student code <span style="font-weight:400;color:#5d7180">(optional)</span></label><input id="esName" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. R12-05" value="' + esc(p.code) + '">' +
+      '<div id="esNameWrap"><label for="esName">Student code <span style="font-weight:400;color:#5d7180">(optional)</span></label><input id="esName" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. R12-05" value="' + esc(p.code) + '">' +
       '<div class="hint">Only if your teacher gave you a code. Otherwise leave it empty. <b>Don’t write your name.</b></div><div id="esCodeMsg"></div></div></div>' +
       '</div>' +
       '<button type="button" id="esGo" disabled>Start learning →</button>' +
@@ -270,7 +270,7 @@
     function refresh() {
       var c = $('esName').value.trim();
       $('esCodeMsg').innerHTML = c && !CODE_RE.test(c) ? '<div class="err">Use the code from your teacher, like R12-05.</div>' : '';
-      $('esGo').disabled = !valid(); $('esNameWrap').style.display = pinOk && pinOk.pin === $('esPin').value.trim().toUpperCase() ? 'block' : 'none'; }
+      $('esGo').disabled = !valid(); }
     var role = p.group === 'visitor' ? 'visitor' : 'student';
     function setRole(r) {
       role = r;
