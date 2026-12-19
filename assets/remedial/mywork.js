@@ -14,7 +14,7 @@ function empty(t){return '<p class="small empty">'+t+'</p>';}
 
 document.title="My work · Term 2 · "+GROUP;
 var h='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Stage 2 · Curriculum Support</a> · '+esc(GROUP)+'</div>'+
- '<h1>📁 My work</h1><div class="byline">Developed and Prepared by: <b>Miss Rana Rayes</b> · English Language Teacher · Al Munaei Girls\' School – Cycle 2 &amp; 3</div><div class="small">Everything you have saved in Term 2: scores, writing, sentences and recordings.</div>'+
+ '<h1>📁 My work</h1><div class="byline">Developed and Prepared by: <b>Miss Rana Rayes</b> · English Language Teacher</div><div class="small">Everything you have saved in Term 2: scores, writing, sentences and recordings.</div>'+
  '<nav class="termtabs" aria-label="Stage"><a href="../../index.html">Stage 1 · Foundations <small class="tt">Term 1</small></a><a href="../index.html" aria-current="page">Stage 2 · Curriculum Support <small class="tt">Term 2</small></a></nav>'+
  '<p class="hbtns"><a class="hbtn alt" href="ch3.html">Chapter 3</a> <a class="hbtn alt" href="ch4.html">Chapter 4</a> <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="library.html">📚 Library</a></p></div></header><main class="wrap">'+
  '<section class="card note"><p>💾 <b>Your work is saved in this browser, on this device.</b> Use the same device and browser to come back to it. If you change device or clear the browser, it will not be there, so print it or save it as a PDF to keep a copy.</p>'+
