@@ -12,6 +12,7 @@ button,.btn{border:0;background:var(--teal);color:#fff;padding:10px 16px;border-
 .scroller{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e5eef1;white-space:nowrap}th{background:#eef6f7}th[data-k]{cursor:pointer}td.n,th.n{text-align:right}
 .lock{display:inline-block;font-size:12px;background:#fff1d6;color:#7a5200;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle;font-weight:600}
 .pair{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 70px;gap:6px 12px;align-items:center;margin:8px 0;font-size:14px}.pair .bars{display:grid;gap:3px}.pair .b{height:12px;border-radius:0 4px 4px 0;background:#9cc9cb}.pair .b.a{background:var(--teal)}.pair .chg{text-align:right;font-weight:600}.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-bottom:4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hero .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero .big div{border-radius:14px;padding:16px 18px;background:#eef7f7;border:1px solid var(--line)}.hero .big div:first-child{background:#102d4e;color:#fff;border-color:#102d4e}.hero .big div:first-child span{color:#cfe3ea}.hero span{font-size:14px;color:var(--muted);font-weight:600}.hero b{display:block;font-size:clamp(36px,6vw,56px);line-height:1.1;margin-top:4px}.hero .muted{margin:10px 0 0}@media(max-width:560px){.hero .big{grid-template-columns:1fr}}
 .hidden{display:none!important}@media print{.no-print{display:none!important}header{background:#fff;color:#15324a}.panel{box-shadow:none}}
 </style></head><body>
 <header><div class="eyebrow">English Steps to Success · teacher view</div><h1>Student Usage Dashboard</h1><div>How many students use the platform, where they study, and how far they have progressed.</div></header>
@@ -22,6 +23,7 @@ button,.btn{border:0;background:var(--teal);color:#fff;padding:10px 16px;border-
 <div class="err" id="err" role="alert"></div></section>
 
 <div id="dash" class="hidden">
+<section class="panel hero" aria-label="Headline numbers"><div class="big"><div><span>Total joined</span><b id="hTotal">0</b></div><div><span>Students</span><b id="hStu">0</b></div><div><span>Teachers / visitors</span><b id="hVis">0</b></div></div><p class="muted" id="hNote">Everyone who has joined, for the filters below.</p></section>
 <section class="panel no-print"><div class="row">
 <label>Term<select id="term"></select></label>
 <label>Emirate<select id="fEm"></select></label>
@@ -113,7 +115,7 @@ async function load(){
     schoolNames=Object.fromEntries(Object.entries(sp).map(([k,m])=>[k,Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]]));
     activity=d.activity.map(r=>({date:day(r[0]),id:r[1]}));
     $('login').classList.add('hidden');$('dash').classList.remove('hidden');
-    $('updated').textContent='Data loaded '+new Date().toLocaleString()+' · '+students.length+' students in the Sheet';
+    $('updated').textContent='Data loaded '+new Date().toLocaleString()+' · '+students.length+' people in the Sheet';
     fillFilters();render();
   }catch(e){$('err').textContent='Could not reach the Google Sheet. Check the URL and that the script is deployed for "Anyone".'}
   finally{$('go').disabled=false;$('go').textContent='Open'}
@@ -125,8 +127,8 @@ function fillFilters(){
   setOpts($('fGr'),Object.entries(GROUPS).filter(([k])=>k!=='visitor'&&students.some(s=>s.group===k)),'All grades');
 }
 function activeIds(){const [a,b]=range();return new Set(activity.filter(x=>x.date>=a&&x.date<=b).map(x=>x.id))}
-function filtered(){if(!students.length)return [];const e=$('fEm').value,sc=$('fSc').value,g=$('fGr').value;const inTerm=$('term').value===''?null:activeIds();
-  return students.filter(s=>!s.visitor&&(!inTerm||inTerm.has(s.id))&&(!e||s.emirate===e)&&(!sc||s.sk===sc)&&(!g||s.group===g))}
+function filtered(vis){if(!students.length)return [];const e=$('fEm').value,sc=$('fSc').value,g=$('fGr').value;const inTerm=$('term').value===''?null:activeIds();
+  return students.filter(s=>(vis?s.visitor:!s.visitor)&&(!inTerm||inTerm.has(s.id))&&(!e||s.emirate===e)&&(!sc||s.sk===sc)&&(!g||s.group===g))}
 function t2checks(list){const c=[];list.forEach(s=>Object.values(s.t2).forEach(u=>{const p=pct(u.check);if(p!=null)c.push(p)}));return c}
 const empty=(id,n)=>{if(!$(id).tBodies[0]?.rows.length)$(id).insertAdjacentHTML('beforeend',`<tr><td colspan="${n}" class="muted">No students yet for this filter.</td></tr>`)};
 
@@ -140,7 +142,9 @@ function render(){
   $('kDiag').textContent=list.filter(s=>s.diagDone==='Yes').length;
   $('kT2').textContent=list.filter(s=>Number(s.t2units)>0).length;
   const mine=list.filter(s=>s.cls);$('kMine').textContent=mine.length;
-  {const [a,b]=range(),inT=$('term').value===''?null:activeIds();$('kVis').textContent=students.filter(s=>s.visitor&&(!inT||inT.has(s.id))).length}
+  {const vis=filtered(true).length;$('kVis').textContent=vis;$('hVis').textContent=vis;$('hStu').textContent=list.length;$('hTotal').textContent=list.length+vis;
+   const f=[$('term').selectedOptions[0],$('fEm').selectedOptions[0],$('fSc').selectedOptions[0],$('fGr').selectedOptions[0]].filter(o=>o&&o.value!=='').map(o=>o.textContent);
+   $('hNote').textContent=f.length?'Showing: '+f.join(' · '):'Everyone who has joined, all time.'}
   // term 2 diagnostic
   const cp=x=>x&&x.core&&x.core[1]>0?100*x.core[0]/x.core[1]:null;
   const pre=list.filter(s=>s.dg.pre),post=list.filter(s=>s.dg.post),both=list.filter(s=>cp(s.dg.pre)!=null&&cp(s.dg.post)!=null);
