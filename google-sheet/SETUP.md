@@ -60,10 +60,12 @@ Go to `https://ranaenglishhub.github.io/English-Steps-to-Success/teacher-dashboa
 ---
 
 ## Good to know
-- **What is sent:** name, class, teacher, school, which page was opened (once a day), assessment objective scores, number of programme weeks and library units. **Students' writing is never sent.**
+- **What students enter when they join:** their name, grade and stream (one of the five curriculum groups: Grade 9 General · Grade 9 Advanced / 10 General · Grade 10 Advanced / 11 General · Grade 11 Advanced / 12 General · Grade 12 Advanced), class/section, and teacher.
+- **What is sent:** name, grade and stream, class, teacher, school, which page was opened (once a day), assessment objective scores, number of programme weeks and library units. **Students' writing is never sent.**
 - **Before collecting names,** check that this fits your school's policy on student data. Students can use first name + initial.
 - **If you change Code.gs later:** Deploy → Manage deployments → ✏ Edit → Version: *New version* → Deploy. The URL stays the same.
-- **New term:** set **Active since** on the dashboard to the first day of term, or make a copy of the Sheet and start fresh.
+- **Terms:** the dashboard has a **Term** filter. Check the term dates in `TERMS` near the top of `teacher-dashboard.html` against the school calendar.
+- **Term 2 units:** any unit page that saves under a key starting with `es_t2_` is counted automatically. To show a friendly name, add it to `UNIT_NAMES` in `teacher-dashboard.html`. Term 2 pages in the `term2/` folder load the tracker with `<script src="../es-tracker.js" defer></script>`.
 - **Adding a new page:** put `<script src="es-tracker.js" defer></script>` before `</body>`.
 - **Adding a new library level:** add one line to `LIBRARIES` in `es-tracker.js`, for example `['C1', 'english-steps-c1-progress-v1'],`.
 - The dashboard page is not linked from the site and is hidden from search engines, but anyone can open the page itself. Student data stays protected by the teacher key.

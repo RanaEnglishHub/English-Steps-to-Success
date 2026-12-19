@@ -15,9 +15,10 @@ const ACTIVITY_SHEET = 'Activity';
 const STUDENT_HEADERS = [
   'Student ID', 'Name', 'Class', 'Teacher', 'School', 'First seen', 'Last seen',
   'Days active', 'Last page', 'Diagnostic done', 'Diagnostic score', 'Diagnostic level',
-  'Final done', 'Final score', 'Programme weeks', 'Library units', 'Library by level', 'Extra (JSON)'
+  'Final done', 'Final score', 'Programme weeks', 'Library units', 'Library by level', 'Extra (JSON)',
+  'Class group', 'Term 2 units', 'Term 2 detail (JSON)'
 ];
-const ACTIVITY_HEADERS = ['Date', 'Student ID', 'Class', 'Teacher', 'Page'];
+const ACTIVITY_HEADERS = ['Date', 'Student ID', 'Class', 'Teacher', 'Page', 'Class group'];
 
 function setup() {
   sheet_(STUDENT_SHEET, STUDENT_HEADERS);
@@ -85,13 +86,16 @@ function doPost(e) {
       num_(s.weeks),
       num_(s.libraryUnits),
       clean_(JSON.stringify(s.libraryByLevel || {}), 1000),
-      clean_(JSON.stringify(s.extra || {}), 2000)
+      clean_(JSON.stringify(s.extra || {}), 2000),
+      noFormula_(clean_(p.group, 40)),
+      num_(s.term2Units),
+      clean_(JSON.stringify(s.term2 || {}), 4000)
     ];
     if (idx >= 0) sh.getRange(idx + 2, 1, 1, row.length).setValues([row]);
     else sh.appendRow(row);
 
     if (body.visit) {
-      sheet_(ACTIVITY_SHEET, ACTIVITY_HEADERS).appendRow([today, id, row[2], row[3], page]);
+      sheet_(ACTIVITY_SHEET, ACTIVITY_HEADERS).appendRow([today, id, row[2], row[3], page, row[18]]);
     }
     return json_({ ok: true });
   } catch (err) {
