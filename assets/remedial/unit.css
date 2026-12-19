@@ -96,3 +96,4 @@ table.tk thead th{background:var(--navy);color:#fff}table.tk tbody th{background
 .dhint{background:#fff8e1;border-radius:8px;padding:8px 12px;margin:8px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .maze{line-height:2.3}.maze select{font:inherit;font-weight:700;color:var(--navy);border:2px solid #6B3FA0;border-radius:8px;padding:2px 6px;margin:0 2px;background:#fff}
+.termtabs small.tt{font-weight:600;opacity:.8;font-size:.8em;margin-left:4px}
