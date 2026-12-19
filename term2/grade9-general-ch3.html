@@ -205,7 +205,9 @@ var CHECK=[
 ];
 
 /* ---------- QUIZ HELPER ---------- */
+function shuffle(q,i){var n=q.o.length,ord=[],x=(i+1)*7919+q.q.length;for(var k=0;k<n;k++)ord.push(k);for(k=n-1;k>0;k--){x=(x*1103515245+12345)%2147483648;var j=x%(k+1),t=ord[k];ord[k]=ord[j];ord[j]=t;}return{q:q.q,why:q.why,o:ord.map(function(k){return q.o[k];}),a:ord.indexOf(q.a)};}
 function quiz(el,id,qs){
+ qs=qs.map(function(q,i){return /^True or false/.test(q.q)?q:shuffle(q,i);});
  var got=0,done=0;
  el.insertAdjacentHTML("beforeend",qs.map(function(q,i){
   return '<div class="q" data-i="'+i+'"><div><b>'+(i+1)+'.</b> '+esc(q.q)+'</div><div class="opts">'+
