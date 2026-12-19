@@ -18,7 +18,8 @@ var h='<header><div class="wrap"><div class="small"><a href="../../index.html">E
  '<nav class="termtabs" aria-label="Term"><a href="../../index.html">Term 1</a><a href="../index.html" aria-current="page">Term 2</a></nav>'+
  '<p class="hbtns"><a class="hbtn alt" href="ch3.html">Chapter 3</a> <a class="hbtn alt" href="ch4.html">Chapter 4</a> <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="library.html">📚 Library</a></p></div></header><main class="wrap">'+
  '<section class="card note"><p>💾 <b>Your work is saved in this browser, on this device.</b> Use the same device and browser to come back to it. If you change device or clear the browser, it will not be there, so print it or save it as a PDF to keep a copy.</p>'+
- '<p><label>Your name (for the printout): <input type="text" id="nm" autocomplete="name"></label> <button type="button" id="pr">🖨️ Print or save as PDF</button></p></section>';
+ '<p><label>Your name (for the printout): <input type="text" id="nm" autocomplete="name"></label> <button type="button" id="pr">🖨️ Print or save as PDF</button></p>'+
+ '<p class="lmsnote">📤 <b>Send it to your teacher:</b> save this page as a PDF, then upload the PDF to your <b>LMS</b> (for example, your teacher\'s assignment).</p></section>';
 
 /* scores */
 h+='<section class="card"><h2>📊 My scores</h2>';
