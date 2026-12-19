@@ -1,8 +1,8 @@
 /* English Steps to Success · usage tracker
  * - Anonymous visit counter (GoatCounter): counts visits, no names, no cookies.
  * - Join box: a student chooses emirate, school and grade once (no names).
- *   Students in Miss Rana's remedial classes also enter a class PIN and a student code
- *   she gives them (e.g. R12-05). No names are collected anywhere.
+ *   Students in Miss Rana's remedial classes also enter a class PIN, and a student code
+ *   (e.g. R12-05) only if she gave them one. No names are collected anywhere.
  *   A progress summary is sent to the teacher's Google Sheet (see google-sheet/SETUP.md).
  *
  * ── TO ADD A NEW PAGE ── put this line before </body>:
@@ -226,9 +226,11 @@
     // Full-screen welcome: the site stays hidden behind it until the person joins (or skips).
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (!open) {
-      var label = p.school ? '✓ ' + (p.pin && p.code ? p.code + ' · ' + p.className : p.school) : 'Join English Steps';
+      var label = p.school ? '✓ ' + (p.pin ? (p.code ? p.code + ' · ' : '') + p.className : p.school) : 'Join English Steps';
       box.innerHTML = '<button type="button" class="chip">' + esc(label) + '</button>' +
-        (p.school && !p.pin && p.group !== 'visitor' ? ' <button type="button" class="chip key">🔑 I have a class PIN</button>' : '');
+        (p.school && !p.pin && p.group !== 'visitor' ? ' <button type="button" class="chip key">🔑 I have a class PIN</button>' : '') +
+        // Joined with the class PIN only: the teacher can give a student code later. Same device = same record, progress kept.
+        (p.pin && !p.code ? ' <button type="button" class="chip key">🔑 Add my student code</button>' : '');
       box.firstChild.onclick = function () { render(true); };
       // Students chosen for remedial classes later: add the PIN any time. Their progress on this device carries over.
       if (box.querySelector('.key')) box.querySelector('.key').onclick = function () { render(true, true); };
@@ -247,8 +249,8 @@
       (p.school && !p.pin ? '<div class="hint">Joined a remedial class later? Add your PIN here. Your progress so far stays with you.</div>' : '') +
       '<div class="box" id="esPinBox" style="display:none">' +
       '<label for="esPin">Class PIN</label><input id="esPin" maxlength="20" autocomplete="off" inputmode="text" value="' + esc(p.pin) + '"><div id="esPinMsg"></div>' +
-      '<div id="esNameWrap" style="display:none"><label for="esName">Your student code</label><input id="esName" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. R12-05" value="' + esc(p.code) + '">' +
-      '<div class="hint">Your teacher gives you this code. <b>Don’t write your name.</b></div><div id="esCodeMsg"></div></div></div>' +
+      '<div id="esNameWrap" style="display:none"><label for="esName">Student code <span style="font-weight:400;color:#5d7180">(optional)</span></label><input id="esName" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. R12-05" value="' + esc(p.code) + '">' +
+      '<div class="hint">Only if your teacher gave you a code. Otherwise leave it empty. <b>Don’t write your name.</b></div><div id="esCodeMsg"></div></div></div>' +
       '</div>' +
       '<button type="button" id="esGo" disabled>Start learning →</button>' +
       '<div class="privacy">🔒 <b>We don’t collect names.</b> We only count visits by school and grade to improve the site. Your writing is never sent.</div></div>' +
@@ -261,7 +263,8 @@
       if (!$('esGr').value) return false;
       var typed = $('esPin').value.trim().toUpperCase();
       if (!typed) return true;
-      return !!(pinOk && pinOk.pin === typed && CODE_RE.test($('esName').value.trim()));
+      var c = $('esName').value.trim();   // student code is optional: the class PIN alone is enough
+      return !!(pinOk && pinOk.pin === typed && (!c || CODE_RE.test(c)));
     }
     var CODE_RE = /^(?=.*\d)[A-Za-z0-9-]{2,12}$/;   // a code with at least one number, so names don't fit
     function refresh() {
@@ -279,7 +282,7 @@
     $('esRoleV').onclick = function () { setRole('visitor'); };
     ['esEm', 'esSc', 'esGr', 'esName'].forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
     $('esPinLink').onclick = function () { $('esPinBox').style.display = 'block'; $('esPin').focus(); };
-    if (pinFirst) { $('esPinBox').style.display = 'block'; setTimeout(function () { $('esPin').focus(); }, 0); }
+    if (pinFirst) { $('esPinBox').style.display = 'block'; setTimeout(function () { (p.pin ? $('esName') : $('esPin')).focus(); }, 0); }
     if (p.pin) { $('esPinBox').style.display = 'block'; $('esPinMsg').innerHTML = '<div class="ok">✓ ' + esc(p.className) + '</div>'; }
     $('esPin').addEventListener('input', function () {
       clearTimeout(timer); pinOk = null; refresh();
@@ -303,7 +306,7 @@
       var withPin = role !== 'visitor' && !!(pinOk && $('esPin').value.trim());
       write(PROFILE_KEY, {
         id: p.id || newId(), emirate: $('esEm').value, school: $('esSc').value.trim().replace(/\s+/g, ' '), group: role === 'visitor' ? 'visitor' : $('esGr').value,
-        pin: withPin && role !== 'visitor' ? pinOk.pin : '', className: withPin ? pinOk.className : '', code: withPin ? $('esName').value.trim().toUpperCase() : ''
+        pin: withPin && role !== 'visitor' ? pinOk.pin : '', className: withPin ? pinOk.className : '', code: withPin && CODE_RE.test($('esName').value.trim()) ? $('esName').value.trim().toUpperCase() : ''
       });
       // Tell the Term 2 pages who this is (they unlock for teachers and visitors).
       try {
