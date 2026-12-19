@@ -36,6 +36,7 @@
       <div><b>4. Print the workbook</b><br>Extra easy activities for every lesson, in CCG order.</div>
       <div><b>5. Try the mock exams</b><br>4 timed mocks per class. They get harder step by step.</div>
       <div><b>6. Visit the library</b><br>Key words, grammar in a minute, common mistakes and a writing toolkit.</div>
+      <div><b>7. Look back at your work</b><br>"📁 My work" keeps your scores, writing, sentences and recordings on your device.</div>
     </div>
   </section>
   <section class="card">
@@ -55,7 +56,7 @@ const G=[
 ];
 document.getElementById("groups").innerHTML=G.map(g=>g.soon?'<article class="g"><h3>'+g.name+'</h3><div class="who">Coming soon</div></article>':'<article class="g"><h3>'+g.name+'</h3><div class="who">'+g.who+'</div>'+
  g.ch.map((c,i)=>'<a class="ch" href="'+g.slug+'/ch'+(i+3)+'.html">'+c+'</a>').join("")+
- '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a> <a class="wb lb" href="'+g.slug+'/library.html">📚 Library</a></article>').join("");
+ '<a class="wb" href="'+g.slug+'/workbook.html">🖨️ Support workbook</a> <a class="wb mk" href="'+g.slug+'/mocks.html">⏱️ Mock exams</a> <a class="wb lb" href="'+g.slug+'/library.html">📚 Library</a> <a class="wb lb" href="'+g.slug+'/mywork.html">📁 My work</a></article>').join("");
 }
 </script>
 </body>

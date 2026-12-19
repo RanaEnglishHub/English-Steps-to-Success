@@ -3,6 +3,8 @@
 var U=window.UNIT;
 var WORDS=U.words,GRAMMAR=U.grammar,READING=U.reading,SAY=U.say,SPEAK=U.speak,WRITE=U.write,CHECK=U.check;
 var KEY="es_t2_"+U.key;
+var GRP=U.key.split("_")[0],CHN=U.title.split(":")[0];
+
 var state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}
 state.lv=state.lv||"support"; state.s=state.s||"words"; state.scores=state.scores||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
@@ -12,7 +14,7 @@ function badge(){return '<span class="badge b-'+state.lv+'">'+LVNAME[state.lv]+'
 document.title="Term 2 Remedial · "+U.groupName+" · "+U.title;
 document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Term 2 Remedial</a> · '+esc(U.groupName)+'</div>'+
  '<h1>'+U.icon+' '+esc(U.title)+'</h1><div class="small">'+esc(U.topics)+'</div>'+
- '<nav class="termtabs" aria-label="Term"><a href="../../index.html">Term 1</a><a href="../index.html" aria-current="page">Term 2</a></nav>'+'<p class="hbtns"><a class="hbtn" href="workbook.html">🖨️ Printable Support Workbook</a>'+' <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="library.html">📚 Library</a>'+(U.other?' <a class="hbtn alt" href="'+U.other.href+'">'+esc(U.other.label)+' →</a>':'')+'</p></div></header>'+
+ '<nav class="termtabs" aria-label="Term"><a href="../../index.html">Term 1</a><a href="../index.html" aria-current="page">Term 2</a></nav>'+'<p class="hbtns"><a class="hbtn" href="workbook.html">🖨️ Printable Support Workbook</a>'+' <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="library.html">📚 Library</a> <a class="hbtn lib" href="mywork.html">📁 My work</a>'+(U.other?' <a class="hbtn alt" href="'+U.other.href+'">'+esc(U.other.label)+' →</a>':'')+'</p></div></header>'+
  '<main class="wrap"><section class="card" aria-labelledby="pick"><h2 id="pick">1. Choose your level</h2><p>Everyone works on the same topic. Start where you feel comfortable. You can change level at any time.</p>'+
  '<div class="levels" role="group" aria-label="Level"><button class="lv" data-lv="support" type="button"><b>🟢 Support</b>Short sentences, word bank and picture clues.</button><button class="lv" data-lv="core" type="button"><b>🟡 Core</b>Textbook level with help when you need it.</button><button class="lv" data-lv="stretch" type="button"><b>🔵 Stretch</b>Longer text, thinking questions and more writing.</button></div>'+
  '<div class="tabs" role="tablist" aria-label="Steps"><button role="tab" data-s="words">① Words</button><button role="tab" data-s="grammar">② Grammar</button><button role="tab" data-s="reading">③ Reading</button><button role="tab" data-s="say">④ Listen &amp; say</button><button role="tab" data-s="write">⑤ Writing</button><button role="tab" data-s="check">⑥ Mini-check</button></div></section>'+
@@ -44,6 +46,31 @@ function quiz(el,id,qs){
  });
 }
 
+
+/* ---------- USE THE WORDS IN A SENTENCE ---------- */
+function hasWord(t,w){t=t.toLowerCase();w=w.toLowerCase();if(w.indexOf(" ")>-1||w.indexOf("-")>-1)return t.indexOf(w.split(/[ -]/)[0])>-1&&t.indexOf(w.split(/[ -]/).pop())>-1;var stem=w.length>5?w.slice(0,w.length-2):w.replace(/e$/,"");return new RegExp("\\b"+stem).test(t);}
+function checkSentence(t,targets,need){
+ t=t.trim();if(!t)return "";
+ var used=targets.filter(function(w){return hasWord(t,w);}),out=[];
+ out.push(used.length>=need?"✅ You used <b>"+used.map(esc).join(", ")+"</b>.":"❌ Use the word"+(need>1?"s":"")+" <b>"+targets.map(esc).join(" + ")+"</b>"+(need>1&&used.length?" (you used "+used.length+")":"")+".");
+ out.push(/^[A-Z"']/.test(t)?"✅ Capital letter.":"❌ Start with a capital letter.");
+ out.push(/[.!?]["']?$/.test(t)?"✅ Full stop.":"❌ End with a full stop.");
+ out.push((t.match(/\S+/g)||[]).length>=(need>1?7:4)?"✅ Good length.":"❌ Make it a little longer.");
+ return out.join(" ");
+}
+function starter(w){var x=w.x,i=x.toLowerCase().indexOf(w.w.toLowerCase().slice(0,Math.max(3,w.w.length-2)));if(i<0)return x.split(" ").slice(0,3).join(" ")+" …";var end=x.indexOf(" ",i);return (end<0?x:x.slice(0,end))+" …";}
+function useWords(el,ws){
+ var lv=state.lv,pick=ws.slice(-3),saved=(state.sent=state.sent||{}),items;
+ if(lv==="stretch")items=[[pick[0],pick[1]],[pick[1],pick[2]]].map(function(p){return{ws:p,need:2,help:"Write one sentence with <b>"+esc(p[0].w)+"</b> and <b>"+esc(p[1].w)+"</b>."};});
+ else items=pick.map(function(w){return{ws:[w],need:1,help:lv==="support"?"Finish the sentence: <i>"+esc(starter(w))+"</i> Write the whole sentence, then change it to talk about you.":"Write your own sentence with <b>"+esc(w.w)+"</b>. <details><summary>Need help?</summary>Example: <i>"+esc(w.x)+"</i></details>"};});
+ el.insertAdjacentHTML("beforeend",'<h3>✍️🎤 Use the words</h3><p>Write a sentence about <b>your</b> life. Then press 🎤 and say it aloud.</p>'+
+  items.map(function(it,i){var id="u_"+U.key+"_"+lv+"_"+i;return '<div class="q use"><div>'+it.ws.map(function(w){return w.e;}).join(" ")+' '+it.help+'</div><label class="small" for="'+id+'">Your sentence:</label><input type="text" class="sent" id="'+id+'" data-i="'+i+'" autocomplete="off"><div class="fb"></div><div class="recbox"></div></div>';}).join(""));
+ el.querySelectorAll(".use").forEach(function(b){var inp=b.querySelector(".sent"),it=items[+inp.dataset.i],fb=b.querySelector(".fb");
+  inp.value=saved[inp.id]||"";
+  function go(){saved[inp.id]=inp.value;save();fb.innerHTML=checkSentence(inp.value,it.ws.map(function(w){return w.w;}),it.need);}
+  inp.addEventListener("input",go);if(inp.value)go();
+  window.ESRec.mount(b.querySelector(".recbox"),{max:20,id:inp.id,group:GRP,label:CHN+" · Use the words",text:function(){return inp.value;}});});
+}
 /* ---------- RENDER ---------- */
 function speak(t){if(!("speechSynthesis" in window))return alertNoVoice();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=state.lv==="support"?0.75:0.9;speechSynthesis.cancel();speechSynthesis.speak(u);}
 function alertNoVoice(){var n=document.getElementById("novoice");if(n)n.classList.remove("hidden");}
@@ -65,6 +92,7 @@ function render(){
   });
   var pick=ws.slice(0,lv==="support"?4:6);
   quiz(el,"words",pick.map(function(w,i){var others=ws.filter(function(x){return x!==w;});var o=[w.w,others[(i+1)%others.length].w,others[(i+3)%others.length].w];var r=i%3;var t=o[0];o[0]=o[r];o[r]=t;return{q:"Which word means: \""+w.d+"\"?",o:o,a:r};}));
+  useWords(el,ws);
  }
  if(state.s==="grammar"){
   var g=GRAMMAR[lv];
@@ -79,9 +107,11 @@ function render(){
  }
  if(state.s==="say"){
   el.innerHTML='<h2>④ Listen and say '+badge()+'</h2><p id="novoice" class="hidden">Your browser cannot read aloud. Ask your teacher to read the sentences.</p><p>Listen, then repeat. Copy the stress and the rhythm.</p>'+
-   SAY[lv].map(function(s,i){return '<div class="q"><button type="button" class="ghost" data-i="'+i+'">🔊 Listen</button> '+esc(s)+'</div>';}).join("")+
-   '<h3>Your turn to speak</h3><div class="frame">'+SPEAK[lv]+'</div><p><button type="button" id="timer">⏱️ Start 30-second planning time</button> <span id="tleft" aria-live="polite"></span></p>';
-  el.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){speak(SAY[lv][+b.dataset.i]);};});
+   '<p class="small">🔊 Listen → 🎤 Record yourself → ▶️ Play it back and compare. Your voice stays on this device only.</p>'+
+   SAY[lv].map(function(s,i){return '<div class="q"><div><b>'+(i+1)+'.</b> '+esc(s)+'</div><div class="recbox" data-i="'+i+'"></div></div>';}).join("")+
+   '<h3>Your turn to speak</h3><div class="frame">'+SPEAK[lv]+'</div><p><button type="button" id="timer">⏱️ Start 30-second planning time</button> <span id="tleft" aria-live="polite"></span></p><p><b>🎤 Record your answer:</b></p><div id="freerec"></div>';
+  el.querySelectorAll(".recbox").forEach(function(b){window.ESRec.mount(b,{model:SAY[lv][+b.dataset.i],max:20,id:U.key+"_say_"+lv+"_"+b.dataset.i,group:GRP,label:CHN+" · Listen and say"});});
+  window.ESRec.mount(document.getElementById("freerec"),{max:lv==="stretch"?90:60,id:U.key+"_speak_"+lv,group:GRP,label:CHN+" · Your turn to speak",text:SPEAK[lv].replace(/<[^>]+>/g,"")});
   document.getElementById("timer").onclick=function(){var t=30,s=document.getElementById("tleft");s.textContent=t+"s";var h=setInterval(function(){t--;s.textContent=t>0?t+"s":"Time to speak! 🎤";if(t<=0)clearInterval(h);},1000);};
  }
  if(state.s==="write"){

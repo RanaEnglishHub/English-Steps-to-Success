@@ -72,3 +72,14 @@ table.tk thead th{background:var(--navy);color:#fff}table.tk tbody th{background
 .st{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st ul{margin:6px 0 0;padding-left:18px}
 .chk{list-style:none;padding:0}.chk li{margin:6px 0}
 .hbtn.lib{background:#1B2A4A;color:#fff}
+/* Recorder + use the words */
+.rec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.recb{background:#c62828;color:#fff}.recb.on{background:#7f0000}
+.use input.sent{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px;margin-top:4px}
+.use details{display:inline}.use summary{cursor:pointer;color:var(--navy);font-weight:700;display:inline}
+.fc .use{margin-top:8px}.fc input.sent{width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px}
+/* My work */
+.note{background:#F3EEFA}.note input{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px}
+.piece{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}
+.sents li{margin:4px 0}.empty{font-style:italic}
+@media print{.hbtns,.termtabs,#pr,.noprint{display:none!important}header{background:#fff!important;color:#000!important}header a{color:#000!important}.card{break-inside:avoid-page}}

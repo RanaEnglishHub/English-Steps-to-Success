@@ -16,7 +16,7 @@ document.title="Term 2 Library · "+GROUP;
 document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../../index.html">English Steps to Success</a> · <a href="../index.html">Term 2 Remedial</a> · '+esc(GROUP)+'</div>'+
  '<h1>📚 Term 2 Library</h1><div class="small">Words, grammar, common mistakes and writing help for '+esc(GROUP)+'. Come back to it any time.</div>'+
  '<nav class="termtabs" aria-label="Term"><a href="../../index.html">Term 1</a><a href="../index.html" aria-current="page">Term 2</a></nav>'+
- '<p class="hbtns"><a class="hbtn alt" href="ch3.html">Chapter 3</a> <a class="hbtn alt" href="ch4.html">Chapter 4</a> <a class="hbtn" href="workbook.html">🖨️ Workbook</a> <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a></p></div></header>'+
+ '<p class="hbtns"><a class="hbtn alt" href="ch3.html">Chapter 3</a> <a class="hbtn alt" href="ch4.html">Chapter 4</a> <a class="hbtn" href="workbook.html">🖨️ Workbook</a> <a class="hbtn mock" href="mocks.html">⏱️ Mock exams</a> <a class="hbtn lib" href="mywork.html">📁 My work</a></p></div></header>'+
  '<main class="wrap"><div class="tabs shelves" role="tablist" aria-label="Library shelves">'+
  '<button role="tab" data-s="words">📖 My word bank</button><button role="tab" data-s="grammar">🧩 Grammar in a minute</button><button role="tab" data-s="mistakes">❌➡️✅ Common mistakes</button><button role="tab" data-s="writing">✍️ Writing toolkit</button></div>'+
  '<section class="card" id="shelf" aria-live="polite"></section></main>'+
@@ -42,15 +42,21 @@ function pills(name,opts,cur){return '<div class="pills" role="group" aria-label
 /* ---------- SHELVES ---------- */
 function words(){
  var U=C[st.ch],ord={support:1,core:2,stretch:3},ws=U.words.filter(function(w){return ord[w.lv]<=st.lv;});
- el.innerHTML='<h2>📖 My word bank</h2><p>The key words from your textbook chapters. Tap a card to see the meaning, and tap 🔊 to hear it.</p>'+
+ el.innerHTML='<h2>📖 My word bank</h2><p>The key words from your textbook chapters. Tap a card to see the meaning, and tap 🔊 to hear it. Then write your own sentence with the word and record yourself saying it.</p>'+
   pills("Chapter",[[0,esc(C[0].title)],[1,esc(C[1].title)]],st.ch)+
   pills("Level",[[1,"⭐ First words"],[2,"⭐⭐ More words"],[3,"⭐⭐⭐ All words"]],st.lv)+
-  '<div class="flash">'+ws.map(function(w,i){return '<div class="fc" tabindex="0" role="button" data-i="'+i+'"><div class="w">'+w.e+' '+esc(w.w)+'</div><div class="m hidden">'+esc(w.d)+'<br><i>'+esc(w.x)+'</i></div><button type="button" class="ghost sp" aria-label="Listen to '+esc(w.w)+'">🔊</button></div>';}).join("")+'</div>'+
+  '<div class="flash">'+ws.map(function(w,i){return '<div class="fc" tabindex="0" role="button" data-i="'+i+'"><div class="w">'+w.e+' '+esc(w.w)+'</div><div class="m hidden">'+esc(w.d)+'<br><i>'+esc(w.x)+'</i><div class="use"><label class="small" for="ls'+i+'">✏️ Use it in your own sentence:</label><input type="text" class="sent" id="ls'+i+'" autocomplete="off"><div class="small fb"></div><div class="recbox"></div></div></div><button type="button" class="ghost sp" aria-label="Listen to '+esc(w.w)+'">🔊</button></div>';}).join("")+'</div>'+
   '<h3>✔️ Test me</h3><p class="small">Choose the right meaning.</p><div id="wq"></div><button type="button" class="ghost" id="again">🔄 New questions</button>';
  el.querySelectorAll(".pills").forEach(function(p,k){p.querySelectorAll(".pill").forEach(function(b){b.addEventListener("click",function(){if(k===0)st.ch=+b.dataset.v;else st.lv=+b.dataset.v;save();words();});});});
  el.querySelectorAll(".fc").forEach(function(c){function flip(){c.querySelector(".m").classList.toggle("hidden");}
-  c.addEventListener("click",function(e){if(e.target.closest(".sp"))return;flip();});
-  c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+  c.addEventListener("click",function(e){if(e.target.closest(".sp,.use"))return;flip();});
+  c.addEventListener("keydown",function(e){if(e.target.closest(".use"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+  var w=ws[+c.dataset.i],inp=c.querySelector(".sent"),fb=c.querySelector(".fb"),k=C[st.ch].key+"_"+w.w;st.sent=st.sent||{};
+  function chk(){st.sent[k]=inp.value;save();var t=inp.value.trim();if(!t){fb.innerHTML="";return;}
+   var stem=w.w.toLowerCase().split(/[ -]/)[0];stem=stem.length>5?stem.slice(0,-2):stem;
+   fb.innerHTML=(t.toLowerCase().indexOf(stem)>-1?"✅ You used the word.":"❌ Use <b>"+esc(w.w)+"</b>.")+" "+(/^[A-Z]/.test(t)?"✅ Capital.":"❌ Capital letter.")+" "+(/[.!?]$/.test(t)?"✅ Full stop.":"❌ Full stop.");}
+  inp.value=st.sent[k]||"";if(inp.value)chk();inp.addEventListener("input",chk);
+  if(window.ESRec)window.ESRec.mount(c.querySelector(".recbox"),{max:20,id:"lib_"+k,group:C[0].key.split("_")[0],label:"Library · "+w.w,text:function(){return inp.value;}});
   c.querySelector(".sp").addEventListener("click",function(){speak(ws[+c.dataset.i].w);});});
  var pool=mix(ws,seed).slice(0,5);
  quiz(document.getElementById("wq"),pool.map(function(w,i){var others=mix(U.words.filter(function(x){return x!==w;}),seed+i).slice(0,2).map(function(x){return x.d;});return mc(w.e+' <b>'+esc(w.w)+'</b> means …',w.d,others,"",i);}));
