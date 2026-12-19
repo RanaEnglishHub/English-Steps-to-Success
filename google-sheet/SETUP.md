@@ -7,7 +7,7 @@ There are two parts:
 | Part | What it counts | Student names? |
 |---|---|---|
 | **A. GoatCounter** (anonymous counter) | Visits and visitors for every page, including students who never sign in | No |
-| **B. Google Sheet** (join box) | Every student who joins: emirate, school, grade and stream, days active, scores, library and Term 2 progress | **Only** for your remedial students who enter a class PIN |
+| **B. Google Sheet** (join box) | Every student who joins: emirate, school, grade and stream, days active, scores, library and Term 2 progress | **Never.** Your remedial students use a class PIN + a student code you give them |
 
 Each part works on its own. Until you fill in the settings below, nothing is collected and the site looks the same as before.
 
@@ -53,7 +53,7 @@ Paste the URL in two places:
 - **`es-tracker.js`** → `sheetUrl: 'https://script.google.com/macros/s/…/exec',`
 - **`teacher-dashboard.html`** → `const SHEET_URL = 'https://script.google.com/macros/s/…/exec';`
 
-Once that is published, students see a small **Welcome to English Steps** box the first time they open the site. They choose their emirate, type their school's name and choose their grade and stream. Your remedial students also click **I have a class PIN**, enter the PIN and their name. Students can choose **Not now** and use the site as before; a **Join English Steps** button stays in the bottom-left corner.
+Once that is published, students see a small **Welcome to English Steps** box the first time they open the site. They choose their emirate, type their school's name and choose their grade and stream. Your remedial students also click **I have a class PIN**, enter the PIN and the student code you gave them (e.g. R12-05). Students can choose **Not now** and use the site as before; a **Join English Steps** button stays in the bottom-left corner.
 
 ### 5. Open the dashboard
 Go to `https://ranaenglishhub.github.io/English-Steps-to-Success/teacher-dashboard.html` and enter your teacher key.
@@ -61,9 +61,9 @@ Go to `https://ranaenglishhub.github.io/English-Steps-to-Success/teacher-dashboa
 ---
 
 ## Good to know
-- **What students enter:** emirate, school name, grade and stream. **No names**, except students who enter one of your class PINs, who also give their name. A name typed without a valid PIN is never saved.
+- **What students enter:** emirate, school name, grade and stream. **No names, ever.** Students in your PIN classes also enter a student code you give them (letters and numbers, e.g. R12-05). Keep the list of who has which code in your own file or on paper, not in the Sheet.
 - **What is sent:** the above, which page was opened (once a day), assessment objective scores, programme weeks, library units and Term 2 unit progress. **Students' writing is never sent.**
-- **Names** are collected only from your PIN classes. Students can use first name + initial.
+- **Privacy:** the site stores no personal data. Before sharing it with other schools, tell your principal or coordinator and follow your school's rules on student data.
 - **If you change Code.gs later:** Deploy → Manage deployments → ✏ Edit → Version: *New version* → Deploy. The URL stays the same.
 - **Terms:** the dashboard has a **Term** filter. Check the term dates in `TERMS` near the top of `teacher-dashboard.html` against the school calendar.
 - **Term 2 units:** any unit page that saves under a key starting with `es_t2_` is counted automatically. To show a friendly name, add it to `UNIT_NAMES` in `teacher-dashboard.html`. Term 2 pages in the `term2/` folder load the tracker with `<script src="../es-tracker.js" defer></script>`.

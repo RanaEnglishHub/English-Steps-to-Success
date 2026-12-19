@@ -1,7 +1,8 @@
 /* English Steps to Success · usage tracker
  * - Anonymous visit counter (GoatCounter): counts visits, no names, no cookies.
  * - Join box: a student chooses emirate, school and grade once (no names).
- *   Students in Miss Rana's remedial classes also enter a class PIN and their name.
+ *   Students in Miss Rana's remedial classes also enter a class PIN and a student code
+ *   she gives them (e.g. R12-05). No names are collected anywhere.
  *   A progress summary is sent to the teacher's Google Sheet (see google-sheet/SETUP.md).
  *
  * ── TO ADD A NEW PAGE ── put this line before </body>:
@@ -45,7 +46,7 @@
   var EXTRA = [];
   /* ===== End of settings ===== */
 
-  var PROFILE_KEY = 'english_steps_student_v2';   // v2: emirate + school, names only with a class PIN
+  var PROFILE_KEY = 'english_steps_student_v3';   // v3: emirate + school; PIN classes use a student code, never a name
   var SYNC_KEY = 'english_steps_sync_state_v1';
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
 
@@ -133,9 +134,9 @@
     var today = new Date().toISOString().slice(0, 10);
     var summary = summarise();
     var visit = (st.visits || {})[page] !== today;
-    var sig = JSON.stringify([p.emirate, p.school, p.group, p.pin, p.name, summary]);
+    var sig = JSON.stringify([p.emirate, p.school, p.group, p.pin, p.code, summary]);
     if (!force && !visit && sig === st.sig) return;
-    var body = JSON.stringify({ id: p.id, profile: { emirate: p.emirate, school: p.school, group: p.group, pin: p.pin || '', name: p.pin ? p.name : '' }, summary: summary, page: page, visit: visit });
+    var body = JSON.stringify({ id: p.id, profile: { emirate: p.emirate, school: p.school, group: p.group, pin: p.pin || '', code: p.pin ? p.code : '' }, summary: summary, page: page, visit: visit });
     var sent = function () {
       st.sig = sig; st.visits = st.visits || {}; st.visits[page] = today; write(SYNC_KEY, st);
     };
@@ -158,7 +159,7 @@
     '#es-join button.link{background:none;color:#087f82;padding:0;margin:10px 0 0;text-decoration:underline}#es-join .box{background:#f3f9fa;border:1px solid #d7e6eb;border-radius:10px;padding:2px 12px 12px;margin-top:10px}' +
     '#es-join .hint{font-size:12px;color:#5d7180;margin-top:4px}#es-join .ok{color:#0b6b3a;font-size:13px;margin-top:6px;font-weight:600}#es-join .err{color:#a3361b;font-size:13px;margin-top:6px}' +
     '#es-join .privacy{font-size:12px;color:#5d7180;margin-top:10px;border-top:1px solid #e5eef1;padding-top:8px}' +
-    '#es-join .chip{background:#fff;border:1px solid #cfe0e5;border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px #10304a22;cursor:pointer;font:inherit;color:#15324a;margin:0}@media print{#es-join{display:none!important}}';
+    '#es-join .chip.key{background:#087f82;color:#fff;border-color:#087f82;margin-left:6px}#es-join .chip{background:#fff;border:1px solid #cfe0e5;border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px #10304a22;cursor:pointer;font:inherit;color:#15324a;margin:0}@media print{#es-join{display:none!important}}';
 
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -172,12 +173,15 @@
     return box;
   }
 
-  function render(open) {
+  function render(open, pinFirst) {
     var box = mountBox(), p = read(PROFILE_KEY);
     if (!open) {
-      var label = p.school ? '✓ ' + (p.pin && p.name ? p.name + ' · ' + p.className : p.school) : 'Join English Steps';
-      box.innerHTML = '<button type="button" class="chip">' + esc(label) + '</button>';
+      var label = p.school ? '✓ ' + (p.pin && p.code ? p.code + ' · ' + p.className : p.school) : 'Join English Steps';
+      box.innerHTML = '<button type="button" class="chip">' + esc(label) + '</button>' +
+        (p.school && !p.pin ? ' <button type="button" class="chip key">🔑 I have a class PIN</button>' : '');
       box.firstChild.onclick = function () { render(true); };
+      // Students chosen for remedial classes later: add the PIN any time. Their progress on this device carries over.
+      if (box.querySelector('.key')) box.querySelector('.key').onclick = function () { render(true, true); };
       return;
     }
     var opt = function (v, t, sel) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(t) + '</option>'; };
@@ -188,23 +192,29 @@
       '<div class="hint">Write your <b>school’s</b> name only, not your own name.</div>' +
       '<label for="esGr">Grade and stream</label><select id="esGr">' + opt('', 'Choose your grade', p.group) + GROUPS.map(function (g) { return opt(g[0], g[1], p.group); }).join('') + '</select>' +
       '<button type="button" class="link" id="esPinLink">I have a class PIN from my teacher</button>' +
+      (p.school && !p.pin ? '<div class="hint">Joined a remedial class later? Add your PIN here. Your progress so far stays with you.</div>' : '') +
       '<div class="box" id="esPinBox" style="display:none">' +
       '<label for="esPin">Class PIN</label><input id="esPin" maxlength="20" autocomplete="off" inputmode="text" value="' + esc(p.pin) + '"><div id="esPinMsg"></div>' +
-      '<div id="esNameWrap" style="display:none"><label for="esName">Your name</label><input id="esName" maxlength="60" autocomplete="off" placeholder="First name and initial" value="' + esc(p.name) + '">' +
-      '<div class="hint">Only your teacher sees your name.</div></div></div>' +
+      '<div id="esNameWrap" style="display:none"><label for="esName">Your student code</label><input id="esName" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. R12-05" value="' + esc(p.code) + '">' +
+      '<div class="hint">Your teacher gives you this code. <b>Don’t write your name.</b></div><div id="esCodeMsg"></div></div></div>' +
       '<button type="button" id="esGo" disabled>Start learning →</button><button type="button" class="ghost" id="esLater">' + (p.school ? 'Close' : 'Not now') + '</button>' +
-      '<div class="privacy">We save your emirate, school, grade and progress to improve this website. We don’t ask for your name unless your teacher gave you a class PIN. Your writing is never sent.</div></div>';
+      '<div class="privacy">🔒 <b>We don’t collect names.</b> We only count visits by school and grade to improve the site. Your writing is never sent.</div></div>';
     var $ = function (id) { return document.getElementById(id); };
     var pinOk = p.pin ? { pin: p.pin, className: p.className } : null, timer;
     function valid() {
       if (!$('esEm').value || $('esSc').value.trim().length < 3 || !$('esGr').value) return false;
       var typed = $('esPin').value.trim().toUpperCase();
       if (!typed) return true;
-      return !!(pinOk && pinOk.pin === typed && $('esName').value.trim());
+      return !!(pinOk && pinOk.pin === typed && CODE_RE.test($('esName').value.trim()));
     }
-    function refresh() { $('esGo').disabled = !valid(); $('esNameWrap').style.display = pinOk && pinOk.pin === $('esPin').value.trim().toUpperCase() ? 'block' : 'none'; }
+    var CODE_RE = /^(?=.*\d)[A-Za-z0-9-]{2,12}$/;   // a code with at least one number, so names don't fit
+    function refresh() {
+      var c = $('esName').value.trim();
+      $('esCodeMsg').innerHTML = c && !CODE_RE.test(c) ? '<div class="err">Use the code from your teacher, like R12-05.</div>' : '';
+      $('esGo').disabled = !valid(); $('esNameWrap').style.display = pinOk && pinOk.pin === $('esPin').value.trim().toUpperCase() ? 'block' : 'none'; }
     ['esEm', 'esSc', 'esGr', 'esName'].forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
     $('esPinLink').onclick = function () { $('esPinBox').style.display = 'block'; $('esPin').focus(); };
+    if (pinFirst) { $('esPinBox').style.display = 'block'; setTimeout(function () { $('esPin').focus(); }, 0); }
     if (p.pin) { $('esPinBox').style.display = 'block'; $('esPinMsg').innerHTML = '<div class="ok">✓ ' + esc(p.className) + '</div>'; }
     $('esPin').addEventListener('input', function () {
       clearTimeout(timer); pinOk = null; refresh();
@@ -228,7 +238,7 @@
       var withPin = !!(pinOk && $('esPin').value.trim());
       write(PROFILE_KEY, {
         id: p.id || newId(), emirate: $('esEm').value, school: $('esSc').value.trim().replace(/\s+/g, ' '), group: $('esGr').value,
-        pin: withPin ? pinOk.pin : '', className: withPin ? pinOk.className : '', name: withPin ? $('esName').value.trim() : ''
+        pin: withPin ? pinOk.pin : '', className: withPin ? pinOk.className : '', code: withPin ? $('esName').value.trim().toUpperCase() : ''
       });
       sync(true);
       render(false);
@@ -240,7 +250,7 @@
 
   function start() {
     if (!CONFIG.sheetUrl) return; // join box switched off until the Sheet is set up
-    try { localStorage.removeItem('english_steps_student_v1'); } catch (e) {}  // old version kept names
+    try { localStorage.removeItem('english_steps_student_v1'); localStorage.removeItem('english_steps_student_v2'); } catch (e) {}  // older versions kept names
     var p = read(PROFILE_KEY);
     render(!p.school && !p.dismissed);
     setTimeout(function () { sync(false); }, 2000);

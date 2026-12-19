@@ -5,9 +5,10 @@
  * Paste this whole file into Extensions → Apps Script of a new Google Sheet,
  * then follow google-sheet/SETUP.md.
  *
- * Privacy: students give their emirate, school name and grade only.
- * A student's NAME is stored only when they enter a valid class PIN from the
- * "Classes" tab (your own remedial classes). Everyone else stays anonymous.
+ * Privacy: NO names are stored. Students give their emirate, school name and grade.
+ * Students in your remedial classes also enter a class PIN (from the "Classes" tab)
+ * and a student code you give them (e.g. R12-05). Keep the list of who has which
+ * code in your own file, not in this Sheet.
  *
  * The dashboard password is NOT in this file. Set it in
  * Project Settings → Script Properties → TEACHER_KEY.
@@ -17,7 +18,7 @@ var STUDENT_SHEET = 'Students';
 var ACTIVITY_SHEET = 'Activity';
 var CLASSES_SHEET = 'Classes';
 var STUDENT_HEADERS = [
-  'Device ID', 'Emirate', 'School', 'Grade & stream', 'Class (from PIN)', 'Student name',
+  'Device ID', 'Emirate', 'School', 'Grade & stream', 'Class (from PIN)', 'Student code',
   'First seen', 'Last seen', 'Days active', 'Last page',
   'Diagnostic done', 'Diagnostic score', 'Diagnostic level', 'Final done', 'Final score',
   'Programme weeks', 'Library units', 'Library by level', 'Term 2 units', 'Term 2 detail (JSON)', 'Extra (JSON)'
@@ -111,7 +112,8 @@ function doPost(e) {
     var page = clean_(body.page, 60);
     var pin = clean_(p.pin, 20).toUpperCase();
     var cls = pin ? classes_()[pin] : '';
-    var name = cls ? clean_(p.name, 60) : '';          // names only for your PIN classes
+    var code = cls ? clean_(p.code, 12).toUpperCase() : '';   // student codes only for your PIN classes
+    if (!/^(?=.*\d)[A-Z0-9-]{2,12}$/.test(code)) code = '';
 
     var sh = sheet_(STUDENT_SHEET, STUDENT_HEADERS);
     var ids = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().map(function (r) { return r[0]; }) : [];
@@ -126,7 +128,7 @@ function doPost(e) {
       safe_(clean_(p.school, 80)),
       safe_(clean_(p.group, 40)),
       safe_(cls || ''),
-      safe_(name),
+      code,
       old ? old[6] : new Date(),
       new Date(),
       days,

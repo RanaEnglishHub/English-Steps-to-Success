@@ -45,8 +45,8 @@ button,.btn{border:0;background:var(--teal);color:#fff;padding:10px 16px;border-
 <section class="panel"><h2>By grade and stream</h2><p class="muted">Classes that share the same curriculum are counted together.</p><div class="scroller"><table id="tGroup"></table></div></section>
 <section class="panel"><h2>Term 2 units</h2><p class="muted">Students who did at least one activity in each unit, the level they chose, and their best mini-check score.</p><div class="scroller"><table id="tTerm2"></table></div></section>
 
-<section class="panel"><h2>My remedial classes <span class="lock">🔒 names shown</span></h2><p class="muted">Only students who joined with one of your class PINs. Add or change PINs in the Classes tab of your Google Sheet.</p><div class="scroller"><table id="tClass"></table></div>
-<div class="row no-print" style="margin:16px 0 10px"><label>Search my students<input id="q" placeholder="Name or class"></label></div><div class="scroller"><table id="tStudents"></table></div>
+<section class="panel"><h2>My remedial classes <span class="lock">🔒 student codes</span></h2><p class="muted">Only students who joined with one of your class PINs, shown by the student code you gave them. Keep your list of who has which code in your own file.</p><div class="scroller"><table id="tClass"></table></div>
+<div class="row no-print" style="margin:16px 0 10px"><label>Search my students<input id="q" placeholder="Code or class"></label></div><div class="scroller"><table id="tStudents"></table></div>
 <p class="muted">Scores are automatically marked objective questions out of 16. Writing is not included.</p></section>
 </div>
 <div id="tip"></div>
@@ -66,7 +66,7 @@ const GROUPS = {'grade9-general':'Grade 9 General','grade9-advanced-10-general':
 // Optional friendly names for Term 2 units (key after es_t2_). Unknown units show their key.
 const UNIT_NAMES = {'g9g_ch3':'Grade 9 General · Ch 3 Nearest and Dearest'};
 // =================================================================
-const H=['id','emirate','school','group','cls','name','first','last','days','page','diagDone','diag','diagLevel','finalDone','final','weeks','units','byLevel','t2units','t2','extra'];
+const H=['id','emirate','school','group','cls','code','first','last','days','page','diagDone','diag','diagLevel','finalDone','final','weeks','units','byLevel','t2units','t2','extra'];
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?String(v).slice(0,10):d.toLocaleDateString('en-CA')};
 const store={get:(s,k)=>{try{return s.getItem(k)}catch(e){return null}},set:(s,k,v)=>{try{s.setItem(k,v)}catch(e){}}};
@@ -157,14 +157,14 @@ function render(){
     return `<tr><td>${esc(c)}</td><td class="n">${g.length}</td><td class="n">${g.filter(s=>recent.has(s.id)).length}</td><td class="n">${g.filter(s=>s.diagDone==='Yes').length}</td><td class="n">${g.filter(s=>s.finalDone==='Yes').length}</td><td class="n">${imp==null?'—':(imp>0?'+':'')+f1(imp)}</td><td class="n">${f1(avg(g.map(s=>Number(s.weeks)||0)))}</td><td class="n">${f1(avg(g.map(s=>Number(s.units)||0)))}</td><td class="n">${f1(avg(g.map(s=>Number(s.t2units)||0)))}</td></tr>`}).join('')+'</tbody>';
   if(!mine.length)$('tClass').insertAdjacentHTML('beforeend','<tr><td colspan="9" class="muted">None of your PIN students for this filter yet.</td></tr>');
   const q=$('q').value.trim().toLowerCase();
-  const cols=[['name','Name'],['cls','Class'],['first','First seen'],['last','Last seen'],['days','Days active',1],['diag','Diagnostic /16',1],['diagLevel','Start level'],['final','Final /16',1],['weeks','Weeks /6',1],['units','Library units /36',1],['t2units','Term 2 units',1]];
-  const rows=mine.filter(s=>!q||(s.name+' '+s.cls).toLowerCase().includes(q)).sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (isNum(x)&&isNum(y)?x-y:String(x).localeCompare(String(y)))*sortDir});
+  const cols=[['code','Student code'],['cls','Class'],['first','First seen'],['last','Last seen'],['days','Days active',1],['diag','Diagnostic /16',1],['diagLevel','Start level'],['final','Final /16',1],['weeks','Weeks /6',1],['units','Library units /36',1],['t2units','Term 2 units',1]];
+  const rows=mine.filter(s=>!q||(s.code+' '+s.cls).toLowerCase().includes(q)).sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (isNum(x)&&isNum(y)?x-y:String(x).localeCompare(String(y)))*sortDir});
   $('tStudents').innerHTML='<thead><tr>'+cols.map(([k,l,n])=>`<th data-k="${k}" class="${n?'n':''}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
     rows.map(s=>'<tr>'+cols.map(([k,,n])=>`<td class="${n?'n':''}">${esc(k==='first'||k==='last'?day(s[k]):(s[k]===''||s[k]==null?'—':s[k]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
 }
-function csv(){const list=filtered().filter(s=>s.cls);const cols=['name','cls','emirate','school','first','last','days','diag','diagLevel','final','weeks','units','t2units'];
+function csv(){const list=filtered().filter(s=>s.cls);const cols=['code','cls','emirate','school','first','last','days','diag','diagLevel','final','weeks','units','t2units'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const text=['Name,Class,Emirate,School,First seen,Last seen,Days active,Diagnostic /16,Start level,Final /16,Weeks /6,Library units /36,Term 2 units'].concat(list.map(s=>cols.map(k=>q(k==='first'||k==='last'?day(s[k]):s[k])).join(','))).join('\n');
+  const text=['Student code,Class,Emirate,School,First seen,Last seen,Days active,Diagnostic /16,Start level,Final /16,Weeks /6,Library units /36,Term 2 units'].concat(list.map(s=>cols.map(k=>q(k==='first'||k==='last'?day(s[k]):s[k])).join(','))).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));a.download='english-steps-my-students-'+today+'.csv';a.click()}
 $('go').onclick=load;$('key').addEventListener('keydown',e=>{if(e.key==='Enter')load()});$('reload').onclick=load;$('csv').onclick=csv;
 $('term').onchange=()=>{store.set(localStorage,'es_teacher_term',$('term').value);render()};
