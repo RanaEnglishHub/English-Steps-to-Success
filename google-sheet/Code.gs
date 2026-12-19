@@ -100,7 +100,27 @@ function doGet(e) {
     var c = classes_(), pin = clean_(p.pin, 20).toUpperCase();
     return json_(c[pin] ? { ok: true, className: c[pin] } : { ok: false });
   }
+  if (p.action === 'count') return json_(publicCount_());
   return json_({ ok: true, service: 'English Steps tracker' });
+}
+
+/* ---------- Public counter for the main page: totals only, never any names, schools or codes ---------- */
+function publicCount_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('publicCount');
+  if (hit) return JSON.parse(hit);
+  var st = sheet_(STUDENT_SHEET, STUDENT_HEADERS), act = sheet_(ACTIVITY_SHEET, ACTIVITY_HEADERS);
+  var learners = 0, schools = {}, roleCol = STUDENT_HEADERS.indexOf('Role'), schoolCol = STUDENT_HEADERS.indexOf('School');
+  if (st.getLastRow() > 1) {
+    st.getRange(2, 1, st.getLastRow() - 1, STUDENT_HEADERS.length).getValues().forEach(function (r) {
+      if (String(r[roleCol]) === 'visitor') return;   // count students only
+      learners++;
+      var sc = String(r[schoolCol]).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+      if (sc) schools[sc] = 1;
+    });
+  }
+  var out = { ok: true, learners: learners, schools: Object.keys(schools).length, visits: Math.max(0, act.getLastRow() - 1) };
+  cache.put('publicCount', JSON.stringify(out), 600);   // refreshes every 10 minutes
+  return out;
 }
 
 /* ---------- POST: save a student's progress, or send data to the dashboard ---------- */
