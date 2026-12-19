@@ -81,7 +81,7 @@ function diag_(d) {
   var out = {};
   ['pre', 'post'].forEach(function (k) {
     var x = d && d[k];
-    if (!x || typeof x !== 'object') return;
+    if (!x || typeof x !== 'object' || x.preview) return;   // teacher/visitor previews are not counted
     var pair = function (v) { return Array.isArray(v) && isFinite(v[0]) && isFinite(v[1]) ? [Number(v[0]), Number(v[1])] : null; };
     var sk = {}, wm = {};
     ['vocab', 'grammar', 'reading', 'writing'].forEach(function (n) { var v = pair(x.skills && x.skills[n]); if (v) sk[n] = v; });

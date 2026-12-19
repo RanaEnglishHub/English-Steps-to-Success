@@ -109,7 +109,7 @@ async function load(){
     if(!d.ok){$('err').textContent=d.error==='wrong key'?'That password is not correct.':'The Sheet replied: '+(d.error||'error');return}
     if(!SHEET_URL)store.set(localStorage,'es_teacher_url',u);store.set(sessionStorage,'es_teacher_key',k);
     students=d.students.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]])));
-    students.forEach(s=>{s.t2=parse(s.t2);s.mocks=parse(s.mocks);s.dg=parse(s.t2diag);s.visitor=s.role==='visitor'||s.group==='visitor';s.sk=skey(s.school)});
+    students.forEach(s=>{s.t2=parse(s.t2);s.mocks=parse(s.mocks);s.dg=parse(s.t2diag);['pre','post'].forEach(k=>{if(s.dg[k]&&s.dg[k].preview)delete s.dg[k]});s.visitor=s.role==='visitor'||s.group==='visitor';s.sk=skey(s.school)});
     // most common spelling of each school
     const sp={};students.forEach(s=>{const m=sp[s.sk]||(sp[s.sk]={});m[s.school]=(m[s.school]||0)+1});
     schoolNames=Object.fromEntries(Object.entries(sp).map(([k,m])=>[k,Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]]));

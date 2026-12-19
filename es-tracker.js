@@ -150,7 +150,7 @@
     var dg = read('es_t2_diag');
     ['pre', 'post'].forEach(function (k) {
       var d = dg && dg[k];
-      if (!d || typeof d !== 'object' || !isFinite(d.score)) return;
+      if (!d || typeof d !== 'object' || d.preview || !isFinite(d.score)) return;   // skip teacher/visitor previews
       var pair = function (x) { return Array.isArray(x) && isFinite(x[0]) && isFinite(x[1]) ? [+x[0], +x[1]] : null; };
       var wm = function (x) { var o = {}; ['length', 'topic', 'punct', 'link'].forEach(function (n) { if (x && isFinite(x[n])) o[n] = Math.max(0, Math.min(2, +x[n])); }); return o; };
       var sk = {};
