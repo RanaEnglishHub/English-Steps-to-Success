@@ -25,22 +25,39 @@ app=document.getElementById("app");
 
 function questions(band,phase){
  var T=D[band],out=[];
- ["vocab","grammar","reading"].forEach(function(s){
-  T[s].core.forEach(function(q,i){out.push({id:s[0]+"_c"+i,skill:s,core:true,q:q});});
-  if(phase==="post")T[s].extra.forEach(function(q,i){out.push({id:s[0]+"_e"+i,skill:s,core:false,q:q});});
+ T.reading.core.forEach(function(q,i){out.push({id:"r_c"+i,skill:"reading",core:true,q:q});});
+ if(phase==="post")T.reading.extra.forEach(function(q,i){out.push({id:"r_e"+i,skill:"reading",core:false,q:q});});
+ ["vocab","grammar"].forEach(function(s){var M=T[s];
+  M.gaps.forEach(function(g,i){out.push({id:s[0]+"_"+(i+1),skill:s,core:true,q:g,gap:i+1});});
+  if(phase==="post")M.extra.forEach(function(g,i){out.push({id:s[0]+"_"+(M.gaps.length+i+1),skill:s,core:false,q:g,gap:M.gaps.length+i+1});});
  });
  return out;
 }
+/* Gentle writing marking (8 marks). Spelling is never marked. Simple sentences count. */
 function writeScore(t,w){
- t=(t||"").trim();var words=(t.match(/\S+/g)||[]).length,sents=t.split(/(?<=[.!?])\s+/).filter(function(x){return x.trim();});
- var low=" "+t.toLowerCase().replace(/[^a-z ]/g," ")+" ",links=LINK.filter(function(l){return low.indexOf(" "+l+" ")>-1;});
- var c=[
-  {ok:words>=w.min,txt:"At least "+w.min+" words (you wrote "+words+")"},
-  {ok:sents.length>=3&&sents.every(function(x){return /^[A-Z"']/.test(x.trim());}),txt:"Every sentence starts with a capital letter"},
-  {ok:sents.length>=3&&/[.!?]["']?$/.test(t),txt:"Sentences end with a full stop"},
-  {ok:links.length>=2,txt:"At least 2 linking words (and, but, because, so, however …)"}
- ];
- return{score:c.filter(function(x){return x.ok;}).length,checks:c};
+ t=(t||"").trim();var words=(t.match(/[A-Za-z'’-]+/g)||[]),n=words.length;
+ var sents=t.split(/(?<=[.!?])\s+|\n+/).map(function(x){return x.trim();}).filter(function(x){return (x.match(/[A-Za-z]+/g)||[]).length>=2;});
+ var low=" "+t.toLowerCase().replace(/[^a-z' ]/g," ")+" ";
+ var topic=(w.words||[]).filter(function(k){return low.indexOf(" "+k+" ")>-1||low.indexOf(" "+k+"s ")>-1;}),links=LINK.filter(function(l){return low.indexOf(" "+l+" ")>-1;});
+ var caps=sents.filter(function(x){return /^[A-Z"'“‘]/.test(x);}).length,stops=(t.match(/[.!?]/g)||[]).length;
+ var m={};
+ m.length=n>=Math.round(w.min*0.8)?2:n>=Math.round(w.min*0.4)?1:0;
+ m.topic=topic.length>=2?2:topic.length===1||n>=15?1:0;
+ m.punct=(sents.length&&caps>=Math.ceil(sents.length*0.6)?1:0)+(stops>=Math.min(2,Math.max(1,sents.length-1))?1:0);
+ m.link=links.length>=2?2:links.length===1?1:0;
+ if(n<3){m={length:0,topic:0,punct:0,link:0};}
+ var score=m.length+m.topic+m.punct+m.link;
+ if(n>=10&&score<2)score=2;else if(n>=3&&score<1)score=1;   // a real try always gets some credit
+ var good=[],tips=[];
+ if(m.length===2)good.push("you wrote enough ("+n+" words)");else if(m.length===1)good.push("you wrote "+n+" words. A good start");
+ if(m.topic===2)good.push("your ideas are on the topic");
+ if(m.punct===2)good.push("you used capital letters and full stops");
+ if(m.link>=1)good.push("you joined ideas with "+links.slice(0,2).map(function(x){return "<i>"+x+"</i>";}).join(" and "));
+ if(m.length<2)tips.push("Try to write a little more: about "+w.min+" words, or 4–5 short sentences.");
+ if(m.topic<2)tips.push("Stay on the question and use words from it.");
+ if(m.punct<2)tips.push("Start each sentence with a capital letter and end it with a full stop.");
+ if(m.link<2)tips.push("Join your ideas with <i>and, but, because</i> or <i>so</i>.");
+ return{score:Math.min(8,score),max:8,marks:m,words:n,good:good,tip:tips[0]||"Next time, add one more example to make your writing even better."};
 }
 function placement(core,skills){
  var pct=core[0]/core[1],level=pct>=0.8?"stretch":pct>=0.5?"core":"support",weak=[];
@@ -57,7 +74,7 @@ function home(){
  var phase=data.pre?"post":"pre";
  app.innerHTML='<section class="card"><h2>'+(phase==="pre"?"Start-of-term diagnostic":"🏁 End-of-term diagnostic")+'</h2>'+
   (phase==="pre"?'<p>Before you start Term 2, take this short test. It helps us choose the best level for you: 🟢 Support, 🟡 Core or 🔵 Stretch. <b>Do your best, and don\'t worry.</b> There is no pass or fail.</p>':'<p>Well done for finishing the term! Take the test again to see how much you have improved. It has the same questions as the start of the term, plus a few new ones.</p>')+
-  '<ul><li>⏱️ <b>30 minutes.</b> The test ends automatically when the time is up.</li><li>4 parts: Vocabulary, Grammar, Reading and a short Writing task.</li><li>Your answers are saved as you go.</li></ul>'+
+  '<ul><li>⏱️ <b>30 minutes.</b> The test ends automatically when the time is up.</li><li>4 parts: one reading text, a vocabulary MAZE, a grammar MAZE and a short writing task.</li><li>Your answers are saved as you go.</li></ul>'+
   '<h3>Which class are you in?</h3><div class="pills" role="group" aria-label="Your class">'+CL.map(function(c){return '<button type="button" class="pill" data-c="'+c[0]+'" aria-pressed="'+(data.pre&&data.pre.cls===c[0])+'">'+esc(c[1])+'</button>';}).join("")+'</div>'+
   '<div class="dhint"><b>🤝 Be honest with yourself.</b> Do this test on your own, without help from friends, a translator or the internet. Then your level will be right for you, and the practice will really help you.</div>'+
   '<p><label><input type="checkbox" id="honest"> I understand. I will do the test on my own.</label></p>'+
@@ -74,35 +91,40 @@ function alertBox(){app.insertAdjacentHTML("afterbegin",'<p class="card">Your si
 function test(r){
  var T=D[r.band],list=questions(r.band,r.phase),order={};
  list.forEach(function(x){order[x.id]=r.ord&&r.ord[x.id]||mix(x.q.o);});r.ord=order;save(RUN,r);
- var parts=[["vocab","Part 1 · 📖 Vocabulary"],["grammar","Part 2 · 🧩 Grammar"],["reading","Part 3 · 📰 Reading: "+T.reading.title]];
- var n=0,h='<div class="dtimer" role="timer" aria-live="off"><span>⏱️ <b id="tl">30:00</b> left</span><span class="small" id="prog"></span></div>';
- parts.forEach(function(p){
-  h+='<section class="card"><h2>'+esc(p[1])+'</h2>';
-  if(p[0]==="reading")h+='<div class="text">'+T.reading.text.split("\n\n").map(function(x){return '<p>'+esc(x)+'</p>';}).join("")+'</div>';
-  list.filter(function(x){return x.skill===p[0];}).forEach(function(x){n++;
-   h+='<div class="q" data-id="'+x.id+'"><div><b>'+n+'.</b> '+esc(x.q.q)+'</div><div class="opts" role="radiogroup">'+order[x.id].map(function(o){return '<button type="button" class="opt" role="radio" aria-checked="'+(r.ans[x.id]===o)+'" data-o="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div></div>';});
-  h+='</section>';});
- h+='<section class="card"><h2>Part 4 · ✍️ Writing</h2><p><b>Task:</b> '+esc(T.writing.task)+'</p><p class="small">Remember: capital letters, full stops, and linking words like <i>and, but, because, so, however</i>.</p><label for="dw" class="small">Write here:</label><textarea id="dw">'+esc(r.w)+'</textarea><p class="small" id="dwc"></p></section>'+
+ var h='<div class="dtimer" role="timer" aria-live="off"><span>⏱️ <b id="tl">30:00</b> left</span><span class="small" id="prog"></span></div>';
+ // Part 1 reading
+ var n=0;
+ h+='<section class="card"><h2>Part 1 · 📰 Reading: '+esc(T.reading.title)+'</h2><p class="small">Read the text, then choose the best answer.</p><div class="text">'+T.reading.text.split("\n\n").map(function(x){return '<p>'+esc(x)+'</p>';}).join("")+'</div>';
+ list.filter(function(x){return x.skill==="reading";}).forEach(function(x){n++;
+  h+='<div class="q" data-id="'+x.id+'"><div><b>'+n+'.</b> '+esc(x.q.q)+'</div><div class="opts" role="radiogroup" aria-label="Question '+n+'">'+order[x.id].map(function(o){return '<button type="button" class="opt" role="radio" aria-checked="'+(r.ans[x.id]===o)+'" data-o="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div></div>';});
+ h+='</section>';
+ // Parts 2-3 mazes
+ [["vocab","Part 2 · 📖 "],["grammar","Part 3 · 🧩 "]].forEach(function(p){var M=T[p[0]],txt=M.text+(r.phase==="post"?M.extraText:"");
+  h+='<section class="card"><h2>'+p[1]+esc(M.title)+'</h2><p class="small">Choose the correct word for each gap.</p><div class="text maze">'+esc(txt).replace(/\{(\d+)\}/g,function(_,k){var id=p[0][0]+"_"+k,x=list.filter(function(y){return y.id===id;})[0];if(!x)return "___";
+   return '<label class="sr" for="s_'+id+'">Gap '+k+'</label><select id="s_'+id+'" data-id="'+id+'"><option value="">('+k+') choose…</option>'+order[id].map(function(o){return '<option'+(r.ans[id]===o?' selected':'')+'>'+esc(o)+'</option>';}).join("")+'</select>';})+'</div></section>';});
+ // Part 4 writing
+ h+='<section class="card"><h2>Part 4 · ✍️ Writing</h2><p><b>Task:</b> '+esc(T.writing.task)+'</p><p class="small">Short, simple sentences are fine. Don\'t worry about spelling. Try to use capital letters, full stops and words like <i>and, but, because, so</i>.</p><label for="dw" class="small">Write here:</label><textarea id="dw">'+esc(r.w)+'</textarea><p class="small" id="dwc"></p></section>'+
   '<p><button type="button" id="sub">✔ Submit my test</button> <span class="small" id="subn"></span></p>';
  app.innerHTML=h;window.scrollTo(0,0);
- function prog(){var a=Object.keys(r.ans).length;document.getElementById("prog").textContent=a+" / "+list.length+" answered";}
+ function prog(){var a=list.filter(function(x){return r.ans[x.id];}).length;document.getElementById("prog").textContent=a+" / "+list.length+" answered";}
  app.querySelectorAll(".q").forEach(function(q){q.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){r.ans[q.dataset.id]=b.dataset.o;save(RUN,r);q.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-checked",x===b);});prog();};});});
- var ta=document.getElementById("dw");function wc(){r.w=ta.value;save(RUN,r);document.getElementById("dwc").textContent=(ta.value.trim().match(/\S+/g)||[]).length+" words (aim for "+T.writing.min+"–"+T.writing.max+")";}
+ app.querySelectorAll(".maze select").forEach(function(sel){sel.onchange=function(){if(sel.value)r.ans[sel.dataset.id]=sel.value;else delete r.ans[sel.dataset.id];save(RUN,r);prog();};});
+ var ta=document.getElementById("dw");function wc(){r.w=ta.value;save(RUN,r);document.getElementById("dwc").textContent=(ta.value.trim().match(/\S+/g)||[]).length+" words (aim for about "+T.writing.min+")";}
  ta.oninput=wc;wc();prog();
  var end=r.start+MIN*60000,tm=setInterval(tick,1000);
  function tick(){var left=Math.max(0,end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);var el=document.getElementById("tl");if(!el){clearInterval(tm);return;}el.textContent=m+":"+(s<10?"0":"")+s;if(left<5*60000)el.parentNode.parentNode.classList.add("low");if(left<=0){clearInterval(tm);finish(true);}}
  var sub=document.getElementById("sub"),armed=false;
- sub.onclick=function(){var miss=list.length-Object.keys(r.ans).length;
-  if(!armed){armed=true;sub.textContent="Click again to submit ✔";document.getElementById("subn").textContent=miss?"You have "+miss+" question"+(miss>1?"s":"")+" with no answer.":"";return;}
+ sub.onclick=function(){var miss=list.filter(function(x){return !r.ans[x.id];}).length;
+  if(!armed){armed=true;sub.textContent="Click again to submit ✔";document.getElementById("subn").textContent=miss?"You have "+miss+" question"+(miss>1?"s":"")+" or gap"+(miss>1?"s":"")+" with no answer.":"";return;}
   clearInterval(tm);finish(false);};
  tick();
  function finish(timeUp){
   var skills={vocab:[0,0],grammar:[0,0],reading:[0,0]},core=[0,0],score=0,total=0;
   list.forEach(function(x){var ok=r.ans[x.id]===x.q.o[x.q.a]?1:0;skills[x.skill][0]+=ok;skills[x.skill][1]++;score+=ok;total++;if(x.core){core[0]+=ok;core[1]++;}});
-  var w=writeScore(r.w,T.writing);skills.writing=[w.score,4];score+=w.score;total+=4;core[0]+=w.score;core[1]+=4;
+  var w=writeScore(r.w,T.writing);skills.writing=[w.score,w.max];score+=w.score;total+=w.max;core[0]+=w.score;core[1]+=w.max;
   var pl=placement(core,skills);
   data[r.phase]={cls:r.cls,band:r.band,group:r.group,score:score,total:total,pct:Math.round(score/total*100),core:core,skills:skills,level:pl.level,weak:pl.weak,
-   mins:Math.min(MIN,Math.round((Date.now()-r.start)/60000)),when:new Date().toISOString(),timeUp:!!timeUp,writing:r.w,checks:w.checks.map(function(c){return c.ok;})};
+   mins:Math.min(MIN,Math.round((Date.now()-r.start)/60000)),when:new Date().toISOString(),timeUp:!!timeUp,writing:r.w,writingAuto:true,writingMarks:w.marks,feedback:{good:w.good,tip:w.tip}};
   save(KEY,data);localStorage.removeItem(RUN);
   try{if(window.EnglishStepsTracker&&window.EnglishStepsTracker.sync)window.EnglishStepsTracker.sync(true);}catch(e){}
   result(r.phase,timeUp);
@@ -116,6 +138,7 @@ function result(phase,timeUp){
  if(phase==="post"&&pre){var a=Math.round(pre.core[0]/pre.core[1]*100),b=Math.round(d.core[0]/d.core[1]*100);
   h+='<div class="cmp"><div><b>Start of term</b><br>'+pre.core[0]+' / '+pre.core[1]+' ('+a+'%)</div><div>➜</div><div><b>End of term</b><br>'+d.core[0]+' / '+d.core[1]+' ('+b+'%)</div></div><p>'+(b>a?"🌟 You improved from <b>"+a+"%</b> to <b>"+b+"%</b>. Well done!":b===a?"You kept the same score. Keep practising!":"Your score went down a little this time. Don't worry, keep practising and ask your teacher for help.")+'</p><p class="small">This compares the same questions from the start and the end of the term.</p>';}
  h+='<table class="tk"><tbody>'+Object.keys(SK).map(function(s){var v=d.skills[s];return '<tr><th scope="row">'+SK[s]+'</th><td>'+v[0]+' / '+v[1]+'</td><td style="width:45%">'+bar(v)+'</td></tr>';}).join("")+'</tbody></table>';
+ if(d.feedback)h+='<div class="dhint"><b>✍️ About your writing</b> <span class="small">(marked automatically, your teacher can change it)</span><br>'+(d.feedback.good.length?'👍 Well done: '+d.feedback.good.join(", ")+'.<br>':'')+'💡 Tip: '+d.feedback.tip+'</div>';
  if(phase==="pre"){
   h+='<div class="rule"><h3>Your starting level: '+LVN[d.level]+'</h3><p>'+(d.level==="support"?"You will start with short sentences, word banks and picture clues. That's a great way to build confidence.":d.level==="core"?"You will start at textbook level, with help when you need it.":"You are ready for longer texts, inference and extended writing.")+'</p>'+
    (d.weak.length?'<p>💡 We suggest <b>🟢 Support</b> for '+d.weak.map(function(s){return SK[s];}).join(" and ")+'. You will see a reminder in that part of each chapter.</p>':'')+

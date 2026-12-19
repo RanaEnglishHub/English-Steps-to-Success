@@ -6,35 +6,41 @@ window.T2_DIAG = {
 "9-10": {
  name: "Grades 9–10",
  vocab: {
-  core: [
-   {q:"My grandmother is very ___. She always gives presents to everyone.", o:["generous","lazy","rude"], a:0},
-   {q:"People in your family, like aunts and cousins, are your ___.", o:["relatives","strangers","neighbours"], a:0},
-   {q:"When you are ill, you should go to a ___.", o:["clinic","stadium","bakery"], a:0},
-   {q:"Fruit and vegetables are part of a healthy ___.", o:["diet","journey","screen"], a:0},
-   {q:"I ___ in touch with my friends on WhatsApp.", o:["keep","make","do"], a:0},
-   {q:"Running is a good ___ for your heart.", o:["exercise","furniture","advice"], a:0},
-   {q:"The internet helps people all over the world stay ___.", o:["connected","injured","bored"], a:0},
-   {q:"Let's ___ out at the mall after school.", o:["hang","take","put"], a:0}
+  title: "Vocabulary MAZE: My Family and Me",
+  text: "My grandmother is very {1}. She always gives presents to everyone. I love all my {2}, like my aunts and cousins. I {3} in touch with them on WhatsApp. Last week my brother was ill, so we took him to the {4}. The doctor said he needs a healthy {5} with fruit and vegetables, and some {6} every day, like running. The internet helps us stay {7} with our family abroad. At the weekend, we {8} out at the mall together.",
+  gaps: [
+   {o:["generous","lazy","rude"], a:0},
+   {o:["relatives","strangers","neighbours"], a:0},
+   {o:["keep","make","do"], a:0},
+   {o:["clinic","stadium","bakery"], a:0},
+   {o:["diet","journey","screen"], a:0},
+   {o:["exercise","furniture","advice"], a:0},
+   {o:["connected","injured","bored"], a:0},
+   {o:["hang","take","put"], a:0}
   ],
+  extraText: " Too much sugar is {9} for your teeth, and it can give you a {10}.",
   extra: [
-   {q:"A ___ is a feeling of pain in your head.", o:["headache","habit","hobby"], a:0},
-   {q:"Too much sugar is ___ for your teeth.", o:["harmful","helpful","careful"], a:0}
+   {o:["harmful","helpful","careful"], a:0},
+   {o:["headache","habit","hobby"], a:0}
   ]
  },
  grammar: {
-  core: [
-   {q:"My brother ___ football every Friday.", o:["plays","play","is play"], a:0},
-   {q:"Look! The children ___ in the garden now.", o:["are playing","play","plays"], a:0},
-   {q:"You look tired. You ___ go to bed early.", o:["should","shouldn't","mustn't"], a:0},
-   {q:"How ___ water do you drink every day?", o:["much","many","a few"], a:0},
-   {q:"I ___ TV when my mother called me.", o:["was watching","am watching","watch"], a:0},
-   {q:"Yesterday we ___ to the park.", o:["went","go","going"], a:0},
-   {q:"This is ___ exciting game I have ever played.", o:["the most","more","most"], a:0},
-   {q:"I have been learning English ___ five years.", o:["for","since","from"], a:0}
+  title: "Grammar MAZE: A Busy Week",
+  text: "My brother {1} football every Friday. Right now, he {2} in the garden with his friends. Yesterday we {3} to the park. I {4} TV when my mother called me. She said, \"You look tired. You {5} go to bed early.\" How {6} water do you drink every day? Football is {7} exciting sport for me. I have been learning English {8} five years.",
+  gaps: [
+   {o:["plays","play","is play"], a:0},
+   {o:["is playing","plays","play"], a:0},
+   {o:["went","go","going"], a:0},
+   {o:["was watching","am watching","watch"], a:0},
+   {o:["should","shouldn't","mustn't"], a:0},
+   {o:["much","many","a few"], a:0},
+   {o:["the most","more","most"], a:0},
+   {o:["for","since","from"], a:0}
   ],
+  extraText: " There aren't {9} apples left, and my sister {10} never visited London.",
   extra: [
-   {q:"There aren't ___ apples left.", o:["any","much","some"], a:0},
-   {q:"She ___ never visited London.", o:["has","have","is"], a:0}
+   {o:["any","much","some"], a:0},
+   {o:["has","have","is"], a:0}
   ]
  },
  reading: {
@@ -53,40 +59,46 @@ window.T2_DIAG = {
    {q:"According to the nurse, exercise is good for …", o:["the body and the mind","only the body","only school marks"], a:0}
   ]
  },
- writing: {task:"Write 5–6 sentences (40–80 words) about a person in your family. Who is he or she? What is he or she like? What do you do together?", min:40, max:80}
+ writing: {task:"Write 4–6 sentences about a person in your family. Who is he or she? What is he or she like? What do you do together?", min:35, max:80, words:["family","mother","mum","father","dad","sister","brother","grandmother","grandma","grandfather","grandpa","aunt","uncle","cousin","kind","funny","together","love","help","he","she","we","friendly","generous"]}
 },
 "11-12": {
  name: "Grades 11–12",
  vocab: {
-  core: [
-   {q:"Her ___ is to become a doctor one day.", o:["ambition","argument","obstacle"], a:0},
-   {q:"Teams that ___ usually finish projects faster.", o:["cooperate","compete","interfere"], a:0},
-   {q:"Good sleep and exercise improve your ___.", o:["well-being","revenue","brand"], a:0},
-   {q:"Pointing at people can be ___ in some cultures.", o:["offensive","affordable","mutual"], a:0},
-   {q:"Visitors should ___ local customs.", o:["respect","assume","diversify"], a:0},
-   {q:"I was wrong, so I wanted to ___ to my sister.", o:["apologise","compete","contribute"], a:0},
-   {q:"Cleaning my room is my ___ at home.", o:["responsibility","achievement","feedback"], a:0},
-   {q:"Life ___ in the UAE has increased a lot.", o:["expectancy","comfort","identity"], a:0}
+  title: "Vocabulary MAZE: Dreams and Changes",
+  text: "Her {1} is to become a doctor one day. At her school, students who {2} usually finish projects faster. She knows that good sleep and exercise improve her {3}. When she travels, she tries to {4} local customs, because pointing at people can be {5} in some cultures. At home, cleaning her room is her {6}. Last week she argued with her sister, so she wanted to {7}. Thanks to better health care, life {8} in the UAE has increased a lot.",
+  gaps: [
+   {o:["ambition","argument","obstacle"], a:0},
+   {o:["cooperate","compete","interfere"], a:0},
+   {o:["well-being","revenue","brand"], a:0},
+   {o:["respect","assume","diversify"], a:0},
+   {o:["offensive","affordable","mutual"], a:0},
+   {o:["responsibility","achievement","feedback"], a:0},
+   {o:["apologise","compete","contribute"], a:0},
+   {o:["expectancy","comfort","identity"], a:0}
   ],
+  extraText: " She never gives up, and her {9} is amazing. In the end, the two sisters reached a {10}.",
   extra: [
-   {q:"Continuing to try when things are difficult is called ___.", o:["perseverance","population","compromise"], a:0},
-   {q:"An agreement where both sides accept something is a ___.", o:["compromise","trend","symbol"], a:0}
+   {o:["perseverance","population","compromise"], a:0},
+   {o:["compromise","trend","symbol"], a:0}
   ]
  },
  grammar: {
-  core: [
-   {q:"When I was a child, I ___ play in the street with my cousins.", o:["used to","use to","was used"], a:0},
-   {q:"Can you tell me where ___?", o:["the library is","is the library","the library are"], a:0},
-   {q:"The city is clean. ___, it is very safe.", o:["Moreover","However","Although"], a:0},
-   {q:"He's not answering his phone. He ___ be busy.", o:["might","can't","shouldn't"], a:0},
-   {q:"By the time I arrived, the lesson ___ already started.", o:["had","has","was"], a:0},
-   {q:"I trained hard, ___ I didn't win the race.", o:["but","because","so"], a:0},
-   {q:"I wonder ___ the shop is open today.", o:["if","what","who"], a:0},
-   {q:"You ___ talk to your parents about the problem.", o:["should","shouldn't","can't"], a:0}
+  title: "Grammar MAZE: My Grandfather's Town",
+  text: "When my grandfather was young, he {1} play in the street with his cousins. Today the town is clean. {2}, it is very safe. Can you tell me where {3}? I wonder {4} it is open today. My grandfather isn't answering his phone. He {5} be busy. By the time I arrived, he {6} already left. I called him again, {7} he didn't answer. You {8} visit your grandparents more often.",
+  gaps: [
+   {o:["used to","use to","was used"], a:0},
+   {o:["Moreover","However","Although"], a:0},
+   {o:["the library is","is the library","the library are"], a:0},
+   {o:["if","what","who"], a:0},
+   {o:["might","can't","shouldn't"], a:0},
+   {o:["had","has","was"], a:0},
+   {o:["but","because","so"], a:0},
+   {o:["should","shouldn't","can't"], a:0}
   ],
+  extraText: " {9} is important for a happy life. We {10} waiting for an hour before he came home.",
   extra: [
-   {q:"___ is important for a happy life.", o:["Family","The family","A family"], a:0},
-   {q:"We ___ waiting for an hour before the bus came.", o:["had been","have been","were been"], a:0}
+   {o:["Family","The family","A family"], a:0},
+   {o:["had been","have been","were been"], a:0}
   ]
  },
  reading: {
@@ -105,7 +117,7 @@ window.T2_DIAG = {
    {q:"In paragraph 3, \"residents\" means …", o:["people who live there","visitors","farmers only"], a:0}
   ]
  },
- writing: {task:"Write a paragraph (60–100 words): Is it better to compete or to cooperate? Give your opinion, one reason and one example.", min:60, max:100}
+ writing: {task:"Write 5–6 sentences: Do you prefer to work alone or in a team? Give your opinion, one reason and one example.", min:45, max:100, words:["team","alone","together","group","work","help","friends","prefer","ideas","cooperate","compete","share","project","opinion","think","believe","better","because"]}
 }
 };
 window.T2_DIAG_CLASSES = [

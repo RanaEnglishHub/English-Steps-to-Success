@@ -94,3 +94,5 @@ table.tk thead th{background:var(--navy);color:#fff}table.tk tbody th{background
 .dgate{position:fixed;inset:0;z-index:9000;background:rgba(27,42,74,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .dgate .card{max-width:560px;width:100%}
 .dhint{background:#fff8e1;border-radius:8px;padding:8px 12px;margin:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.maze{line-height:2.3}.maze select{font:inherit;font-weight:700;color:var(--navy);border:2px solid #6B3FA0;border-radius:8px;padding:2px 6px;margin:0 2px;background:#fff}
