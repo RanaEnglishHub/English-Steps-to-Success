@@ -14,7 +14,7 @@ function isVisitor(){try{var p=JSON.parse(localStorage.getItem("english_steps_st
 var SK={vocab:"📖 Vocabulary",grammar:"🧩 Grammar",reading:"📰 Reading",writing:"✍️ Writing"};
 var LVN={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};
 var LINK=["and","but","because","so","also","however","first","firstly","then","finally","in addition","for example","moreover","therefore","as a result","in conclusion","on the other hand","although"];
-var data=load(KEY)||{},app;
+var data=load(KEY)||{},app,preview=false;
 var qs=new URLSearchParams(location.search),wantPost=qs.get("phase")==="post"||window.DIAG_PHASE==="post";
 
 var NAME=wantPost?"Final Check (End of Term)":"Starting Check";document.title="Term 2 "+NAME+" · English Steps to Success";
@@ -68,14 +68,21 @@ function placement(core,skills){
 /* ---------- screens ---------- */
 function home(){
  var run=load(RUN);if(run&&run.start&&run.band&&D[run.band])return test(run);   // resume, or auto-submit if the time ran out
- if(isVisitor()&&!data.pre){app.innerHTML='<section class="card"><h2>👩‍🏫 Teachers and visitors</h2><p>You don\'t need to take the Starting Check or the Final Check. You can open every Term 2 page.</p><p><a class="hbtn lib" href="index.html">Go to Term 2</a></p><p class="small">Are you a student? <button type="button" class="ghost" id="imstudent">I\'m a student</button></p></section>';
-  document.getElementById("imstudent").onclick=function(){try{localStorage.removeItem("es_t2_role");}catch(e){}if(isVisitor())alertBox();else home();};return;}
- if(wantPost&&!data.pre){app.innerHTML='<section class="card"><h2>🏁 Final Check (End of Term)</h2><p>First take the <b>🧭 Starting Check</b>. The Final Check is for the end of the term, when your teacher tells you.</p><p><a class="hbtn lib" href="diagnostic.html">🧭 Go to the Starting Check</a></p></section>';return;}
+ var opens=new Date((window.T2_FINAL_OPENS||"2000-01-01")+"T00:00:00"),early=Date.now()<opens.getTime(),od=opens.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ if(wantPost&&early&&!preview&&!(data.post)){
+  app.innerHTML='<section class="card"><h2>⏳ Not yet!</h2><p class="dhint"><b>Take the Final Check at the end of Term 2, not now.</b> It opens on <b>'+od+'</b>. Until then, keep practising with your chapters, the library and the mock exams.</p>'+
+   (data.pre?'':'<p>Have you taken the <a href="diagnostic.html">🧭 Starting Check</a>? Start there.</p>')+
+   (isVisitor()?'<p><button type="button" id="prev">👀 Teacher preview: try the Final Check now</button></p><p class="small">Only teachers and visitors see this button. Preview results are not counted with student scores.</p>':'')+
+   '<p><a class="hbtn lib" href="index.html">⬅️ Back to Term 2</a></p></section>';
+  var pv=document.getElementById("prev");if(pv)pv.onclick=function(){preview=true;home();};return;}
+ if(isVisitor()&&!data.pre&&!preview){app.innerHTML='<section class="card"><h2>👩‍🏫 Teachers and visitors</h2><p>You don\'t need to take the Starting Check or the Final Check. You can open every Term 2 page.</p><p><a class="hbtn lib" href="index.html">Go to Term 2</a></p><p><button type="button" class="ghost" id="tprev">👀 Preview the test as a student would see it</button></p><p class="small">Are you a student? <button type="button" class="ghost" id="imstudent">I\'m a student</button></p></section>';
+  document.getElementById("tprev").onclick=function(){preview=true;home();};document.getElementById("imstudent").onclick=function(){try{localStorage.removeItem("es_t2_role");}catch(e){}if(isVisitor())alertBox();else home();};return;}
+ if(wantPost&&!data.pre&&!preview){app.innerHTML='<section class="card"><h2>🏁 Final Check (End of Term)</h2><p>First take the <b>🧭 Starting Check</b>. The Final Check is for the end of the term, when your teacher tells you.</p><p><a class="hbtn lib" href="diagnostic.html">🧭 Go to the Starting Check</a></p></section>';return;}
  if(data.pre&&!wantPost){return result("pre");}
  if(wantPost&&data.post){return result("post");}
- var phase=data.pre?"post":"pre";
+ var phase=wantPost?"post":"pre";
  app.innerHTML='<section class="card"><h2>'+(phase==="pre"?"🧭 Starting Check":"🏁 Final Check (End of Term)")+'</h2>'+
-  (phase==="pre"?'<p>Before you start Term 2, take this short test. It helps us choose the best level for you: 🟢 Support, 🟡 Core or 🔵 Stretch. <b>Do your best, and don\'t worry.</b> There is no pass or fail.</p>':'<p>Well done for finishing the term! Take the test again to see how much you have improved. It has the same questions as the start of the term, plus a few new ones.</p>')+
+  (phase==="post"?'<p class="dhint">⏳ <b>This is the end-of-term check.</b> Take it at the end of Term 2, when your teacher tells you.</p>':'')+(phase==="pre"?'<p>Before you start Term 2, take this short test. It helps us choose the best level for you: 🟢 Support, 🟡 Core or 🔵 Stretch. <b>Do your best, and don\'t worry.</b> There is no pass or fail.</p>':'<p>Well done for finishing the term! Take the test again to see how much you have improved. It has the same questions as the start of the term, plus a few new ones.</p>')+
   '<ul><li>⏱️ <b>30 minutes.</b> The test ends automatically when the time is up.</li><li>4 parts: one reading text, a vocabulary MAZE, a grammar MAZE and a short writing task.</li><li>Your answers are saved as you go.</li></ul>'+
   '<h3>Which class are you in?</h3><div class="pills" role="group" aria-label="Your class">'+CL.map(function(c){return '<button type="button" class="pill" data-c="'+c[0]+'" aria-pressed="'+(data.pre&&data.pre.cls===c[0])+'">'+esc(c[1])+'</button>';}).join("")+'</div>'+
   '<div class="dhint"><b>🤝 Be honest with yourself.</b> Do this test on your own, without help from friends, a translator or the internet. Then your level will be right for you, and the practice will really help you.</div>'+
@@ -85,7 +92,7 @@ function home(){
  var cls=data.pre?data.pre.cls:null,hon=document.getElementById("honest"),go=document.getElementById("go");
  function upd(){go.disabled=!(cls&&hon.checked);}hon.onchange=upd;upd();
  app.querySelectorAll(".pill").forEach(function(b){b.onclick=function(){cls=b.dataset.c;app.querySelectorAll(".pill").forEach(function(x){x.setAttribute("aria-pressed",x===b);});upd();};});
- document.getElementById("go").onclick=function(){var c=CL.filter(function(x){return x[0]===cls;})[0];var r={phase:phase,cls:c[0],band:c[2],group:c[3],start:Date.now(),ans:{},w:""};save(RUN,r);test(r);};
+ document.getElementById("go").onclick=function(){var c=CL.filter(function(x){return x[0]===cls;})[0];var r={phase:phase,cls:c[0],band:c[2],group:c[3],start:Date.now(),ans:{},w:"",preview:preview||isVisitor()};save(RUN,r);test(r);};
  var v=document.getElementById("visit");if(v)v.onclick=function(){try{localStorage.setItem("es_t2_role","visitor");}catch(e){}location.href="index.html";};
 }
 function alertBox(){app.insertAdjacentHTML("afterbegin",'<p class="card">Your sign-in says "Teacher / visitor". Change it in the join box to take the test as a student.</p>');}
@@ -127,7 +134,7 @@ function test(r){
   var pl=placement(core,skills);
   data[r.phase]={cls:r.cls,band:r.band,group:r.group,score:score,total:total,pct:Math.round(score/total*100),core:core,skills:skills,level:pl.level,weak:pl.weak,
    mins:Math.min(MIN,Math.round((Date.now()-r.start)/60000)),when:new Date().toISOString(),timeUp:!!timeUp,writing:r.w,writingAuto:true,writingMarks:w.marks,feedback:{good:w.good,tip:w.tip}};
-  save(KEY,data);localStorage.removeItem(RUN);
+  if(r.preview){data[r.phase].preview=true;}save(KEY,data);localStorage.removeItem(RUN);
   try{if(window.EnglishStepsTracker&&window.EnglishStepsTracker.sync)window.EnglishStepsTracker.sync(true);}catch(e){}
   result(r.phase,timeUp);
  }

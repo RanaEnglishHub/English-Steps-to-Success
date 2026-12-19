@@ -17,7 +17,7 @@
 .g a.mk{background:#6B3FA0;color:#fff}
 .g a.lb{background:#1B2A4A;color:#fff}
 .how{display:flex;gap:10px;flex-wrap:wrap}.how div{flex:1 1 180px;background:var(--pale);border-radius:10px;padding:10px 12px}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.checkcard a.wb{display:inline-block;background:#6B3FA0;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800}.checkcard.final a.wb{background:#f0a500;color:#102f46}.checkcard{border-top:6px solid #6B3FA0}.checkcard.final{border-top-color:#f0a500}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.checkcard a.wb{display:inline-block;background:#6B3FA0;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800}.checkcard.final a.wb{background:#f0a500;color:#102f46}.checkcard{border-top:6px solid #6B3FA0}.checkcard.final{border-top-color:#f0a500}.wait{background:#fff3cd;border-radius:10px;padding:10px 12px;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -28,6 +28,7 @@
   <nav class="termtabs" aria-label="Term"><a href="../index.html">Term 1</a><a href="index.html" aria-current="page">Term 2</a></nav>
 </div></header>
 <main class="wrap">
+  <script src="../assets/t2/diag-data.js?v=20261219f"></script>
   <div class="checks">
   <section class="card checkcard" id="startcheck">
     <h2>🧭 Step 1: Starting Check</h2>
@@ -37,7 +38,8 @@
   </section>
   <section class="card checkcard final" id="finalcheck">
     <h2>🏁 Final Check (End of Term)</h2>
-    <p>At the end of the term, take the Final Check to see how much you have improved. Same format as the Starting Check, plus a few extra questions. Your teacher will tell you when.</p>
+    <p class="wait">⏳ <b>Take this at the end of Term 2, not now.</b> <span id="opens"></span></p>
+    <p>The Final Check shows how much you have improved. Same format as the Starting Check, plus a few extra questions. Your teacher will tell you when.</p>
     <p><a class="wb" href="final-check.html">🏁 Take the Final Check</a></p>
     <p class="small" id="finalres"></p>
   </section>
@@ -45,6 +47,7 @@
   <p class="small" style="margin-top:-4px">Teachers and visitors don't need either check. Press "I'm a teacher or visitor" on the check page or on any chapter.</p>
   <script>(function(){try{var d=JSON.parse(localStorage.getItem("es_t2_diag")||"null")||{},L={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};
    if(d.pre)document.getElementById("startres").innerHTML='✅ Done: <b>'+d.pre.score+' / '+d.pre.total+'</b>. Starting level: <b>'+L[d.pre.level]+'</b>. <a href="diagnostic.html">See my result</a>';
+   var o=window.T2_FINAL_OPENS;if(o)document.getElementById("opens").textContent="It opens on "+new Date(o+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".";
    if(d.post)document.getElementById("finalres").innerHTML='✅ Done: <b>'+d.post.score+' / '+d.post.total+'</b>. <a href="final-check.html">See my result</a>';}catch(e){}})();</script>
   <section class="card">
     <h2>How it works</h2>

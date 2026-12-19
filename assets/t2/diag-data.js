@@ -130,3 +130,5 @@ window.T2_DIAG_CLASSES = [
  ["12G","Grade 12 General","11-12","grade11-advanced-12-general"],
  ["12A","Grade 12 Advanced","11-12","grade12-advanced"]
 ];
+/* The Final Check (end of term) opens on this date. Change it here (YYYY-MM-DD). Teachers and visitors can preview it at any time. */
+window.T2_FINAL_OPENS = "2027-03-01";
