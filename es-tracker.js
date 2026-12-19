@@ -17,7 +17,7 @@
     // GoatCounter site code, e.g. 'englishsteps' for https://englishsteps.goatcounter.com
     goatcounter: '',
     // Google Apps Script web app URL (ends with /exec). Leave '' to switch class sign-in off.
-    sheetUrl: '',
+    sheetUrl: 'https://script.google.com/macros/s/AKfycbwZG4YGuukmQDQ1z2mLZmMveBjgUpKdU8_CrkOgBYGof3F0Kvral57eIC9lMubvmP2mhA/exec',
     // Preview only: shows the join box without a Google Sheet and sends nothing. Test PINs: 4821, 7350.
     demo: false
   };
