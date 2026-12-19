@@ -206,7 +206,7 @@
     '#es-join button.link{background:none;color:#087f82;padding:0;margin:10px 0 0;text-decoration:underline}#es-join .box{background:#f3f9fa;border:1px solid #d7e6eb;border-radius:10px;padding:2px 12px 12px;margin-top:10px}' +
     '#es-join .hint{font-size:12px;color:#5d7180;margin-top:4px}#es-join .ok{color:#0b6b3a;font-size:13px;margin-top:6px;font-weight:600}#es-join .err{color:#a3361b;font-size:13px;margin-top:6px}' +
     '#es-join .privacy{font-size:12px;color:#5d7180;margin-top:10px;border-top:1px solid #e5eef1;padding-top:8px}' +
-    '#es-join .role{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 2px}#es-join .role button{margin:0;background:#e8f1f3;color:#15324a;border:2px solid transparent;padding:9px 6px}#es-join .role button[aria-checked="true"]{background:#e2f4f3;border-color:#087f82;font-weight:600}#es-join .chip.key{background:#087f82;color:#fff;border-color:#087f82;margin-left:6px}#es-join .chip{background:#fff;border:1px solid #cfe0e5;border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px #10304a22;cursor:pointer;font:inherit;color:#15324a;margin:0}@media print{#es-join{display:none!important}}';
+    '#es-join .role{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 2px}#es-join .role button{margin:0;background:#e8f1f3;color:#15324a;border:2px solid transparent;padding:9px 6px}#es-join .role button[aria-checked="true"]{background:#e2f4f3;border-color:#087f82;font-weight:600}#es-join .chip.key{background:#087f82;color:#fff;border-color:#087f82;margin-left:6px}#es-join.full{inset:0;left:0;bottom:0;max-width:none;display:flex;padding:18px;box-sizing:border-box;overflow:auto;background:radial-gradient(circle at 20% 10%,#0f5f66 0,#0c3a4f 45%,#0a2638 100%)}#es-join.full .wrap{margin:auto;width:min(460px,100%)}#es-join.full .brand{text-align:center;color:#fff;margin:0 0 14px}#es-join.full .brand small{display:block;letter-spacing:.14em;font-size:11px;font-weight:700;color:#8fe0d6;text-transform:uppercase}#es-join.full .brand b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.15;margin:6px 0 4px}#es-join.full .brand span{color:#cfe6ea;font-size:14px}#es-join.full .card{max-height:none;overflow:visible;padding:20px;box-shadow:0 18px 50px #0006}#es-join.full #esGo{width:100%;margin-right:0;padding:12px;font-size:16px;font-weight:600}#es-join .skip{display:block;margin:12px auto 0;background:none;color:#cfe6ea;padding:4px;font-size:12px;text-decoration:underline}#es-join .chip{background:#fff;border:1px solid #cfe0e5;border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px #10304a22;cursor:pointer;font:inherit;color:#15324a;margin:0}@media print{#es-join{display:none!important}}';
 
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -222,6 +222,9 @@
 
   function render(open, pinFirst) {
     var box = mountBox(), p = read(PROFILE_KEY);
+    box.className = open ? 'full' : '';
+    // Full-screen welcome: the site stays hidden behind it until the person joins (or skips).
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     if (!open) {
       var label = p.school ? '✓ ' + (p.pin && p.code ? p.code + ' · ' + p.className : p.school) : 'Join English Steps';
       box.innerHTML = '<button type="button" class="chip">' + esc(label) + '</button>' +
@@ -232,7 +235,7 @@
       return;
     }
     var opt = function (v, t, sel) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(t) + '</option>'; };
-    box.innerHTML = '<div class="card">' +
+    box.innerHTML = '<div class="wrap"><div class="brand"><small>English Language Support · Grades 9–12</small><b>English Steps to Success</b><span>Small Steps. Stronger Skills. Greater Confidence.</span></div><div class="card">' +
       '<h3>Welcome to English Steps 👋</h3><p>Tell us where you study. It takes 10 seconds.</p>' +
       '<div class="role" role="radiogroup" aria-label="I am"><button type="button" id="esRoleS" role="radio">🎒 I’m a student</button><button type="button" id="esRoleV" role="radio">🧑‍🏫 Teacher or visitor</button></div>' +
       '<label for="esEm">Emirate</label><select id="esEm">' + opt('', 'Choose your emirate', p.emirate) + EMIRATES.map(function (x) { return opt(x, x, p.emirate); }).join('') + '</select>' +
@@ -247,8 +250,9 @@
       '<div id="esNameWrap" style="display:none"><label for="esName">Your student code</label><input id="esName" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. R12-05" value="' + esc(p.code) + '">' +
       '<div class="hint">Your teacher gives you this code. <b>Don’t write your name.</b></div><div id="esCodeMsg"></div></div></div>' +
       '</div>' +
-      '<button type="button" id="esGo" disabled>Start learning →</button><button type="button" class="ghost" id="esLater">' + (p.school ? 'Close' : 'Not now') + '</button>' +
-      '<div class="privacy">🔒 <b>We don’t collect names.</b> We only count visits by school and grade to improve the site. Your writing is never sent.</div></div>';
+      '<button type="button" id="esGo" disabled>Start learning →</button>' +
+      '<div class="privacy">🔒 <b>We don’t collect names.</b> We only count visits by school and grade to improve the site. Your writing is never sent.</div></div>' +
+      '<button type="button" class="skip" id="esLater">' + (p.school ? 'Close' : 'Not now, just look around') + '</button></div>';
     var $ = function (id) { return document.getElementById(id); };
     var pinOk = p.pin ? { pin: p.pin, className: p.className } : null, timer;
     function valid() {
