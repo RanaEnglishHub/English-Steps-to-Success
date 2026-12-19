@@ -131,7 +131,7 @@ function render(){
 }
 function diagHint(){if(!DG||!DG.weak||!DG.weak.length)return;var map={words:"vocab",grammar:"grammar",reading:"reading",write:"writing"},nm={vocab:"vocabulary",grammar:"grammar",reading:"reading",writing:"writing"},sk=map[state.s];
  if(!sk||DG.weak.indexOf(sk)<0||state.lv==="support")return;var el=document.getElementById("s-"+state.s);
- el.insertAdjacentHTML("afterbegin",'<p class="dhint">💡 Your diagnostic suggests <b>🟢 Support</b> for '+nm[sk]+'. <button type="button" class="ghost" id="tosup">Switch to Support</button> You can change level any time.</p>');
+ el.insertAdjacentHTML("afterbegin",'<p class="dhint">💡 Your Starting Check suggests <b>🟢 Support</b> for '+nm[sk]+'. <button type="button" class="ghost" id="tosup">Switch to Support</button> You can change level any time.</p>');
  document.getElementById("tosup").onclick=function(){state.lv="support";save();render();};}
 var _render=render;render=function(){_render();diagHint();};
 document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){state.lv=b.dataset.lv;save();render();};});

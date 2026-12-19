@@ -10,8 +10,8 @@ window.ES_DIAG=d&&d.pre?d.pre:null;
 if(window.ES_DIAG||visitor())return;
 function show(){
  var g=document.createElement("div");g.className="dgate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","dgt");
- g.innerHTML='<div class="card"><h2 id="dgt">🧭 First, take the Term 2 diagnostic</h2><p>Before you start Term 2, take a short 30-minute test. It finds the best level for you: 🟢 Support, 🟡 Core or 🔵 Stretch.</p>'+
-  '<p><a class="hbtn lib" href="../diagnostic.html" id="dgo">▶️ Take the diagnostic</a></p>'+
+ g.innerHTML='<div class="card"><h2 id="dgt">🧭 First, take the Starting Check</h2><p>Before you start Term 2, take a short 30-minute test. It finds the best level for you: 🟢 Support, 🟡 Core or 🔵 Stretch.</p>'+
+  '<p><a class="hbtn lib" href="../diagnostic.html" id="dgo">▶️ Take the Starting Check</a></p>'+
   '<p class="small">Teacher or visitor? <button type="button" class="ghost" id="dvis">I\'m a teacher or visitor</button></p></div>';
  document.body.appendChild(g);
  Array.prototype.forEach.call(document.body.children,function(c){if(c!==g&&c.id!=="es-join"){c.setAttribute("inert","");c.setAttribute("aria-hidden","true");}});

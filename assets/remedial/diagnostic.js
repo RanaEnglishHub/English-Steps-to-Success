@@ -15,12 +15,12 @@ var SK={vocab:"📖 Vocabulary",grammar:"🧩 Grammar",reading:"📰 Reading",wr
 var LVN={support:"🟢 Support",core:"🟡 Core",stretch:"🔵 Stretch"};
 var LINK=["and","but","because","so","also","however","first","firstly","then","finally","in addition","for example","moreover","therefore","as a result","in conclusion","on the other hand","although"];
 var data=load(KEY)||{},app;
-var qs=new URLSearchParams(location.search),wantPost=qs.get("phase")==="post";
+var qs=new URLSearchParams(location.search),wantPost=qs.get("phase")==="post"||window.DIAG_PHASE==="post";
 
-document.title="Term 2 Diagnostic · English Steps to Success";
-document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../index.html">English Steps to Success</a> · <a href="index.html">Term 2 Remedial</a></div><h1>🧭 Term 2 Diagnostic</h1><div class="small">A 30-minute test to find the best starting level for you.</div>'+
+var NAME=wantPost?"Final Check (End of Term)":"Starting Check";document.title="Term 2 "+NAME+" · English Steps to Success";
+document.body.innerHTML='<header><div class="wrap"><div class="small"><a href="../index.html">English Steps to Success</a> · <a href="index.html">Term 2 Remedial</a></div><h1>'+(wantPost?'🏁 Term 2 Final Check':'🧭 Term 2 Starting Check')+'</h1><div class="small">'+(wantPost?'A 30-minute test at the end of the term to see how much you have improved.':'A 30-minute test to find the best starting level for you.')+'</div>'+
  '<nav class="termtabs" aria-label="Term"><a href="../index.html">Term 1</a><a href="index.html" aria-current="page">Term 2</a></nav></div></header><main class="wrap" id="app"></main>'+
- '<footer>Term 2 Diagnostic · English Steps to Success. Prepared by Ms Rana Rayes, Cycle 3 English Language Teacher.</footer>';
+ '<footer>Term 2 '+NAME+' · English Steps to Success. Prepared by Ms Rana Rayes, Cycle 3 English Language Teacher.</footer>';
 app=document.getElementById("app");
 
 function questions(band,phase){
@@ -68,11 +68,13 @@ function placement(core,skills){
 /* ---------- screens ---------- */
 function home(){
  var run=load(RUN);if(run&&run.start&&run.band&&D[run.band])return test(run);   // resume, or auto-submit if the time ran out
- if(isVisitor()&&!data.pre){app.innerHTML='<section class="card"><h2>👩‍🏫 Teachers and visitors</h2><p>You don\'t need to take the diagnostic. You can open every Term 2 page.</p><p><a class="hbtn lib" href="index.html">Go to Term 2</a></p><p class="small">Are you a student? <button type="button" class="ghost" id="imstudent">I\'m a student</button></p></section>';
+ if(isVisitor()&&!data.pre){app.innerHTML='<section class="card"><h2>👩‍🏫 Teachers and visitors</h2><p>You don\'t need to take the Starting Check or the Final Check. You can open every Term 2 page.</p><p><a class="hbtn lib" href="index.html">Go to Term 2</a></p><p class="small">Are you a student? <button type="button" class="ghost" id="imstudent">I\'m a student</button></p></section>';
   document.getElementById("imstudent").onclick=function(){try{localStorage.removeItem("es_t2_role");}catch(e){}if(isVisitor())alertBox();else home();};return;}
- if(data.pre&&!(wantPost&&!data.post)){return result(data.post?"post":"pre");}
+ if(wantPost&&!data.pre){app.innerHTML='<section class="card"><h2>🏁 Final Check (End of Term)</h2><p>First take the <b>🧭 Starting Check</b>. The Final Check is for the end of the term, when your teacher tells you.</p><p><a class="hbtn lib" href="diagnostic.html">🧭 Go to the Starting Check</a></p></section>';return;}
+ if(data.pre&&!wantPost){return result("pre");}
+ if(wantPost&&data.post){return result("post");}
  var phase=data.pre?"post":"pre";
- app.innerHTML='<section class="card"><h2>'+(phase==="pre"?"Start-of-term diagnostic":"🏁 End-of-term diagnostic")+'</h2>'+
+ app.innerHTML='<section class="card"><h2>'+(phase==="pre"?"🧭 Starting Check":"🏁 Final Check (End of Term)")+'</h2>'+
   (phase==="pre"?'<p>Before you start Term 2, take this short test. It helps us choose the best level for you: 🟢 Support, 🟡 Core or 🔵 Stretch. <b>Do your best, and don\'t worry.</b> There is no pass or fail.</p>':'<p>Well done for finishing the term! Take the test again to see how much you have improved. It has the same questions as the start of the term, plus a few new ones.</p>')+
   '<ul><li>⏱️ <b>30 minutes.</b> The test ends automatically when the time is up.</li><li>4 parts: one reading text, a vocabulary MAZE, a grammar MAZE and a short writing task.</li><li>Your answers are saved as you go.</li></ul>'+
   '<h3>Which class are you in?</h3><div class="pills" role="group" aria-label="Your class">'+CL.map(function(c){return '<button type="button" class="pill" data-c="'+c[0]+'" aria-pressed="'+(data.pre&&data.pre.cls===c[0])+'">'+esc(c[1])+'</button>';}).join("")+'</div>'+
@@ -145,11 +147,11 @@ function result(phase,timeUp){
    '<p class="small">This is only a starting point, never a label. You can move up or down a level at any time, and your teacher can move you too.</p></div>'+
    '<p><a class="hbtn lib" href="'+C[3]+'/ch3.html">➡️ Start Term 2 for '+esc(C[1])+'</a></p>';
  } else h+='<p><a class="hbtn lib" href="'+C[3]+'/mywork.html">📁 See all my work</a></p>';
- if(phase==="pre"&&!data.post)h+='<p class="small">At the end of the term, your teacher will ask you to take the <a href="diagnostic.html?phase=post">🏁 end-of-term diagnostic</a>.</p>';
- if(phase==="post")h+='<p class="small"><a href="diagnostic.html">See my start-of-term result</a></p>';
+ if(phase==="pre"&&!data.post)h+='<p class="small">At the end of the term, your teacher will ask you to take the <a href="final-check.html">🏁 Final Check</a>.</p>';
+ if(phase==="post")h+='<p class="small"><a href="diagnostic.html">See my Starting Check result</a></p>';
  h+='</section>';
  app.innerHTML=h;window.scrollTo(0,0);
- if(phase==="pre"&&data.post&&!wantPost){app.insertAdjacentHTML("beforeend",'<p><a href="diagnostic.html?phase=post">See my end-of-term result</a></p>');}
+ if(phase==="pre"&&data.post&&!wantPost){app.insertAdjacentHTML("beforeend",'<p><a href="final-check.html">See my Final Check result</a></p>');}
 }
-if(wantPost&&data.post)result("post");else home();
+home();
 })();
