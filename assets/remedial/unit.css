@@ -41,4 +41,15 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5b7383}
 @media print{header,.tabs,.levels,button{display:none!important}.section{display:block!important}}
 .hbtns{margin:10px 0 0}
 .hbtn{display:inline-block;background:#f0a500;color:#102f46;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700;margin:2px 4px 2px 0}
-.hbtn.alt{background:#cfe8ea}
+.hbtn.alt{background:#E6DCF5}
+/* Term 2 theme (plum, matching the Term 2 workbooks and mocks) */
+:root{--navy:#1B2A4A;--teal:#6B3FA0;--pale:#F3EEFA;--line:#DDD3EC;--ink:#1F2433}
+body{background:#FAF7FD}
+header{background:linear-gradient(120deg,#1B2A4A 0%,#2E2560 55%,#6B3FA0 100%)}
+header a{color:#E6DCF5}
+.termtabs{display:flex;gap:6px;margin:14px 0 0}
+.termtabs a{padding:8px 18px;border-radius:10px 10px 0 0;text-decoration:none;font-weight:800;background:rgba(255,255,255,.15);color:#fff}
+.termtabs a[aria-current="page"]{background:#FAF7FD;color:#6B3FA0}
+.lv[aria-pressed="true"]{border-color:#6B3FA0}
+.hbtn.alt{background:#E6DCF5}
+.hbtn.mock{background:#fff;color:#6B3FA0}
