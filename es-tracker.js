@@ -228,7 +228,9 @@
     if (!open) {
       var label = p.school ? '✓ ' + (p.pin ? (p.code ? p.code + ' · ' : '') + p.className : p.school) : 'Join English Steps';
       box.innerHTML = '<button type="button" class="chip">' + esc(label) + '</button>' +
-        (p.school && !p.pin && p.group !== 'visitor' ? ' <button type="button" class="chip key">🔑 I have a class PIN</button>' : '');
+        (p.school && !p.pin && p.group !== 'visitor' ? ' <button type="button" class="chip key">🔑 I have a class PIN</button>' : '') +
+        // Joined with the class PIN only: the teacher can give a student code later. Same device = same record, progress kept.
+        (p.pin && !p.code ? ' <button type="button" class="chip key">🔑 Add my student code</button>' : '');
       box.firstChild.onclick = function () { render(true); };
       // Students chosen for remedial classes later: add the PIN any time. Their progress on this device carries over.
       if (box.querySelector('.key')) box.querySelector('.key').onclick = function () { render(true, true); };
@@ -280,7 +282,7 @@
     $('esRoleV').onclick = function () { setRole('visitor'); };
     ['esEm', 'esSc', 'esGr', 'esName'].forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
     $('esPinLink').onclick = function () { $('esPinBox').style.display = 'block'; $('esPin').focus(); };
-    if (pinFirst) { $('esPinBox').style.display = 'block'; setTimeout(function () { $('esPin').focus(); }, 0); }
+    if (pinFirst) { $('esPinBox').style.display = 'block'; setTimeout(function () { (p.pin ? $('esName') : $('esPin')).focus(); }, 0); }
     if (p.pin) { $('esPinBox').style.display = 'block'; $('esPinMsg').innerHTML = '<div class="ok">✓ ' + esc(p.className) + '</div>'; }
     $('esPin').addEventListener('input', function () {
       clearTimeout(timer); pinOk = null; refresh();
