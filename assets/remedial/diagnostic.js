@@ -140,6 +140,8 @@ function test(r){
  }
 }
 function bar(v){var p=v[1]?Math.round(v[0]/v[1]*100):0;return '<div class="dbar" aria-hidden="true"><span style="width:'+p+'%"></span></div>';}
+function bands(c){if(!c||!c[1])return "";var T=c[1],a=Math.ceil(T*0.5),b=Math.ceil(T*0.8);   // same cut-offs as placement(): 50% and 80% of the core marks
+ return '<p class="small">You scored <b>'+c[0]+' / '+T+'</b>. Levels: 🟢 Support 0–'+(a-1)+' · 🟡 Core '+a+'–'+(b-1)+' · 🔵 Stretch '+b+'–'+T+'.</p>';}
 function result(phase,timeUp){
  var d=data[phase],pre=data.pre,C=CL.filter(function(c){return c[0]===d.cls;})[0];
  var h='<section class="card"><h2>'+(phase==="pre"?"🎉 Your result":"🏁 Your end-of-term result")+'</h2>'+(timeUp?'<p>⏱️ Time was up, so your test was submitted automatically.</p>':'')+
@@ -150,6 +152,7 @@ function result(phase,timeUp){
  if(d.feedback)h+='<div class="dhint"><b>✍️ About your writing</b> <span class="small">(marked automatically, your teacher can change it)</span><br>'+(d.feedback.good.length?'👍 Well done: '+d.feedback.good.join(", ")+'.<br>':'')+'💡 Tip: '+d.feedback.tip+'</div>';
  if(phase==="pre"){
   h+='<div class="rule"><h3>Your starting level: '+LVN[d.level]+'</h3><p>'+(d.level==="support"?"You will start with short sentences, word banks and picture clues. That's a great way to build confidence.":d.level==="core"?"You will start at textbook level, with help when you need it.":"You are ready for longer texts, inference and extended writing.")+'</p>'+
+   bands(d.core)+
    (d.weak.length?'<p>💡 We suggest <b>🟢 Support</b> for '+d.weak.map(function(s){return SK[s];}).join(" and ")+'. You will see a reminder in that part of each chapter.</p>':'')+
    '<p class="small">This is only a starting point, never a label. You can move up or down a level at any time, and your teacher can move you too.</p></div>'+
    '<p><a class="hbtn lib" href="'+C[3]+'/ch3.html">➡️ Start Term 2 for '+esc(C[1])+'</a></p>';
